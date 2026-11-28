@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$Trader · Community Bank & Story</title>
 <meta name="description" content="$Trader, Trader in a world of KOLs: the story, the community bank and every link to verify it yourself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,12 +77,12 @@ td.empty{color:#8A8F7C;font-style:italic;text-align:center}
     <a href="scan.html" data-i="nav_scan"></a>
   </nav>
   <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="en">EN</button>
-    <button type="button" data-lang="es">ES</button>
-    <button type="button" data-lang="fr">FR</button>
-    <button type="button" data-lang="ar">ع</button>
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="es">Español</button>
+    <button type="button" data-lang="fr">Français</button>
+    <button type="button" data-lang="ar">العربية</button>
     <button type="button" data-lang="zh">中文</button>
-    <button type="button" data-lang="hi">हिं</button>
+    <button type="button" data-lang="hi">हिन्दी</button>
   </div>
 </div>
 
@@ -412,7 +412,7 @@ document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function
 function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){b.textContent=T[cur].copied;setTimeout(function(){b.textContent=T[cur].copy},1500)}).catch(function(){})}catch(e){}}
 document.getElementById("copyCA").onclick=function(){copy(document.getElementById("ca").textContent,this)};
 if(WALLET){var w=document.getElementById("wallet");w.textContent=WALLET;w.className="";var b=document.getElementById("copyW");b.disabled=false;b.onclick=function(){copy(WALLET,this)};var sc=document.getElementById("scan");sc.href="https://solscan.io/account/"+WALLET;sc.style.display="inline-flex";}
-var saved="en";try{saved=new URLSearchParams(location.search).get("lang")||localStorage.getItem("trader-lang")||"en"}catch(e){}
+var saved="en";try{saved=new URLSearchParams(location.search).get("lang")||localStorage.getItem("trader-lang")||(navigator.language||"en").slice(0,2).toLowerCase()}catch(e){}
 setLang(saved);
 </script>
 </body></html>
