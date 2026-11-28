@@ -47,6 +47,10 @@ button:disabled{opacity:.5;cursor:wait}
 .sec ul{margin:8px 0 14px;padding:0 16px 0 36px}
 .sec li{margin:4px 0;overflow-wrap:anywhere}
 .share{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.top{display:flex;justify-content:flex-end;margin-bottom:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{min-height:38px;min-width:44px;padding:0 12px;background:transparent;color:var(--mute);border:0;border-radius:0;font:700 14px Inter,sans-serif;cursor:pointer}
+.lang button.on{background:var(--green);color:#11140F}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:32px;padding-top:16px}
 code{overflow-wrap:anywhere;font-size:13px}
 @media(max-width:600px){.verdict{grid-template-columns:1fr;justify-items:center;text-align:center}.flags{justify-content:center}}
@@ -55,26 +59,89 @@ code{overflow-wrap:anywhere;font-size:13px}
 </head>
 <body>
 <div class="wrap">
+  <div class="top"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div></div>
   <h1>Trader <span>Scan</span></h1>
-  <p class="sub">Free Solana anti-rug scanner by the $Trader community. Paste a contract address (CA) and get a score out of 10.</p>
+  <p class="sub" id="sub"></p>
   <form id="f">
-    <input id="ca" placeholder="Paste a Solana token CA" autocomplete="off" spellcheck="false" aria-label="Token contract address">
-    <button id="go" type="submit">Scan</button>
+    <input id="ca" autocomplete="off" spellcheck="false">
+    <button id="go" type="submit"></button>
   </form>
   <div class="status" id="st" role="status"></div>
   <div id="out"></div>
   <footer>
-    Data: RugCheck, DexScreener, GeckoTerminal, read live from your browser. Nothing is stored. An automatic score can miss things: always check yourself.<br>
-    Built by the Trader in a world of KOLs community · <a href="https://trader-2026.github.io/Trader-in-a-world-of-KOLs/">Website</a> · <a href="https://x.com/traderinaworld">@traderinaworld</a><br>
+    <span id="foot1"></span><br>
+    <span id="foot2"></span> · <a href="https://trader-2026.github.io/Trader-in-a-world-of-KOLs/" id="site"></a> · <a href="https://x.com/traderinaworld">@traderinaworld</a><br>
     <strong>DYOR · NFA</strong>
   </footer>
 </div>
 <script>
 {
+const T={
+en:{
+ title:'Trader Scan — Solana anti-rug',
+ sub:'Free Solana anti-rug scanner by the $Trader community. Paste a contract address (CA) and get a score out of 10.',
+ ph:'Paste a Solana token CA',aria:'Token contract address',go:'Scan',
+ foot1:'Data: RugCheck, DexScreener, GeckoTerminal, read live from your browser. Nothing is stored. An automatic score can miss things: always check yourself.',
+ foot2:'Built by the Trader in a world of KOLs community',site:'Website',
+ bad:'This does not look like a Solana address.',
+ scanning:'Scanning… reading RugCheck, DexScreener and GeckoTerminal',
+ none:'No data found for this address (or the sources are down). Try again in a minute.',
+ miss:l=>'Some sources did not answer: '+l+'. Score uses what is available.',
+ sec:['1. Contract security','2. Liquidity','3. Holders','4. Linked wallets','5. Dev','6. Trading','7. Social'],
+ rcNA:'⚪ RugCheck unavailable',
+ mintOn:'🔴 Mint authority ACTIVE: new coins can be created',mintOff:'🟢 Mint authority revoked',mintF:'Mint authority active',
+ frzOn:'🔴 Freeze authority ACTIVE: wallets can be frozen',frzOff:'🟢 Freeze authority revoked',frzF:'Freeze authority active',
+ taxOn:p=>'🔴 Transfer tax: '+p+'%',taxF:p=>'Transfer tax '+p+'%',taxOff:'🟢 No transfer tax',
+ metaMut:'🟡 Metadata can still be changed',metaLock:'🟢 Metadata locked',clean:'Clean contract',
+ lp:v=>' LP locked or burned: '+v+' (main pool)',lpF:'LP locked',lpNo:'LP not locked',lpUnk:'⚪ LP lock unknown',
+ liq:v=>' Liquidity: '+v,liqLow:v=>'Low liquidity '+v,liqUnk:'⚪ Liquidity unknown',
+ lockers:'ℹ️ Lockers found: check unlock dates on RugCheck',
+ holders:n=>' Holders: '+n,top10:v=>' Top 10 (excluding pools): '+v,biggest:v=>' Biggest holder: '+v,top10F:v=>'Top 10 hold '+v,holdersF:n=>n+' holders',
+ ins:v=>' Insider networks hold '+v+' of supply',insN:(a,b)=>`ℹ️ ${a} insider wallet(s) in ${b} network(s)`,insTop:n=>' '+n+' top holder(s) flagged as insider',insF:v=>'Insiders hold '+v,
+ dev:v=>' Creator holds '+v,devZero:' (sold everything, cannot dump)',rugged:'Marked as RUGGED',ruggedI:'🔴 RugCheck marks this token as rugged',devCheck:'🔎 Check the dev\'s past coins:',pumpP:'Pump.fun profile',devF:v=>'Dev holds '+v,
+ vol:v=>' Volume 24h: '+v,trades:(b,s)=>` Trades 24h: ${b} buys / ${s} sells`,price:v=>' Price 24h: '+v,bot:x=>'🟡 Bot pattern: '+x,noBot:'🟢 No obvious bot pattern in recent trades',trNA:'⚪ Recent trades unavailable',noVol:'Almost no volume',botF:'Bot activity',noPair:'⚪ No DexScreener pair found',
+ b1:n=>n+' wallet(s) resold the exact amount they bought',b2:n=>n+' wallet(s) trading the same size 3+ times',b3:n=>n+' identical buy amount(s) from different wallets',b4:n=>n+' block(s) with several wallets trading together',
+ web:' Website',x:' X account',tg:' Telegram',prof:' DexScreener profile',ctoY:'🟢 Community takeover (CTO) approved',ctoN:'⚪ No CTO',ctoF:'CTO approved',
+ nodata:'Not enough data',low:'Lower risk',med:'Medium risk',high:'High risk',
+ priceL:'Price',mc:'MC',scanned:'Scanned',na:'n/a',loc:'en',
+ cpL:'Copy scan link',cpT:'Copy summary for X',openRC:'Open on RugCheck',copied:'Copied ✓',blocked:t=>'Copy blocked: select and copy manually → '+t,
+ xt:(s,n,l)=>`🛡️ Trader Scan: $${s} scored ${n}/10 (${l})`,xScan:'Scan any Solana coin for free 👇',xBy:'By the Trader in a world of KOLs'
+},
+fr:{
+ title:'Trader Scan — anti-rug Solana',
+ sub:'Scanner anti-rug Solana gratuit, par la communauté $Trader. Colle l\'adresse du contrat (CA) et obtiens une note sur 10.',
+ ph:'Colle le CA d\'un token Solana',aria:'Adresse du contrat du token',go:'Scanner',
+ foot1:'Données : RugCheck, DexScreener, GeckoTerminal, lues en direct depuis ton navigateur. Rien n\'est stocké. Une note automatique peut passer à côté de certaines choses : vérifie toujours par toi-même.',
+ foot2:'Créé par la communauté du Trader dans un monde de KOLs',site:'Site',
+ bad:'Ça ne ressemble pas à une adresse Solana.',
+ scanning:'Scan en cours… lecture de RugCheck, DexScreener et GeckoTerminal',
+ none:'Aucune donnée trouvée pour cette adresse (ou les sources sont en panne). Réessaie dans une minute.',
+ miss:l=>'Certaines sources n\'ont pas répondu : '+l+'. La note utilise les données disponibles.',
+ sec:['1. Sécurité du contrat','2. Liquidité','3. Holders','4. Wallets liés','5. Dev','6. Trading','7. Réseaux sociaux'],
+ rcNA:'⚪ RugCheck indisponible',
+ mintOn:'🔴 Mint authority ACTIVE : de nouveaux tokens peuvent être créés',mintOff:'🟢 Mint authority révoquée',mintF:'Mint authority active',
+ frzOn:'🔴 Freeze authority ACTIVE : des wallets peuvent être gelés',frzOff:'🟢 Freeze authority révoquée',frzF:'Freeze authority active',
+ taxOn:p=>'🔴 Taxe de transfert : '+p+' %',taxF:p=>'Taxe de transfert '+p+' %',taxOff:'🟢 Pas de taxe de transfert',
+ metaMut:'🟡 Les métadonnées peuvent encore être modifiées',metaLock:'🟢 Métadonnées verrouillées',clean:'Contrat propre',
+ lp:v=>' LP verrouillée ou brûlée : '+v+' (pool principal)',lpF:'LP verrouillée',lpNo:'LP non verrouillée',lpUnk:'⚪ Verrouillage de la LP inconnu',
+ liq:v=>' Liquidité : '+v,liqLow:v=>'Liquidité faible '+v,liqUnk:'⚪ Liquidité inconnue',
+ lockers:'ℹ️ Lockers trouvés : vérifie les dates de déblocage sur RugCheck',
+ holders:n=>' Holders : '+n,top10:v=>' Top 10 (hors pools) : '+v,biggest:v=>' Plus gros holder : '+v,top10F:v=>'Le top 10 détient '+v,holdersF:n=>n+' holders',
+ ins:v=>' Les réseaux d\'insiders détiennent '+v+' de la supply',insN:(a,b)=>`ℹ️ ${a} wallet(s) insider dans ${b} réseau(x)`,insTop:n=>' '+n+' top holder(s) signalé(s) comme insider',insF:v=>'Les insiders détiennent '+v,
+ dev:v=>' Le créateur détient '+v,devZero:' (a tout vendu, ne peut pas dump)',rugged:'Marqué comme RUGGED',ruggedI:'🔴 RugCheck marque ce token comme rugged',devCheck:'🔎 Vérifie les anciens coins du dev :',pumpP:'Profil Pump.fun',devF:v=>'Le dev détient '+v,
+ vol:v=>' Volume 24 h : '+v,trades:(b,s)=>` Transactions 24 h : ${b} achats / ${s} ventes`,price:v=>' Prix 24 h : '+v,bot:x=>'🟡 Schéma de bot : '+x,noBot:'🟢 Aucun schéma de bot évident dans les transactions récentes',trNA:'⚪ Transactions récentes indisponibles',noVol:'Quasiment aucun volume',botF:'Activité de bots',noPair:'⚪ Aucune paire DexScreener trouvée',
+ b1:n=>n+' wallet(s) ont revendu exactement le montant acheté',b2:n=>n+' wallet(s) tradent le même montant 3 fois ou plus',b3:n=>n+' montant(s) d\'achat identique(s) depuis des wallets différents',b4:n=>n+' bloc(s) où plusieurs wallets tradent ensemble',
+ web:' Site web',x:' Compte X',tg:' Telegram',prof:' Profil DexScreener',ctoY:'🟢 Community takeover (CTO) approuvé',ctoN:'⚪ Pas de CTO',ctoF:'CTO approuvé',
+ nodata:'Pas assez de données',low:'Risque faible',med:'Risque moyen',high:'Risque élevé',
+ priceL:'Prix',mc:'MC',scanned:'Scanné le',na:'n/d',loc:'fr-FR',
+ cpL:'Copier le lien du scan',cpT:'Copier le résumé pour X',openRC:'Ouvrir sur RugCheck',copied:'Copié ✓',blocked:t=>'Copie bloquée : sélectionne et copie à la main → '+t,
+ xt:(s,n,l)=>`🛡️ Trader Scan : $${s} obtient ${n}/10 (${l})`,xScan:'Scanne n\'importe quel coin Solana gratuitement 👇',xBy:'Par le Trader dans un monde de KOLs'
+}};
+let lang='en',L=T.en,last=null;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const usd=n=>n==null||isNaN(n)?'n/a':'$'+(n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':(+n).toFixed(n<1?6:0));
-const pct=n=>n==null||isNaN(n)?'n/a':(+n).toFixed(1)+'%';
+const usd=n=>n==null||isNaN(n)?L.na:'$'+(n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':(+n).toFixed(n<1?6:0));
+const pct=n=>n==null||isNaN(n)?L.na:(+n).toFixed(1)+'%';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const short=a=>a?a.slice(0,4)+'…'+a.slice(-4):'';
 async function get(url){const r=await fetch(url,{headers:{accept:'application/json'}});if(!r.ok)throw new Error(r.status);return r.json();}
@@ -89,110 +156,130 @@ function botSignals(trades){
     if(buys.some(b=>sells.includes(b)))resale++;
     const cnt={};l.forEach(a=>{const k=a.kind+(a.kind==='buy'?a.from_token_amount:a.from_token_amount);cnt[k]=(cnt[k]||0)+1});
     if(Object.values(cnt).some(c=>c>=3))fixed++;}
-  if(resale)sig.push(resale+' wallet(s) resold the exact amount they bought');
-  if(fixed)sig.push(fixed+' wallet(s) trading the same size 3+ times');
+  if(resale)sig.push(L.b1(resale));
+  if(fixed)sig.push(L.b2(fixed));
   const sol={};t.filter(a=>a.kind==='buy').forEach(a=>{(sol[a.from_token_amount]=sol[a.from_token_amount]||new Set()).add(a.tx_from_address)});
   const same=Object.values(sol).filter(s=>s.size>1).length;
-  if(same)sig.push(same+' identical buy amount(s) from different wallets');
+  if(same)sig.push(L.b3(same));
   const blk={};t.forEach(a=>{(blk[a.block_number]=blk[a.block_number]||new Set()).add(a.tx_from_address)});
   const multi=Object.values(blk).filter(s=>s.size>1).length;
-  if(multi)sig.push(multi+' block(s) with several wallets trading together');
+  if(multi)sig.push(L.b4(multi));
   return sig;
 }
 
 function analyze(rc,pair,orders,trades){
-  const S=[],red=[],green=[];
+  const S=[],red=[],green=[],N=L.sec;let hardCap=false;
   const add=(name,score,items)=>S.push({name,score:score==null?null:clamp(Math.round(score*10)/10,0,10),items});
   // 1 contract
   if(rc){const mint=rc.mintAuthority??rc.token?.mintAuthority,frz=rc.freezeAuthority??rc.token?.freezeAuthority,fee=rc.transferFee?.pct||0,mut=rc.tokenMeta?.mutable;
     let s=0;const it=[];
-    mint?(red.push('Mint authority active'),it.push('🔴 Mint authority ACTIVE: new coins can be created')):(s+=3,it.push('🟢 Mint authority revoked'));
-    frz?(red.push('Freeze authority active'),it.push('🔴 Freeze authority ACTIVE: wallets can be frozen')):(s+=3,it.push('🟢 Freeze authority revoked'));
-    fee>0?(red.push('Transfer tax '+fee+'%'),it.push('🔴 Transfer tax: '+fee+'%')):(s+=2,it.push('🟢 No transfer tax'));
-    mut?it.push('🟡 Metadata can still be changed'):(s+=2,it.push('🟢 Metadata locked'));
-    if(!mint&&!frz)green.push('Clean contract');
-    add('1. Contract security',s,it);}else add('1. Contract security',null,['⚪ RugCheck unavailable']);
+    mint?(hardCap=true,red.push(L.mintF),it.push(L.mintOn)):(s+=3,it.push(L.mintOff));
+    frz?(hardCap=true,red.push(L.frzF),it.push(L.frzOn)):(s+=3,it.push(L.frzOff));
+    fee>0?(red.push(L.taxF(fee)),it.push(L.taxOn(fee))):(s+=2,it.push(L.taxOff));
+    mut?it.push(L.metaMut):(s+=2,it.push(L.metaLock));
+    if(!mint&&!frz)green.push(L.clean);
+    add(N[0],s,it);}else add(N[0],null,[L.rcNA]);
   // 2 liquidity
   const liq=pair?.liquidity?.usd;let lock=null;
   if(rc?.markets?.length){const m=[...rc.markets].sort((a,b)=>((b.lp?.quoteUSD||0)+(b.lp?.baseUSD||0))-((a.lp?.quoteUSD||0)+(a.lp?.baseUSD||0)))[0];lock=m.lp?.lpLockedPct;}
   {const it=[];let s=0;
-    if(lock!=null){s+=lock/20;it.push((lock>=95?'🟢':lock>=50?'🟡':'🔴')+' LP locked or burned: '+pct(lock)+' (main pool)');lock>=95?green.push('LP locked'):lock<50&&red.push('LP not locked');}else it.push('⚪ LP lock unknown');
-    if(liq!=null){s+=liq<1e3?0:liq<5e3?1:liq<1e4?2:liq<2.5e4?3:liq<1e5?4:5;it.push((liq<1e4?'🔴':liq<5e4?'🟡':'🟢')+' Liquidity: '+usd(liq));liq<1e4&&red.push('Low liquidity '+usd(liq));}else it.push('⚪ Liquidity unknown');
-    if(rc?.lockers&&Object.keys(rc.lockers).length)it.push('ℹ️ Lockers found: check unlock dates on RugCheck');
-    add('2. Liquidity',lock==null&&liq==null?null:s,it);}
+    if(lock!=null){s+=lock/20;it.push((lock>=95?'🟢':lock>=50?'🟡':'🔴')+L.lp(pct(lock)));lock>=95?green.push(L.lpF):lock<50&&red.push(L.lpNo);}else it.push(L.lpUnk);
+    if(liq!=null){s+=liq<1e3?0:liq<5e3?1:liq<1e4?2:liq<2.5e4?3:liq<1e5?4:5;it.push((liq<1e4?'🔴':liq<5e4?'🟡':'🟢')+L.liq(usd(liq)));liq<1e4&&red.push(L.liqLow(usd(liq)));}else it.push(L.liqUnk);
+    if(rc?.lockers&&Object.keys(rc.lockers).length)it.push(L.lockers);
+    add(N[1],lock==null&&liq==null?null:s,it);}
   // 3 holders
   if(rc){const pools=new Set((rc.markets||[]).map(m=>m.pubkey));const ka=rc.knownAccounts||{};
     const hs=(rc.topHolders||[]).filter(h=>!pools.has(h.owner)&&!['AMM','LOCKER'].includes(ka[h.owner]?.type));
-    const top10=hs.slice(0,10).reduce((a,h)=>a+(h.pct||0),0),max=hs[0]?.pct||0,n=rc.totalHolders||0;
+    const top10=hs.slice(0,10).reduce((a,h)=>a+(h.pct||0),0),max=hs[0]?.pct||0,n=rc.totalHolders||0,nf=n.toLocaleString(L.loc);
     let s=(n<100?0:n<500?1:n<1000?2:n<3000?3:4)+(top10<20?4:top10<30?3:top10<40?2:top10<50?1:0)+(max<5?2:max<10?1:0);
-    add('3. Holders',s,[(n>=1000?'🟢':'🟡')+' Holders: '+n.toLocaleString('en'),(top10<30?'🟢':top10<50?'🟡':'🔴')+' Top 10 (excluding pools): '+pct(top10),(max<5?'🟢':max<10?'🟡':'🔴')+' Biggest holder: '+pct(max)+(hs[0]?' ('+short(hs[0].owner)+')':'')]);
-    top10>=50&&red.push('Top 10 hold '+pct(top10));n>=1000&&green.push(n.toLocaleString('en')+' holders');}else add('3. Holders',null,['⚪ RugCheck unavailable']);
+    add(N[2],s,[(n>=1000?'🟢':'🟡')+L.holders(nf),(top10<30?'🟢':top10<50?'🟡':'🔴')+L.top10(pct(top10)),(max<5?'🟢':max<10?'🟡':'🔴')+L.biggest(pct(max)+(hs[0]?' ('+short(hs[0].owner)+')':''))]);
+    top10>=50&&red.push(L.top10F(pct(top10)));n>=1000&&green.push(L.holdersF(nf));}else add(N[2],null,[L.rcNA]);
   // 4 linked wallets
   if(rc){const sup=rc.token?.supply||0;const nets=rc.insiderNetworks||[];
     const held=sup?nets.reduce((a,x)=>a+(x.currentHolding||0),0)/sup*100:0;const flagged=(rc.topHolders||[]).filter(h=>h.insider).length;
     let s=held<2?10:held<5?8:held<10?6:held<20?3:0;s-=flagged;
-    add('4. Linked wallets',s,[(held<5?'🟢':held<10?'🟡':'🔴')+' Insider networks hold '+pct(held)+' of supply',`ℹ️ ${rc.graphInsidersDetected||0} insider wallet(s) in ${nets.length} network(s)`,(flagged?'🔴 ':'🟢 ')+flagged+' top holder(s) flagged as insider']);
-    held>=10&&red.push('Insiders hold '+pct(held));}else add('4. Linked wallets',null,['⚪ RugCheck unavailable']);
+    add(N[3],s,[(held<5?'🟢':held<10?'🟡':'🔴')+L.ins(pct(held)),L.insN(rc.graphInsidersDetected||0,nets.length),(flagged?'🔴':'🟢')+L.insTop(flagged)]);
+    held>=10&&red.push(L.insF(pct(held)));}else add(N[3],null,[L.rcNA]);
   // 5 dev
   if(rc){const sup=rc.token?.supply||0,cb=rc.creatorBalance||0,p=sup?cb/sup*100:0;const it=[];let s=p>10?2:p>5?5:7;
-    it.push((p>5?'🔴':'🟢')+' Creator holds '+pct(p)+(p===0?' (sold everything, cannot dump)':''));
-    if(rc.rugged){s=0;red.push('Marked as RUGGED');it.push('🔴 RugCheck marks this token as rugged');}
-    if(rc.creator)it.push('🔎 Check the dev\'s past coins: <a href="https://pump.fun/profile/'+esc(rc.creator)+'" target="_blank" rel="noopener">Pump.fun profile</a> · <a href="https://solscan.io/account/'+esc(rc.creator)+'" target="_blank" rel="noopener">Solscan</a>');
-    p>5&&red.push('Dev holds '+pct(p));add('5. Dev',s,it);}else add('5. Dev',null,['⚪ RugCheck unavailable']);
+    it.push((p>5?'🔴':'🟢')+L.dev(pct(p))+(p===0?L.devZero:''));
+    if(rc.rugged){s=0;red.push(L.rugged);it.push(L.ruggedI);}
+    if(rc.creator)it.push(L.devCheck+' <a href="https://pump.fun/profile/'+esc(rc.creator)+'" target="_blank" rel="noopener">'+L.pumpP+'</a> · <a href="https://solscan.io/account/'+esc(rc.creator)+'" target="_blank" rel="noopener">Solscan</a>');
+    p>5&&red.push(L.devF(pct(p)));add(N[4],s,it);}else add(N[4],null,[L.rcNA]);
   // 6 trading
   if(pair){const v=pair.volume?.h24||0,b=pair.txns?.h24?.buys||0,se=pair.txns?.h24?.sells||0,ch=pair.priceChange?.h24||0,r=b+se?b/(b+se):0;const bots=botSignals(trades);
     let s=(v<1e3?0:v<1e4?1:v<5e4?2:v<2.5e5?3:4)+(r>=.5?2:r>=.4?1:0)+(ch>-10?2:ch>-30?1:0)+(trades?(bots.length===0?2:bots.length<=2?1:0):1);
-    const it=[(v<1e4?'🔴':'🟢')+' Volume 24h: '+usd(v),(r>=.5?'🟢':'🟡')+` Trades 24h: ${b} buys / ${se} sells`,(ch>-10?'🟢':ch>-30?'🟡':'🔴')+' Price 24h: '+(ch>0?'+':'')+ch+'%'];
-    trades?(bots.length?bots.forEach(x=>it.push('🟡 Bot pattern: '+x)):it.push('🟢 No obvious bot pattern in recent trades')):it.push('⚪ Recent trades unavailable');
-    v<1e3&&red.push('Almost no volume');bots.length>2&&red.push('Bot activity');add('6. Trading',s,it);}else add('6. Trading',null,['⚪ No DexScreener pair found']);
+    const it=[(v<1e4?'🔴':'🟢')+L.vol(usd(v)),(r>=.5?'🟢':'🟡')+L.trades(b,se),(ch>-10?'🟢':ch>-30?'🟡':'🔴')+L.price((ch>0?'+':'')+ch+'%')];
+    trades?(bots.length?bots.forEach(x=>it.push(L.bot(x))):it.push(L.noBot)):it.push(L.trNA);
+    v<1e3&&red.push(L.noVol);bots.length>2&&red.push(L.botF);add(N[5],s,it);}else add(N[5],null,[L.noPair]);
   // 7 social
   {const info=pair?.info||{},soc=info.socials||[],has=t=>soc.some(x=>x.type===t);const o=orders?.orders||[];
     const cto=o.some(x=>x.type==='communityTakeover'&&x.status==='approved'),prof=o.some(x=>x.type==='tokenProfile'&&x.status==='approved');
     const web=(info.websites||[]).length>0;let s=(web?2:0)+(has('twitter')?2:0)+(has('telegram')?2:0)+(prof?2:0)+(cto?2:0);
-    const it=[(web?'🟢':'🔴')+' Website',(has('twitter')?'🟢':'🔴')+' X account',(has('telegram')?'🟢':'🟡')+' Telegram',(prof?'🟢':'🟡')+' DexScreener profile',(cto?'🟢 Community takeover (CTO) approved':'⚪ No CTO')];
+    const it=[(web?'🟢':'🔴')+L.web,(has('twitter')?'🟢':'🔴')+L.x,(has('telegram')?'🟢':'🟡')+L.tg,(prof?'🟢':'🟡')+L.prof,(cto?L.ctoY:L.ctoN)];
     (info.websites||[]).concat(soc).forEach(x=>{if(/^https:\/\//.test(x.url||''))it.push('🔗 <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label||x.type||x.url)+'</a>')});
-    cto&&green.push('CTO approved');add('7. Social',pair||orders?s:null,it);}
+    cto&&green.push(L.ctoF);add(N[6],pair||orders?s:null,it);}
   const W=[.25,.2,.15,.1,.1,.1,.1];let tot=0,w=0;S.forEach((x,i)=>{if(x.score!=null){tot+=x.score*W[i];w+=W[i]}});
   let score=w?tot/w:null;
-  if(score!=null){if(red.some(r=>/Mint|Freeze/.test(r)))score=Math.min(score,3);if(lock!=null&&lock<50)score=Math.min(score,4);if(liq!=null&&liq<1e4)score=Math.min(score,6);if(rc?.rugged)score=1;score=Math.round(score*10)/10;}
+  if(score!=null){if(hardCap)score=Math.min(score,3);if(lock!=null&&lock<50)score=Math.min(score,4);if(liq!=null&&liq<1e4)score=Math.min(score,6);if(rc?.rugged)score=1;score=Math.round(score*10)/10;}
   return {S,score,red,green};
 }
 
 function render(ca,rc,pair,res){
   const sym=pair?.baseToken?.symbol||rc?.tokenMeta?.symbol||'?',name=pair?.baseToken?.name||rc?.tokenMeta?.name||'';
   const sc=res.score,col=sc==null?'var(--mute)':sc>=7?'var(--green)':sc>=4?'var(--amber)':'var(--red)';
-  const label=sc==null?'Not enough data':sc>=7?'Lower risk':sc>=4?'Medium risk':'High risk';
+  const label=sc==null?L.nodata:sc>=7?L.low:sc>=4?L.med:L.high;
   const C=2*Math.PI*78,off=C*(1-(sc||0)/10);
   const rows=res.S.map(x=>{const c=x.score==null?'var(--line)':x.score>=7?'var(--green)':x.score>=4?'var(--amber)':'var(--red)';
-    return `<details class="sec" open><summary><span>${x.name}</span><span class="num">${x.score==null?'n/a':x.score+'/10'}</span></summary><div class="bar"><i style="width:${(x.score||0)*10}%;background:${c}"></i></div><ul>${x.items.map(i=>'<li>'+i+'</li>').join('')}</ul></details>`}).join('');
+    return `<details class="sec" open><summary><span>${x.name}</span><span class="num">${x.score==null?L.na:x.score+'/10'}</span></summary><div class="bar"><i style="width:${(x.score||0)*10}%;background:${c}"></i></div><ul>${x.items.map(i=>'<li>'+i+'</li>').join('')}</ul></details>`}).join('');
+  const when=new Date().toLocaleString(L.loc,{timeZone:'UTC',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
   $('#out').innerHTML=`<div class="verdict"><div class="dial"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="78" fill="none" stroke="#0c0e0a" stroke-width="14"/><circle class="v" cx="90" cy="90" r="78" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="num">${sc==null?'?':sc}<small>/10</small></div></div>
   <div><p class="token">$${esc(sym)} <span class="mute" style="font-weight:400;font-size:16px">${esc(name)}</span></p><code>${esc(ca)}</code><br><span class="tag" style="background:${col};color:#11140F">${label}</span>
   <div class="flags">${res.green.map(g=>'<span>🟢 '+esc(g)+'</span>').join('')}${res.red.map(r=>'<span>🔴 '+esc(r)+'</span>').join('')}</div>
-  <p class="mute" style="font-size:14px;margin:8px 0 0">Price ${pair?'$'+esc(pair.priceUsd):'n/a'} · MC ${usd(pair?.marketCap??pair?.fdv)} · Scanned ${new Date().toUTCString().slice(5,22)} UTC</p></div></div>
+  <p class="mute" style="font-size:14px;margin:8px 0 0">${L.priceL} ${pair?'$'+esc(pair.priceUsd):L.na} · ${L.mc} ${usd(pair?.marketCap??pair?.fdv)} · ${L.scanned} ${esc(when)} UTC</p></div></div>
   ${rows}
-  <div class="share"><button id="cpL">Copy scan link</button><button class="ghost" id="cpT">Copy summary for X</button><a class="ghost" style="display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:10px;min-height:48px;text-decoration:none" href="https://rugcheck.xyz/tokens/${esc(ca)}" target="_blank" rel="noopener">Open on RugCheck</a></div>`;
+  <div class="share"><button id="cpL">${L.cpL}</button><button class="ghost" id="cpT">${L.cpT}</button><a class="ghost" style="display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:10px;min-height:48px;text-decoration:none" href="https://rugcheck.xyz/tokens/${esc(ca)}" target="_blank" rel="noopener">${L.openRC}</a></div>`;
   requestAnimationFrame(()=>{const v=document.querySelector('circle.v');if(v)v.style.strokeDashoffset=off});
-  const link=location.origin+location.pathname+'?ca='+encodeURIComponent(ca);
-  const txt=`🛡️ Trader Scan: $${sym} scored ${sc??'?'}/10 (${label})\n${res.green.slice(0,3).map(g=>'🟢 '+g).join('\n')}\n${res.red.slice(0,3).map(r=>'🔴 '+r).join('\n')}\n\nScan any Solana coin for free 👇\n${link}\n\nBy the Trader in a world of KOLs\nDYOR · NFA`.replace(/\n{3,}/g,'\n\n');
-  const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=o,1500)}).catch(()=>{$('#st').textContent='Copy blocked: select and copy manually → '+t});
+  const link=location.origin+location.pathname+'?ca='+encodeURIComponent(ca)+(lang==='en'?'':'&lang='+lang);
+  const txt=`${L.xt(sym,sc??'?',label)}\n${res.green.slice(0,3).map(g=>'🟢 '+g).join('\n')}\n${res.red.slice(0,3).map(r=>'🔴 '+r).join('\n')}\n\n${L.xScan}\n${link}\n\n${L.xBy}\nDYOR · NFA`.replace(/\n{3,}/g,'\n\n');
+  const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent=L.copied;setTimeout(()=>b.textContent=o,1500)}).catch(()=>{$('#st').textContent=L.blocked(t)});
   $('#cpL').onclick=e=>copy(link,e.target);$('#cpT').onclick=e=>copy(txt,e.target);
 }
 
+function status(){
+  if(!last){$('#st').textContent='';return;}
+  const miss=[!last.rc&&'RugCheck',!last.pair&&'DexScreener',last.pair&&!last.trades&&'GeckoTerminal'].filter(Boolean);
+  $('#st').textContent=miss.length?L.miss(miss.join(', ')):'';
+}
+
+function setLang(l){
+  if(!T[l])l='en';lang=l;L=T[l];
+  document.documentElement.lang=l;document.title=L.title;
+  $('#sub').textContent=L.sub;$('#ca').placeholder=L.ph;$('#ca').setAttribute('aria-label',L.aria);$('#go').textContent=L.go;
+  $('#foot1').textContent=L.foot1;$('#foot2').textContent=L.foot2;$('#site').textContent=L.site;
+  document.querySelectorAll('.lang button').forEach(b=>b.className=b.dataset.lang===l?'on':'');
+  try{localStorage.setItem('trader-lang',l)}catch(e){}
+  if(last){status();render(last.ca,last.rc,last.pair,analyze(last.rc,last.pair,last.orders,last.trades));}
+}
+
 async function scan(ca){
-  ca=ca.trim();if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(ca)){$('#st').textContent='This does not look like a Solana address.';return;}
-  $('#go').disabled=true;$('#out').innerHTML='';$('#st').textContent='Scanning… reading RugCheck, DexScreener and GeckoTerminal';
-  try{history.replaceState(null,'','?ca='+encodeURIComponent(ca))}catch(e){}
+  ca=ca.trim();if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(ca)){$('#st').textContent=L.bad;return;}
+  $('#go').disabled=true;$('#out').innerHTML='';last=null;$('#st').textContent=L.scanning;
+  try{history.replaceState(null,'','?ca='+encodeURIComponent(ca)+(lang==='en'?'':'&lang='+lang))}catch(e){}
   const [rc,ds,orders]=await Promise.all([get('https://api.rugcheck.xyz/v1/tokens/'+ca+'/report').catch(()=>null),get('https://api.dexscreener.com/latest/dex/tokens/'+ca).catch(()=>null),get('https://api.dexscreener.com/orders/v1/solana/'+ca).catch(()=>null)]);
   const pair=(ds?.pairs||[]).filter(p=>p.chainId==='solana').sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0))[0]||null;
   let trades=null;if(pair)trades=await get('https://api.geckoterminal.com/api/v2/networks/solana/pools/'+pair.pairAddress+'/trades').then(j=>j.data).catch(()=>null);
   $('#go').disabled=false;
-  if(!rc&&!pair){$('#st').textContent='No data found for this address (or the sources are down). Try again in a minute.';return;}
-  const miss=[!rc&&'RugCheck',!pair&&'DexScreener',pair&&!trades&&'GeckoTerminal'].filter(Boolean);
-  $('#st').textContent=miss.length?'Some sources did not answer: '+miss.join(', ')+'. Score uses what is available.':'';
+  if(!rc&&!pair){$('#st').textContent=L.none;return;}
+  last={ca,rc,pair,orders,trades};status();
   render(ca,rc,pair,analyze(rc,pair,orders,trades));
 }
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);if(last)try{history.replaceState(null,'','?ca='+encodeURIComponent(last.ca)+(lang==='en'?'':'&lang='+lang))}catch(e){}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();scan($('#ca').value)});
-const q=new URLSearchParams(location.search).get('ca');if(q){$('#ca').value=q;scan(q);}
+const P=new URLSearchParams(location.search);
+let saved=P.get('lang');if(!saved)try{saved=localStorage.getItem('trader-lang')}catch(e){}
+setLang(saved||'en');
+const q=P.get('ca');if(q){$('#ca').value=q;scan(q);}
 window.__analyze=analyze;
 }
 </script>

@@ -412,6 +412,6 @@ document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function
 function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){b.textContent=T[cur].copied;setTimeout(function(){b.textContent=T[cur].copy},1500)}).catch(function(){})}catch(e){}}
 document.getElementById("copyCA").onclick=function(){copy(document.getElementById("ca").textContent,this)};
 if(WALLET){var w=document.getElementById("wallet");w.textContent=WALLET;w.className="";var b=document.getElementById("copyW");b.disabled=false;b.onclick=function(){copy(WALLET,this)};var sc=document.getElementById("scan");sc.href="https://solscan.io/account/"+WALLET;sc.style.display="inline-flex";}
-setLang("en");
+var sv=null;try{sv=new URLSearchParams(location.search).get("lang")||localStorage.getItem("trader-lang")}catch(e){}setLang(sv||"en");
 </script>
 </body></html>
