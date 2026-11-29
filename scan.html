@@ -75,7 +75,7 @@ code{overflow-wrap:anywhere;font-size:13px}
       <button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="hi">हिन्दी</button>
     </div>
   </div>
-  <h1 dir="ltr">Trader <span>Scan</span></h1>
+  <h1 dir="ltr">Trader <span>Scan</span> <small style="font-size:14px">V2</small></h1>
   <p class="sub" data-t="sub"></p>
   <form id="f">
     <input id="ca" autocomplete="off" spellcheck="false" aria-label="CA" dir="ltr">
@@ -205,8 +205,11 @@ f_clean:"साफ़ कॉन्ट्रैक्ट",f_mint:"Mint authority 
 r_title:"Trader Scan रिपोर्ट",r_score:"स्कोर",r_green:"हरे संकेत",r_red:"लाल संकेत",r_src:"स्रोत: {0}। ऑटोमैटिक स्कोर कुछ छोड़ सकता है। हमेशा खुद जाँचें।",r_by:"Trader in a world of KOLs कम्युनिटी द्वारा",
 xs1:"Trader Scan: {0} को {1}/10 मिला ({2})",xs2:"किसी भी Solana कॉइन को मुफ़्त स्कैन करें 👇",xsBy:"Trader in a world of KOLs द्वारा"}
 };
+const V2={"en": {"overview": "Market overview", "unknown": "Not verified", "similar": "{0} holders have similar balances ({1} of supply); common ownership not proven", "similarFlag": "Similar holder balances", "organic": "Jupiter organic score: {0}/100", "turnover": "24h volume / liquidity: {0}×", "sample": "Recent trade sample: {0}; patterns are not proof of wash trading", "coverage": "Scored section coverage: {0}% (not audit confidence)", "conclusion": "Conclusion", "caution": "Risk signals are not proof of fraud. Missing data is not a passed check.", "links": "Independent verification", "launchUnknown": "Launch bundle share and subsequent sales: not verified", "boost": "Active DexScreener boosts: {0}", "top20": "Top 20 observed holders: {0}", "riskFlag": "Suspicious trading patterns"}, "fr": {"overview": "Vue du marché", "unknown": "Non vérifié", "similar": "{0} holders ont des soldes similaires ({1} de la supply) ; propriétaire commun non prouvé", "similarFlag": "Soldes de holders similaires", "organic": "Score organique Jupiter : {0}/100", "turnover": "Volume 24 h / liquidité : {0}×", "sample": "Échantillon de {0} trades récents ; ces indices ne prouvent pas le wash trading", "coverage": "Couverture des sections notées : {0} % (pas un indice de confiance)", "conclusion": "Conclusion", "caution": "Les alertes ne prouvent pas une fraude. Une donnée manquante ne valide pas un contrôle.", "links": "Vérifications indépendantes", "launchUnknown": "Part des bundles au lancement et reventes : non vérifiées", "boost": "Boosts DexScreener actifs : {0}", "top20": "Top 20 holders observés : {0}", "riskFlag": "Trading suspect"}, "es": {"overview": "Resumen del mercado", "unknown": "No verificado", "similar": "{0} holders con saldos similares ({1} del suministro); propiedad común no demostrada", "similarFlag": "Saldos similares", "organic": "Puntuación orgánica Jupiter: {0}/100", "turnover": "Volumen 24 h / liquidez: {0}×", "sample": "Muestra de {0} operaciones; no prueba wash trading", "coverage": "Cobertura de secciones puntuadas: {0}% (no es confianza)", "conclusion": "Conclusión", "caution": "Las alertas no prueban fraude. Los datos ausentes no validan controles.", "links": "Verificación independiente", "launchUnknown": "Bundles iniciales y ventas posteriores: no verificados", "boost": "Boosts activos DexScreener: {0}", "top20": "Top 20 holders observados: {0}", "riskFlag": "Trading sospechoso"}, "ar": {"overview": "نظرة على السوق", "unknown": "غير متحقق", "similar": "{0} حائزين بأرصدة متشابهة ({1} من المعروض)؛ الملكية المشتركة غير مثبتة", "similarFlag": "أرصدة متشابهة", "organic": "درجة Jupiter العضوية: {0}/100", "turnover": "حجم 24 ساعة / السيولة: {0}×", "sample": "عينة {0} صفقة؛ لا تثبت التداول الوهمي", "coverage": "تغطية الأقسام المقيمة: {0}% (ليست درجة ثقة)", "conclusion": "الخلاصة", "caution": "التحذيرات لا تثبت الاحتيال. البيانات المفقودة لا تعني نجاح الفحص.", "links": "تحقق مستقل", "launchUnknown": "حزم الإطلاق والمبيعات اللاحقة: غير متحققة", "boost": "تعزيزات DexScreener النشطة: {0}", "top20": "أكبر 20 حائزًا مرصودًا: {0}", "riskFlag": "تداول مشبوه"}, "zh": {"overview": "市场概览", "unknown": "未验证", "similar": "{0} 个持有者余额相似（占供应量 {1}）；未证明同一所有者", "similarFlag": "持有余额相似", "organic": "Jupiter 有机评分：{0}/100", "turnover": "24小时成交量 / 流动性：{0}×", "sample": "近期交易样本 {0} 笔；不能证明刷量", "coverage": "评分模块覆盖率：{0}%（非置信度）", "conclusion": "结论", "caution": "风险信号不证明欺诈。缺失数据不代表通过检查。", "links": "独立验证", "launchUnknown": "发行时捆绑份额及后续卖出：未验证", "boost": "DexScreener 活跃推广：{0}", "top20": "观察到的前20大持有者：{0}", "riskFlag": "可疑交易"}, "hi": {"overview": "बाज़ार सारांश", "unknown": "सत्यापित नहीं", "similar": "{0} होल्डर्स के समान बैलेंस ({1} सप्लाई); साझा मालिक सिद्ध नहीं", "similarFlag": "समान बैलेंस", "organic": "Jupiter ऑर्गेनिक स्कोर: {0}/100", "turnover": "24 घंटे वॉल्यूम / लिक्विडिटी: {0}×", "sample": "हाल के {0} ट्रेड; वॉश ट्रेडिंग का प्रमाण नहीं", "coverage": "स्कोर वाले अनुभागों का कवरेज: {0}% (विश्वास स्तर नहीं)", "conclusion": "निष्कर्ष", "caution": "संकेत धोखाधड़ी का प्रमाण नहीं हैं। अनुपलब्ध डेटा सफल जाँच नहीं है।", "links": "स्वतंत्र सत्यापन", "launchUnknown": "लॉन्च बंडल और बाद की बिक्री: सत्यापित नहीं", "boost": "सक्रिय DexScreener बूस्ट: {0}", "top20": "देखे गए शीर्ष 20 होल्डर्स: {0}", "riskFlag": "संदिग्ध ट्रेडिंग"}};
+for(const l of Object.keys(V2))Object.assign(D[l],V2[l]);
 const LANGS=['en','es','fr','ar','zh','hi'];
 let LANG='en';
+const STRICT={"en": {"scamT": "SCAM ALERT — critical risk, not proof of fraud", "datedLP": "LP has an unlock date", "historyRisk": "Historical risk", "noCritical": "No critical risk confirmed in available data", "botSuspect": "Strong bot-pattern suspicion"}, "fr": {"scamT": "SCAM ALERT — risque critique, fraude non prouvée", "datedLP": "LP avec date de déblocage", "historyRisk": "Risques historiques", "noCritical": "Aucun risque critique confirmé dans les données disponibles", "botSuspect": "Forte suspicion de bots"}, "es": {"scamT": "SCAM ALERT — riesgo crítico, fraude no probado", "datedLP": "LP con fecha de desbloqueo", "historyRisk": "Riesgo histórico", "noCritical": "Sin riesgo crítico confirmado en los datos disponibles", "botSuspect": "Fuerte sospecha de bots"}, "ar": {"scamT": "تحذير احتيال — خطر حرج وليس إثباتاً", "datedLP": "تاريخ فتح السيولة", "historyRisk": "المخاطر التاريخية", "noCritical": "لم يتأكد خطر حرج في البيانات المتاحة", "botSuspect": "اشتباه قوي في الروبوتات"}, "zh": {"scamT": "诈骗警报 — 严重风险，非诈骗证明", "datedLP": "流动性存在解锁日期", "historyRisk": "历史风险", "noCritical": "现有数据未确认严重风险", "botSuspect": "高度疑似机器人交易"}, "hi": {"scamT": "स्कैम अलर्ट — गंभीर जोखिम, धोखाधड़ी का प्रमाण नहीं", "datedLP": "LP की अनलॉक तारीख है", "historyRisk": "ऐतिहासिक जोखिम", "noCritical": "उपलब्ध डेटा में गंभीर जोखिम की पुष्टि नहीं", "botSuspect": "बॉट गतिविधि का प्रबल संदेह"}}; for(const l of Object.keys(STRICT))Object.assign(D[l],STRICT[l]);
 const t=(k,...a)=>String((D[LANG]&&D[LANG][k])??D.en[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]??'');
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -217,7 +220,7 @@ const short=a=>a?a.slice(0,4)+'…'+a.slice(-4):'';
 const day=s=>new Date(s*1000).toISOString().slice(0,10);
 const ago=s=>s<3600?Math.round(s/60)+' '+t('u_min'):s<86400?Math.round(s/3600)+' '+t('u_h'):Math.round(s/86400)+' '+t('u_d');
 const sol=a=>'<a href="https://solscan.io/account/'+esc(a)+'" target="_blank" rel="noopener" dir="ltr">'+esc(short(a))+'</a>';
-async function get(url){const r=await fetch(url,{headers:{accept:'application/json'}});if(!r.ok)throw new Error(r.status);return r.json();}
+async function get(url){const r=await fetch(url,{signal:AbortSignal.timeout(12000),headers:{accept:'application/json'}});if(!r.ok)throw new Error(r.status);return r.json();}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 const KEY='traderscan_helius';
@@ -249,7 +252,7 @@ async function heliusIntel(ca,rc,launch,key,say){
       const fb=old.find(x=>(x.tokenTransfers||[]).some(y=>y.mint===ca&&y.toUserAccount===h.owner));
       const firstBuy=fb?fb.timestamp:null;
       out.push({owner:h.owner,pct:h.pct||0,funder:complete?funder:null,fresh:complete&&txs.length<=30,complete,firstBuy,
-        sniper:!!(launch&&firstBuy&&firstBuy-launch<=60),fundedByDev:!!(creator&&funder===creator)});
+        sniper:!!(launch&&firstBuy&&firstBuy>=launch&&firstBuy-launch<=60),fundedByDev:!!(complete&&creator&&funder===creator)});
     }catch(e){out.push({owner:h.owner,pct:h.pct||0,err:true})}
   }
   let devOut=null,devSells=0;
@@ -264,7 +267,7 @@ async function heliusIntel(ca,rc,launch,key,say){
 
 
 /* ---------- Plan B when RugCheck cannot build its report ---------- */
-async function rpc(url,method,params){const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(!r.ok)throw new Error(r.status);const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result;}
+async function rpc(url,method,params){const r=await fetch(url,{method:'POST',signal:AbortSignal.timeout(9000),headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(!r.ok)throw new Error(r.status);const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result;}
 async function rcFallback(ca,pair,pump,key){
   const url=key?'https://mainnet.helius-rpc.com/?api-key='+encodeURIComponent(key):'https://api.mainnet-beta.solana.com';
   const [sum,acc]=await Promise.all([get('https://api.rugcheck.xyz/v1/tokens/'+ca+'/report/summary').catch(()=>null),rpc(url,'getAccountInfo',[ca,{encoding:'jsonParsed'}]).catch(()=>null)]);
@@ -273,21 +276,21 @@ async function rcFallback(ca,pair,pump,key){
   const fc=ext.transferFeeConfig,bps=+(fc?.newerTransferFee?.transferFeeBasisPoints??fc?.olderTransferFee?.transferFeeBasisPoints??0);
   const hook=ext.transferHook&&ext.transferHook.programId&&ext.transferHook.programId!=='11111111111111111111111111111111';
   const supply=+(info?.supply||0);
-  const rc={_partial:true,mintAuthority:info?info.mintAuthority||null:null,freezeAuthority:info?info.freezeAuthority||null:null,
+  const rc={_partial:true,_mintRead:!!info,mintAuthority:info?info.mintAuthority||null:null,freezeAuthority:info?info.freezeAuthority||null:null,
     token:{supply:info?.supply,decimals:info?.decimals},risks:sum?.risks||[],tokenExtensions:hook?{transferHook:true}:{},
     tokenMeta:ext.tokenMetadata?{mutable:!!(ext.tokenMetadata.updateAuthority&&ext.tokenMetadata.updateAuthority!=='11111111111111111111111111111111')}:{},
     markets:pair?[{pubkey:pair.pairAddress,lp:{lpLockedPct:sum?.lpLockedPct??null}}]:[],topHolders:[],totalHolders:null,creator:pump?.creator||null};
   if(fc)rc.transferFee={pct:bps/100,authority:fc.transferFeeConfigAuthority||null};
   try{const big=(await rpc(url,'getTokenLargestAccounts',[ca]))?.value||[];
     const own=big.length?(await rpc(url,'getMultipleAccounts',[big.map(b=>b.address),{encoding:'jsonParsed'}]))?.value||[]:[];
-    rc.topHolders=big.map((b,i)=>({address:b.address,owner:own[i]?.data?.parsed?.info?.owner||b.address,pct:supply?(+b.amount)/supply*100:0}));}catch(e){}
+    rc.topHolders=big.map((b,i)=>({address:b.address,owner:own[i]?.data?.parsed?.info?.owner,pct:supply?(+b.amount)/supply*100:0})).filter(h=>h.owner&&supply>0);}catch(e){}
   if(rc.creator){try{const r=await rpc(url,'getTokenAccountsByOwner',[rc.creator,{mint:ca},{encoding:'jsonParsed'}]);rc.creatorBalance=(r?.value||[]).reduce((a,x)=>a+(+(x.account?.data?.parsed?.info?.tokenAmount?.amount)||0),0);}catch(e){}}
   return rc;
 }
 /* ---------- Bot patterns in recent trades ---------- */
 function botSignals(trades){
   const sig=[];if(!trades||!trades.length)return sig;
-  const tr=trades.map(x=>x.attributes).filter(Boolean);
+  const tr=trades.map(x=>x.attributes).filter(a=>a&&a.tx_from_address&&a.block_number!=null&&a.from_token_amount!=null&&a.to_token_amount!=null);
   const by={};tr.forEach(a=>{(by[a.tx_from_address]=by[a.tx_from_address]||[]).push(a)});
   let resale=0,fixed=0,sameBlock=0;
   for(const w in by){const l=by[w];
@@ -310,103 +313,129 @@ function botSignals(trades){
 }
 
 /* ---------- Scoring ---------- */
-function analyze(ca,rc,pair,orders,trades,pump,hx,now){let taxPct=0,taxAuth=false,taxFeeAuth=null,hasFee=false;const scam=[];
+for(const [l,v] of Object.entries({"en": ["Secondary pool; ownership not verified", "Locker not attributable to main pool"], "fr": ["Pool secondaire ; propriétaire non vérifié", "Locker non attribuable au pool principal"], "es": ["Pool secundario; propietario no verificado", "Bloqueo no atribuible al pool principal"], "ar": ["مجمع ثانوي؛ المالك غير مؤكد", "تعذر ربط القفل بالمجمع الرئيسي"], "zh": ["次级池；所有者未核实", "无法确认锁仓属于主池"], "hi": ["द्वितीयक पूल; स्वामी असत्यापित", "लॉक को मुख्य पूल से जोड़ना संभव नहीं"]})) Object.assign(D[l],{secondaryPool:v[0],lockerUnmapped:v[1]});
+for(const [l,v] of Object.entries({"en": ["Contract audit", "Liquidity audit", "Holders audit", "Bundles & linked wallets", "Developer audit", "Trading & bot analysis", "Social & community audit", "Contract audit incomplete", "Contract audit passed", "Critical contract risk", "Active program: review required", "X followers / engagement: not verified", "Website accessibility: not verified"], "fr": ["Audit du contrat", "Audit de liquidité", "Audit des holders", "Bundles et wallets liés", "Audit du développeur", "Trading et bots", "Audit social et communautaire", "Audit du contrat incomplet", "Audit du contrat validé", "Risque critique du contrat", "Programme actif : analyse nécessaire", "Abonnés et engagement X : non vérifiés", "Accessibilité du site : non vérifiée"], "es": ["Auditoría del contrato", "Auditoría de liquidez", "Auditoría de holders", "Bundles y wallets vinculadas", "Auditoría del desarrollador", "Trading y bots", "Auditoría social", "Auditoría incompleta", "Auditoría superada", "Riesgo crítico del contrato", "Programa activo: revisar", "Seguidores e interacción X: sin verificar", "Acceso web: sin verificar"], "ar": ["تدقيق العقد", "تدقيق السيولة", "تدقيق الحائزين", "الحزم والمحافظ المرتبطة", "تدقيق المطور", "التداول والروبوتات", "تدقيق المجتمع", "تدقيق غير مكتمل", "نجح التدقيق", "خطر حرج في العقد", "برنامج نشط: يلزم الفحص", "متابعو وتفاعل X: غير متحقق", "إتاحة الموقع: غير متحققة"], "zh": ["合约审计", "流动性审计", "持有人审计", "捆绑与关联钱包", "开发者审计", "交易与机器人", "社交与社区审计", "合约审计不完整", "合约审计通过", "合约严重风险", "程序活跃：需要审查", "X 粉丝与互动：未验证", "网站可访问性：未验证"], "hi": ["कॉन्ट्रैक्ट ऑडिट", "लिक्विडिटी ऑडिट", "होल्डर ऑडिट", "बंडल और जुड़े वॉलेट", "डेवलपर ऑडिट", "ट्रेडिंग और बॉट", "सोशल और समुदाय ऑडिट", "ऑडिट अधूरा", "ऑडिट सफल", "गंभीर कॉन्ट्रैक्ट जोखिम", "सक्रिय प्रोग्राम: समीक्षा आवश्यक", "X फॉलोअर और सहभागिता: असत्यापित", "वेबसाइट उपलब्धता: असत्यापित"]})) ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "auditIncomplete", "auditPassed", "auditCritical", "hookReview", "socialXUnknown", "webUnknown"].forEach((k,i)=>D[l][k]=v[i]);
+function analyze(ca,rc,pair,orders,trades,pump,hx,now,jup=null){let taxPct=0,taxAuth=false,taxFeeAuth=null,hasFee=false;const scam=[], historical=[]; const critical=x=>{if(!scam.includes(x))scam.push(x)};
   now=now||Date.now()/1000;
   const S=[],red=[],green=[];let authRed=false;
   const add=(i,score,items,info)=>S.push({info:!!info,name:(S.length+1)+'. '+t('s'+i),score:score==null?null:clamp(Math.round(score*10)/10,0,10),items});
   const sup=+(rc?.token?.supply)||0;
   const onCurve=pump&&pump.complete===false;
   // 1 contract: authorities, tax, transfer hook, can you sell
-  if(rc){const mint=rc.mintAuthority??rc.token?.mintAuthority,frz=rc.freezeAuthority??rc.token?.freezeAuthority,fee=+(rc.transferFee?.pct||0),feeAuth=rc.transferFee?.authority,mut=rc.tokenMeta?.mutable;
+  if(rc&&(!rc._partial||rc._mintRead)){const mint=rc.mintAuthority??rc.token?.mintAuthority,frz=rc.freezeAuthority??rc.token?.freezeAuthority,fee=+(rc.transferFee?.pct||0),feeAuth=rc.transferFee?.authority,mut=rc.tokenMeta?.mutable;
     taxPct=fee;taxAuth=!!rc.transferFee&&!!feeAuth&&feeAuth!=='11111111111111111111111111111111';
     const ext=rc.tokenExtensions||rc.token_extensions||rc.token?.extensions||{};
-    const hook=!!(ext.transferHook||ext.transfer_hook)||(rc.risks||[]).some(r=>/hook/i.test(r.name||''));
+    const ai=rc._audit?.info, legacy=rc._audit?.owner==='TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', modern=rc._audit?.owner==='TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb';
+    const known=!!ai&&(legacy||modern&&Array.isArray(ai.extensions));const ex=Object.fromEntries((ai?.extensions||[]).map(e=>[e.extension,e.state||{}]));const active=x=>!!x&&x!=='11111111111111111111111111111111';
+    const hook=known?active(ex.transferHook?.programId):!!(ext.transferHook||ext.transfer_hook)||(rc.risks||[]).some(r=>/hook/i.test(r.name||''));
     let s=10;const it=[];
-    if(mint){authRed=true;s-=4;red.push(t('f_mint'));it.push('🔴 '+t('mintOn'));}else it.push('🟢 '+t('mintOff'));
-    if(frz){s=0;red.push(t('f_frz'));it.push('🔴 '+t('frzOn')+' · '+t('frzScam'));scam.push(t('sc_frz'));}else it.push('🟢 '+t('frzOff'));
-    if(hook){s=0;red.push(t('f_hook'));it.push('🔴 '+t('hookOn'));scam.push(t('sc_hook'));}else it.push('🟢 '+t('noHook'));
+    if(mint){critical(t("f_mint"));authRed=true;s-=4;red.push(t('f_mint'));it.push('🔴 '+t('mintOn'));}else it.push((rc._mintRead||Object.hasOwn(rc,'mintAuthority')||Object.hasOwn(rc.token||{},'mintAuthority'))?'🟢 '+t('mintOff'):'⚪ '+t('unknown')+' — Mint Authority');
+    if(frz){s=0;red.push(t('f_frz'));it.push('🔴 '+t('frzOn')+' · '+t('frzScam'));scam.push(t('sc_frz'));}else it.push((rc._mintRead||Object.hasOwn(rc,'freezeAuthority')||Object.hasOwn(rc.token||{},'freezeAuthority'))?'🟢 '+t('frzOff'):'⚪ '+t('unknown')+' — Freeze Authority');
+    if(hook){s-=2;it.push('🟡 '+t('hookReview'));if(known&&active(ex.transferHook?.authority)){critical(t('sc_hook'));s=0;}}else it.push(known?'🟢 '+t('noHook'):'⚪ '+t('unknown')+' — Transfer hook');
+    it.push('ℹ️ '+(legacy?'SPL Token':modern?'Token-2022':t('unknown'))+' — RPC');
+    const check=(name,bad)=>{it.push((!known?'⚪':bad?'🔴':'🟢')+' '+name+' — '+(!known?t('unknown'):bad?t('auditCritical'):t('auditPassed')));if(known&&bad){critical(name);s=0;}};
+    check('Permanent Delegate',active(ex.permanentDelegate?.delegate));check('Pausable',!!(ex.pausableConfig?.paused||active(ex.pausableConfig?.authority)||ex.pausable?.paused||active(ex.pausable?.authority)));check('Default Account State',String(ex.defaultAccountState?.state||'').toLowerCase()==='frozen');check('Non-transferable',Object.hasOwn(ex,'nonTransferable'));
+    it.push('⚪ Blacklist — '+t('unknown'));
     if(fee>10){s=0;red.push(t('f_tax',fee));it.push('🔴 '+t('tax',fee));scam.push(t('sc_tax',fee));}
     else if(fee>=3){const pen=fee>5?2:1;s-=pen;red.push(t('f_tax',fee));it.push('🔴 '+t('tax',fee));it.push('🟡 '+t('taxPen',fee,pen));}
     else if(fee>0)it.push('🟡 '+t('tax',fee));
-    else it.push('🟢 '+t('noTax'));
+    else it.push(known?'🟢 '+t('noTax'):'⚪ '+t('unknown')+' — Transfer fee');
     if(rc.transferFee){if(taxAuth){s=0;red.push(t('f_taxAuth'));it.push('🔴 '+t('taxAuth',sol(feeAuth)));scam.push(t('sc_auth'));}else it.push('🟢 '+t('taxFixed'));}
     if(pair){const b=pair.txns?.h24?.buys||0,se=pair.txns?.h24?.sells||0;
-      if(b>=15&&se===0){s=0;it.push('🔴 '+t('hpYes',b));red.push(t('f_honeypot'));scam.push(t('sc_honey'));}
+      if(b>=15&&se===0){s=0;it.push('🔴 '+t('hpYes',b));red.push(t('f_honeypot'));/* no sells is a suspicion, not a confirmed honeypot */}
       else if(b>=15&&se/(b+se)<.05)it.push('🟡 '+t('hpSus',se,b));
       else if(b+se>=5)it.push('🟢 '+t('hpOk',se));
       else it.push('⚪ '+t('hpNa'));}
-    if(mut){s-=1;it.push('🟡 '+t('metaMut'));}else it.push('🟢 '+t('metaLock'));
+    if(mut){s-=1;it.push('🟡 '+t('metaMut'));}else it.push(mut===false?'🟢 '+t('metaLock'):'⚪ '+t('unknown'));
     (rc.risks||[]).filter(r=>r.level==='danger').forEach(r=>it.push('🔴 '+t('rcRisk',esc(r.name))));
     (rc.risks||[]).filter(r=>r.level==='warn').forEach(r=>it.push('🟡 '+t('rcRisk',esc(r.name))));
-    if(!mint&&!frz&&!fee&&!hook&&!taxAuth)green.push(t('f_clean'));
-    add(1,s,it);}else add(1,null,['⚪ '+t('na_rc')]);
+    if(rc._mintRead&&!mint&&!frz&&!fee&&!hook&&!taxAuth)green.push(t('f_clean'));
+    it.unshift(scam.length?'🔴 '+t('auditCritical'): '⚪ '+t('auditIncomplete'));add(1,known?s:Math.min(s,6),it);}else add(1,null,['⚪ '+t('na_rc')]);
   // 2 liquidity
   const liq=pair?.liquidity?.usd??rc?.totalMarketLiquidity;let lock=null,unlock=null;
   if(rc?.markets?.length){const m=[...rc.markets].sort((a,b)=>((b.lp?.quoteUSD||0)+(b.lp?.baseUSD||0))-((a.lp?.quoteUSD||0)+(a.lp?.baseUSD||0)))[0];lock=m.lp?.lpLockedPct??null;}
-  const lk=Object.values(rc?.lockers||{}).map(l=>+l.unlockDate).filter(d=>d>0).sort((a,b)=>a-b);
+  const primary=(rc?.markets||[]).slice().sort((a,b)=>((b.lp?.quoteUSD||0)+(b.lp?.baseUSD||0))-((a.lp?.quoteUSD||0)+(a.lp?.baseUSD||0)))[0];
+  const lk=Object.values(rc?.lockers||{}).filter(l=>primary&&(l.market===primary.pubkey||l.marketId===primary.pubkey||l.lpMint&&l.lpMint===primary.lp?.lpMint)).map(l=>{const v=l.unlockDate;let n=Number(v);if(!Number.isFinite(n))n=Date.parse(v)/1000;return n>1e12?n/1000:n}).filter(d=>d>0).sort((a,b)=>a-b);
+  if(!onCurve&&lock!=null&&Number(lock)<50)critical(t("lpLock",pct(lock)));
+  if(!onCurve&&lk.length)critical(t("datedLP"));
   {const it=[];let s=0;
     if(onCurve){s+=4;it.push('ℹ️ '+t('curve'));}
-    else if(lock!=null){s+=lock/100*9;it.push((lock>=95?'🟢':lock>=50?'🟡':'🔴')+' '+t('lpLock',pct(lock)));lock>=95?green.push(t('f_lpOk')):lock<50&&red.push(t('f_lpNo'));}
+    else if(lock!=null){s+=lock/100*9;it.push((lock>=90?'🟢':lock>=50?'🟡':'🔴')+' '+t('lpLock',pct(lock)));lock<50&&red.push(t('f_lpNo'));}
     else it.push('⚪ '+t('lpUnk'));
+    for(const m of (rc?.markets||[])){if(m===primary)continue;it.push('ℹ️ '+esc(short(m.pubkey||''))+' — LP: '+(m.lp?.lpLockedPct==null?t('unknown'):pct(m.lp.lpLockedPct))+' — '+t('secondaryPool'));}
+    if(Object.keys(rc?.lockers||{}).length&&!lk.length)it.push('⚪ '+t('lockerUnmapped'));
     if(lk.length){const fut=lk.filter(d=>d>now);
-      if(fut.length){unlock=fut[0];const soon=unlock-now<7*86400;it.push((soon?'🔴':unlock-now<30*86400?'🟡':'🟢')+' '+t('unlockOn',day(unlock),ago(unlock-now)));if(soon){s-=2;red.push(t('f_unlock',ago(unlock-now)))}}
+      if(fut.length){unlock=fut[0];const soon=unlock-now<7*86400;it.push('🔴'+' '+t('unlockOn',day(unlock),ago(unlock-now)));if(soon){s-=2;red.push(t('f_unlock',ago(unlock-now)))}}
       else it.push('🔴 '+t('lockExp',day(lk[lk.length-1])));}
-    else if(!onCurve&&lock!=null&&lock>=95)it.push('🟢 '+t('burned'));
+    else if(!onCurve&&lock!=null&&lock>=90)it.push('⚪ '+t('unknown')+' — LP unlock date');
     if(liq!=null){const mcap=pair?.marketCap??pair?.fdv;it.push('ℹ️ '+t('poolLiq',usd(liq)));
       if(!onCurve&&mcap>0){const r=liq/mcap*100;s+=r>=30?1:r>=10?-1:r>=5?-2:r>=3?-3:r>=1?-5:-6;it.push((r>=30?'🟢':r>=10?'🟡':'🔴')+' '+t('liqRatio',r.toFixed(0)+'%'));r>=30&&green.push(t('f_liqRatio',r.toFixed(0)+'%'));r<10&&red.push(t('f_lowLiq',r.toFixed(0)+'% MC'));}}else it.push('⚪ '+t('liqUnk'));
-    add(2,lock==null&&liq==null&&!onCurve?null:s,it);}
+    add(2,lock==null&&!onCurve?null:s,it);}
   // 3 holders
-  if(rc){const pools=new Set((rc.markets||[]).map(m=>m.pubkey));const ka=rc.knownAccounts||{};
-    const hs=(rc.topHolders||[]).filter(h=>!pools.has(h.owner)&&!['AMM','LOCKER'].includes(ka[h.owner]?.type));
+  if(rc?.topHolders?.length){const pools=new Set((rc.markets||[]).map(m=>m.pubkey));const ka=rc.knownAccounts||{};
+    const owners=new Map(); for(const h of rc.topHolders||[]){if(!h.owner||pools.has(h.owner)||pools.has(h.address)||/amm|pool|locker|burn|vault/i.test(ka[h.owner]?.type||ka[h.address]?.type||'')||h.owner==='11111111111111111111111111111111'||!Number.isFinite(Number(h.pct)))continue;const old=owners.get(h.owner);owners.set(h.owner,{...h,pct:Number(h.pct)+(old?.pct||0),insider:!!(h.insider||old?.insider)});}const hs=[...owners.values()].sort((a,b)=>b.pct-a.pct);
     const top10=hs.slice(0,10).reduce((a,h)=>a+(h.pct||0),0),max=hs[0]?.pct||0,n=rc.totalHolders||0,nNa=rc.totalHolders==null;
-    const dev=sup?(+rc.creatorBalance||0)/sup*100:0;
+    const dev=sup&&rc.creatorBalance!=null?Number(rc.creatorBalance)/sup*100:null;
     const team=hs.filter(h=>h.insider).reduce((a,h)=>a+(h.pct||0),0);
+    if(!rc._partial){if(top10>40)critical(t("top10",pct(top10)));if(max>10)critical(t("biggest",pct(max)));if(team>10)critical(t("teamW",pct(team)));}
     let s=(nNa?2:n<100?0:n<500?1:n<1000?2:n<3000?3:4)+(top10<20?4:top10<30?3:top10<40?2:top10<50?1:0)+(max<5?2:max<10?1:0);
     if(team>=10)s-=2;
-    add(3,s,[nNa?'⚪ '+t('holdersNa'):(n>=1000?'🟢':'🟡')+' '+t('holdersN',n.toLocaleString('en')),(top10<30?'🟢':top10<50?'🟡':'🔴')+' '+t('top10',pct(top10)),(max<5?'🟢':max<10?'🟡':'🔴')+' '+t('biggest',pct(max)+(hs[0]?' ('+sol(hs[0].owner)+')':'')),(dev>5?'🔴':'🟢')+' '+t('devW',pct(dev)),(team<5?'🟢':team<10?'🟡':'🔴')+' '+t('teamW',pct(team))]);
+    add(3,s,[nNa?'⚪ '+t('holdersNa'):(n>=1000?'🟢':'🟡')+' '+t('holdersN',n.toLocaleString('en')),(top10<30?'🟢':top10<50?'🟡':'🔴')+' '+t('top10',pct(top10)),(max<5?'🟢':max<10?'🟡':'🔴')+' '+t('biggest',pct(max)+(hs[0]?' ('+sol(hs[0].owner)+')':'')),dev==null?'⚪ '+t('unknown')+' — Dev':(dev>5?'🔴':'🟢')+' '+t('devW',pct(dev)),(team<5?'🟢':team<10?'🟡':'🔴')+' '+t('teamW',pct(team))]);
+    const observed=hs.filter(h=>Number.isFinite(+h.pct)&&+h.pct>0).sort((a,b)=>b.pct-a.pct).slice(0,20);
+    S[S.length-1].items.push('ℹ️ '+t('top20',pct(observed.reduce((a,h)=>a+ +h.pct,0))));
+    let group=[];for(let i=0;i<observed.length;i++){const g=observed.slice(i).filter(h=>+h.pct>=1&&+h.pct>=+observed[i].pct*.95);if(g.length>group.length)group=g;}
+    for(let i=0;i<observed.length;i++){const g=observed.slice(i).filter(h=>+h.pct>=+observed[i].pct*.99);const total=g.reduce((a,h)=>a+ +h.pct,0);if(g.length>=5&&total>10){critical(t('similar',g.length,pct(total)));S[S.length-1].items.push('🔴 '+t('similar',g.length,pct(total)));break;}}
+    if(group.length>=4){const total=group.reduce((a,h)=>a+ +h.pct,0);S[S.length-1].items.push('🟡 '+t('similar',group.length,pct(total)));S[S.length-1].score=Math.max(0,S[S.length-1].score-(total>=20?3:1));red.push(t('similarFlag'));}
     top10>=50&&red.push(t('f_top10',pct(top10)));team>=10&&red.push(t('f_team',pct(team)));n>=1000&&green.push(t('f_holders',n.toLocaleString('en')));}else add(3,null,['⚪ '+t('na_rc')]);
   // 4 linked wallets
   {const it=[];let s=null;
-    if(rc){const nets=rc.insiderNetworks||[];
-      const held=sup?nets.reduce((a,x)=>a+(+(x.currentHolding??x.tokenAmount)||0),0)/sup*100:0;const flagged=(rc.topHolders||[]).filter(h=>h.insider).length;
-      s=(held<2?10:held<5?8:held<10?6:held<20?3:0)-flagged;
-      it.push((held<5?'🟢':held<10?'🟡':'🔴')+' '+t('netHeld',pct(held)),'ℹ️ '+t('netInfo',rc.graphInsidersDetected||0,nets.length),(flagged?'🔴 ':'🟢 ')+t('flagged',flagged));
+    if(rc&&!rc._partial&&Array.isArray(rc.insiderNetworks)){const nets=rc.insiderNetworks;
+      const known=sup>0&&nets.length>0&&nets.every(x=>x.currentHolding!=null&&Number.isFinite(Number(x.currentHolding)));const held=known?nets.reduce((a,x)=>a+Number(x.currentHolding),0)/sup*100:null;const flagged=(rc.topHolders||[]).filter(h=>h.insider).length;
+      s=held==null?null:(held<2?10:held<5?8:held<10?6:held<20?3:0)-flagged;if(held>5)critical(t('netHeld',pct(held)));if(nets.length)historical.push(t('netInfo',rc.graphInsidersDetected||0,nets.length));
+      it.push(held==null?'⚪ '+t('unknown')+' — '+t('s4'):(held<=5?'🟡':'🔴')+' '+t('netHeld',pct(held)),'ℹ️ '+t('netInfo',rc.graphInsidersDetected||0,nets.length),(flagged?'🔴 ':'🟢 ')+t('flagged',flagged));
       held>=10&&red.push(t('f_ins',pct(held)));}
     if(hx){const sn=hx.holders.filter(h=>h.sniper),fr=hx.holders.filter(h=>h.fresh),fd=hx.holders.filter(h=>h.fundedByDev);
       const snP=sn.reduce((a,h)=>a+h.pct,0);
       s=s==null?10:s;
-      hx.clusters.forEach(c=>{it.push('🔴 '+t('cluster',c.size,sol(c.funder),pct(c.pct)));s-=c.size>=3?4:2;});
+      hx.clusters.forEach(c=>{if(c.pct>10)critical(t('cluster',c.size,sol(c.funder),pct(c.pct)));it.push('🔴 '+t('cluster',c.size,sol(c.funder),pct(c.pct)));s-=c.size>=3?4:2;});
       if(hx.clusters.length)red.push(t('f_clusters',hx.clusters.length));else it.push('🟢 '+t('noCluster'));
-      if(fd.length){it.push('🔴 '+t('devFunded',fd.length));red.push(t('f_devFund'));s-=3;}
+      if(fd.length){const dp=fd.reduce((a,h)=>a+h.pct,0);if(dp>5)critical(t('devFunded',fd.length)+' — '+pct(dp));it.push('🔴 '+t('devFunded',fd.length));red.push(t('f_devFund'));s-=3;}
       if(sn.length){it.push((snP>=5?'🔴':'🟡')+' '+t('snipers',sn.length,pct(snP)));if(snP>=5)red.push(t('f_snip',pct(snP)));s-=snP>=5?2:1;}else it.push('🟢 '+t('noSniper'));
       if(fr.length>=3){it.push('🟡 '+t('fresh',fr.length));s-=1;}
       if(hx.errors)it.push('⚪ '+t('unread',hx.errors));
+      hx.clusters.forEach(c=>it.push('ℹ️ '+sol(c.funder)+' → '+c.size+' wallets · '+pct(c.pct))); 
     }else it.push('⚪ '+t('needKey'));
+    it.push('⚪ '+t('launchUnknown'));
     add(4,s,it);}
   // 5 dev
-  if(rc){const cb=+rc.creatorBalance||0,p=sup?cb/sup*100:0;const it=[];let s=p>10?2:p>5?5:p>1?8:10;
-    it.push((p>5?'🔴':'🟢')+' '+t('devHolds',pct(p))+(p===0?t('devNone'):''));
+  if(rc&&rc.creatorBalance!=null&&sup>0){const cb=+rc.creatorBalance||0,p=sup?cb/sup*100:0;const it=[];let s=p>10?2:p>5?5:p>1?8:10;
+    it.push((p>5?'🔴':'🟢')+' '+t('devHolds',pct(p)));
     if(hx&&hx.devOut!=null)it.push(hx.devOut>0?'🟡 '+t('devSold',Math.round(hx.devOut).toLocaleString('en'))+(hx.devSells?t('swaps',hx.devSells):''):'🟢 '+t('devNoSale'));
     const past=(rc.creatorTokens||[]).filter(x=>x.mint!==ca);
     if(past.length){const dead=past.filter(x=>(+x.marketCap||0)<1e4).length,serial=past.length>=5&&dead/past.length>.7;
       it.push((serial?'🔴':past.length>=3?'🟡':'🟢')+' '+t('pastCoins',past.length,dead));
       past.slice(0,5).forEach(x=>it.push('ℹ️ <span dir="ltr">'+esc(short(x.mint))+' · MC '+usd(+x.marketCap)+(x.createdAt?' · '+esc(String(x.createdAt).slice(0,10)):'')+'</span>'));
-      if(serial){s-=3;red.push(t('f_serial',past.length))}else if(past.length>=3)s-=1;}
-    else it.push('🟢 '+t('noPast'));
+      if(serial)historical.push(t('f_serial',past.length));}
+    else it.push('⚪ '+t('unknown')+' — '+t('noPast'));
     if(sup&&(pump||/pump$/.test(ca))){const dec=+(rc.token?.decimals??6),now_=sup/Math.pow(10,dec),burn=1e9-now_;
       if(burn>1)it.push('🔥 '+t('burnT',Math.round(burn).toLocaleString('en'),pct(burn/1e9*100))+' · '+t('burnNote'));else it.push('ℹ️ '+t('noBurn'));}
-    if(rc.rugged){s=0;red.push(t('f_rugged'));it.push('🔴 '+t('rugged'));}
+    if(rc.rugged){historical.push(t('rugged'));it.push('🟡 '+t('rugged'));}
     if(rc.creator)it.push('🔎 '+t('devW','<a href="https://pump.fun/profile/'+esc(rc.creator)+'" target="_blank" rel="noopener">'+t('pfProfile')+'</a> · '+sol(rc.creator)));
-    p>5&&red.push(t('f_devHolds',pct(p)));add(5,s,it);}else add(5,null,['⚪ '+t('na_rc')]);
+    if(p>5){red.push(t('f_devHolds',pct(p)));critical(t('f_devHolds',pct(p)));}add(5,s,it);}else add(5,null,['⚪ '+t('na_rc')]);
   // 6 trading: information only, no effect on the score
-  {const it=['ℹ️ '+t('infoNote')];
+  {const it=[];
     if(pair){const v=pair.volume?.h24||0,b=pair.txns?.h24?.buys||0,se=pair.txns?.h24?.sells||0,pc=pair.priceChange||{},r=b+se?b/(b+se):0;
       const sg=x=>x==null?'n/a':'<span dir="ltr">'+(x>0?'+':'')+x+'%</span>';
       it.push('ℹ️ '+t('vol',usd(v)),'ℹ️ '+t('trades',b,se,Math.round(r*100)),'ℹ️ '+t('priceCh',sg(pc.m5),sg(pc.h1),sg(pc.h6),sg(pc.h24)));}
     else it.push('⚪ '+t('noPair'));
     const bots=botSignals(trades);
-    if(trades){if(bots.length){bots.forEach(x=>it.push('🟡 '+t('bot',x)));if(bots.length>=3)it.push('🟡 '+t('botPump'));}else it.push('🟢 '+t('noBot'));}else it.push('⚪ '+t('tradesNa'));
-    add(6,null,it,true);}
+    if(trades){if(bots.length){bots.forEach(x=>it.push('🟡 '+t('bot',x)));if(bots.length>=3)it.push('🟡 '+t('botPump'));}else it.push((trades.length>=20?'ℹ️ ':'⚪ ')+t('noBot')+' — '+t('sample',trades.length));}else it.push('⚪ '+t('tradesNa'));
+    const organic=jup?.organicScore==null?null:Number(jup.organicScore);let ts=null;
+    if(pair?.liquidity?.usd>0&&pair?.volume?.h24!=null)it.push('ℹ️ '+t('turnover',(pair.volume.h24/pair.liquidity.usd).toFixed(1)));
+    if(Array.isArray(trades)&&trades.length){it.push('ℹ️ '+t('sample',trades.length));if(trades.length>=20)ts=Math.max(2,8-bots.length*1.5);}
+    if(Number.isFinite(organic)&&organic>=0&&organic<=100){it.push((organic<30?'🟡 ':'ℹ️ ')+t('organic',organic));ts=ts==null?organic/10:Math.min(ts,organic/10);}else it.push('⚪ Jupiter: '+t('unknown'));
+    if(bots.length>=3||(organic!=null&&organic<30))it.push('🟡 '+t('riskFlag'));
+    add(6,ts,it);}
   // 7 social
   {const info=pair?.info||{},soc=info.socials||[],o=orders?.orders||(Array.isArray(orders)?orders:[]);
     const urls=(info.websites||[]).map(x=>x.url).concat(soc.map(x=>x.url)).concat([pump?.website,pump?.twitter,pump?.telegram]).filter(u=>/^https:\/\//.test(u||''));
@@ -422,12 +451,16 @@ function analyze(ca,rc,pair,orders,trades,pump,hx,now){let taxPct=0,taxAuth=fals
     it.push('🔎 '+t('xAge',twu?t('xAgeP','<a href="'+esc(twu)+'" target="_blank" rel="noopener">'+t('theProfile')+'</a>'):''));
     it.push('🔎 '+t('kol','<a href="https://x.com/search?q='+encodeURIComponent(ca)+'&f=live" target="_blank" rel="noopener">'+t('searchCA')+'</a>'+(sym?' · <a href="https://x.com/search?q='+encodeURIComponent('$'+sym)+'&f=live" target="_blank" rel="noopener">'+t('searchSym','<span dir="ltr">$'+esc(sym)+'</span>')+'</a>':'')));
     [...new Set(urls)].forEach(u=>it.push('🔗 <a href="'+esc(u)+'" target="_blank" rel="noopener" dir="ltr">'+esc(u.replace(/^https:\/\/(www\.)?/,'').slice(0,40))+'</a>'));
-    cto&&green.push(t('f_cto'));add(7,pair||orders||pump?s:null,it);}
+    it.push('⚪ '+t('socialXUnknown'),'⚪ '+t('webUnknown'));if(pair?.boosts?.active!=null)it.push('ℹ️ '+t('boost',pair.boosts.active));add(7,null,it,true);}
   // 8 final
   if(rc?._partial)S.forEach(x=>{if([t('s1'),t('s4'),t('s5')].some(n=>x.name.endsWith(n)))x.items.unshift('⚪ '+t('rcPartial'));if(!hx&&x.name.endsWith(t('s4')))x.score=null;});
   const W=[.25,.2,.15,.1,.1,.1,.1];let tot=0,w=0;S.forEach((x,i)=>{if(x.score!=null){tot+=x.score*W[i];w+=W[i]}});
-  let score=w?tot/w:null;
-  if(score!=null){if(authRed)score=Math.min(score,3);if(!onCurve&&lock!=null&&lock<50)score=Math.min(score,4);if(unlock&&unlock-now<7*86400)score=Math.min(score,4);if(hx&&hx.clusters.some(c=>c.pct>=10))score=Math.min(score,4);if(taxPct>5&&taxPct<=10)score-=2;else if(taxPct>=3&&taxPct<=5)score-=1;if(scam.length||rc?.rugged)score=1;score=clamp(Math.round(score*10)/10,1,10);}
+  let score=w>=.5?tot/w:null;
+  if(score!=null){if(authRed)score=Math.min(score,3);if(!onCurve&&lock!=null&&lock<50)score=Math.min(score,4);if(unlock&&unlock-now<7*86400)score=Math.min(score,4);if(hx&&hx.clusters.some(c=>c.pct>=10))score=Math.min(score,4);if(taxPct>5&&taxPct<=10)score-=2;else if(taxPct>=3&&taxPct<=5)score-=1;if(scam.length)score=1;score=clamp(Math.round(score*10)/10,1,10);}
+  if(score!=null&&w<.7)score=Math.min(score,6);if(score!=null)score=Math.min(score,8);if(scam.length)score=1;
+  if(historical.length)S.push({name:t('historyRisk'),score:null,info:true,items:historical.map(x=>'🟡 '+esc(x))});
+  S.push({name:t('conclusion'),score:null,info:true,items:[scam.length?'🔴 '+t('scamT')+' — 1/10':score==null?'⚪ '+t('noEnough'):'ℹ️ '+t('noCritical')+' — '+score+'/10',...scam.map(x=>'🔴 '+esc(x)),t('coverage',Math.round(w/.9*100)),t('caution')] });
+  S.unshift({name:t('overview'),score:null,info:true,items:['MC: '+usd(pair?.marketCap),'LP: '+usd(pair?.liquidity?.usd),'Vol 24h: '+usd(pair?.volume?.h24),t('holdersN',rc?.totalHolders??t('unknown'))]});
   return {S,score,red,green,scam};
 }
 const labelOf=sc=>sc==null?t('noEnough'):sc>=7?t('low'):sc>=4?t('med'):t('high');
@@ -438,7 +471,7 @@ const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&
   .replace(/🟢/g,'[OK]').replace(/🔴/g,'[RED]').replace(/🟡/g,'[WARN]').replace(/⚪/g,'[N/A]').replace(/ℹ️/g,'[i]').replace(/🔎/g,'[CHECK]').replace(/🔗/g,'[LINK]').replace(/👇/g,'').trim();
 const latin=s=>plain(s).replace(/→/g,'->').replace(/…/g,'...').replace(/·/g,'-').replace(/[^\x20-\x7E -ÿ]/g,'').trim();
 function load(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('load'));document.head.appendChild(s)})}
-function reportData(l){const keep=LANG;LANG=l;try{const r=analyze(inp.ca,inp.rc,inp.pair,inp.orders,inp.trades,inp.pf,inp.hx,inp.now);
+function reportData(l){const keep=LANG;LANG=l;try{const r=analyze(inp.ca,inp.rc,inp.pair,inp.orders,inp.trades,inp.pf,inp.hx,inp.now,inp.jup);
   return {...inp.meta,score:r.score,label:labelOf(r.score),red:r.red,green:r.green,S:r.S,src:'RugCheck, DexScreener, GeckoTerminal, Pump.fun'+(inp.hx?', Helius':''),title:t('r_title'),sc:t('r_score'),gf:t('r_green'),rf:t('r_red'),srcT:t('r_src','RugCheck, DexScreener, GeckoTerminal, Pump.fun'+(inp.hx?', Helius':'')),by:t('r_by'),scanned:t('scanned')}}finally{LANG=keep}}
 async function pdf(){
   if(!window.jspdf)await load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
@@ -478,7 +511,7 @@ async function ppt(){
 function render(){
   if(!inp)return;
   const {ca,rc,pair,orders,trades,pf,hx}=inp;
-  const res=analyze(ca,rc,pair,orders,trades,pf,hx,inp.now);
+  const res=analyze(ca,rc,pair,orders,trades,pf,hx,inp.now,inp.jup);
   const {sym,name,when}=inp.meta;
   const sc=res.score,col=sc==null?'var(--mute)':sc>=7?'var(--green)':sc>=4?'var(--amber)':'var(--red)';
   const label=labelOf(sc);
@@ -490,6 +523,7 @@ function render(){
   <div class="flags">${res.green.map(g=>'<span>🟢 '+esc(g)+'</span>').join('')}${res.red.map(r=>'<span>🔴 '+esc(r)+'</span>').join('')}</div>
   <p class="mute" style="font-size:14px;margin:8px 0 0">${t('price')} <span dir="ltr">${pair?'$'+esc(pair.priceUsd):'n/a'}</span> · MC <span dir="ltr">${usd(pair?.marketCap??pair?.fdv)}</span> · ${t('scanned')} <span dir="ltr">${when} UTC</span>${hx?' · '+t('deepOn'):''}</p></div></div>
   ${rows}
+  <div class="sec" style="padding:16px"><strong>${t('links')}</strong><div class="share">${[['DexScreener','https://dexscreener.com/solana/'],['Solscan','https://solscan.io/token/'],['Codex','https://scan.codex.io/sol/address/'],['Pumpdata','https://pumpdata.fun/check/'],['RugSignal','https://rugsignal.com/token/'],['RugCheck','https://rugcheck.xyz/tokens/'],['Bubblemaps','https://app.bubblemaps.io/sol/token/']].map(([n,u])=>`<a class="ghost" target="_blank" rel="noopener" href="${u}${esc(ca)}">${n}</a>`).join('')}</div></div>
   <div class="share"><button id="dPdf">${t('bPdf')}</button><button class="ghost" id="dPpt">${t('bPpt')}</button><button class="ghost" id="cpL">${t('bLink')}</button><button class="ghost" id="cpT">${t('bX')}</button><a class="ghost" href="https://rugcheck.xyz/tokens/${esc(ca)}" target="_blank" rel="noopener">${t('bRc')}</a></div>`;
   requestAnimationFrame(()=>{const v=document.querySelector('circle.v');if(v)v.style.strokeDashoffset=off});
   const link=location.origin+location.pathname+'?ca='+encodeURIComponent(ca);
@@ -505,14 +539,19 @@ async function scan(ca){
   ca=ca.trim();if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(ca)){say(()=>t('badCA'));return;}
   $('#go').disabled=true;$('#out').innerHTML='';inp=null;say(()=>t('scanning'));
   try{history.replaceState(null,'','?ca='+encodeURIComponent(ca))}catch(e){}
-  let [rc,ds,orders,pump]=await Promise.all([
+  let [rc,ds,orders,pump,jupiter]=await Promise.all([
     get('https://api.rugcheck.xyz/v1/tokens/'+ca+'/report').catch(()=>null),
     get('https://api.dexscreener.com/latest/dex/tokens/'+ca).catch(()=>null),
     get('https://api.dexscreener.com/orders/v1/solana/'+ca).catch(()=>null),
-    get('https://frontend-api-v3.pump.fun/coins/'+ca).catch(()=>null)]);
+    get('https://frontend-api-v3.pump.fun/coins/'+ca).catch(()=>null),
+    get('https://lite-api.jup.ag/tokens/v2/search?query='+encodeURIComponent(ca)).catch(()=>null)]);
+  const jup=Array.isArray(jupiter)?jupiter.find(x=>x.id===ca):null;
   const pf=pump&&pump.mint?pump:null;
-  const pair=(ds?.pairs||[]).filter(p=>p.chainId==='solana').sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0))[0]||null;
-  if(!rc)rc=await rcFallback(ca,pair,pf,store.get(KEY)).catch(()=>null);
+  const pair=(ds?.pairs||[]).filter(p=>p.chainId==='solana'&&p.baseToken?.address===ca).sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0))[0]||null;
+  if(!rc)rc=await rcFallback(ca,pair,pf,store.get(KEY)).catch(()=>null); if(!rc&&store.get(KEY))rc=await rcFallback(ca,pair,pf,'').catch(()=>null);
+  const rpcKey=store.get(KEY);const rpcUrls=[...(rpcKey?['https://mainnet.helius-rpc.com/?api-key='+encodeURIComponent(rpcKey)]:[]),'https://api.mainnet-beta.solana.com'];
+  let mintAudit=null;for(const url of rpcUrls){try{const a=await Promise.race([rpc(url,'getAccountInfo',[ca,{encoding:'jsonParsed',commitment:'confirmed'}]),new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),9000))]);const v=a?.value, p=v?.data?.parsed;if(p?.type==='mint'&&p.info){mintAudit={owner:v.owner,info:p.info};break}}catch(e){}}
+  if(mintAudit){rc=rc||{_partial:true,topHolders:[],markets:[]};rc._audit=mintAudit;rc._mintRead=true;rc.mintAuthority=mintAudit.info.mintAuthority;rc.freezeAuthority=mintAudit.info.freezeAuthority;rc.token={...rc.token,supply:mintAudit.info.supply,decimals:mintAudit.info.decimals};const ex=mintAudit.info.extensions;if(Array.isArray(ex)||mintAudit.owner==='TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'){const f=ex?.find(e=>e.extension==='transferFeeConfig')?.state;rc.transferFee=f?{pct:Math.max(Number(f.olderTransferFee?.transferFeeBasisPoints||0),Number(f.newerTransferFee?.transferFeeBasisPoints||0))/100,authority:f.transferFeeConfigAuthority}:null;}}
   let trades=null;if(pair)trades=await get('https://api.geckoterminal.com/api/v2/networks/solana/pools/'+pair.pairAddress+'/trades').then(j=>j.data).catch(()=>null);
   const key=store.get(KEY);let hx=null;
   if(key&&rc){const launch=pf?.created_timestamp?pf.created_timestamp/1000:pair?.pairCreatedAt?pair.pairCreatedAt/1000:null;
@@ -522,7 +561,7 @@ async function scan(ca){
   const hOk=hx&&hx.holders.length&&hx.errors<hx.holders.length;
   const miss=()=>[!rc&&'RugCheck',!pair&&'DexScreener',pair&&!trades&&'GeckoTerminal',key&&rc&&!hOk&&t('heliusBad')].filter(Boolean);
   say(miss().length?()=>t('miss',miss().join(', ')):null);
-  inp={ca,rc,pair,orders,trades,pf,hx:hOk?hx:null,now:Date.now()/1000,meta:{ca,sym:pair?.baseToken?.symbol||rc?.tokenMeta?.symbol||'?',name:pair?.baseToken?.name||rc?.tokenMeta?.name||'',when:new Date().toUTCString().slice(5,22)}};
+  inp={ca,rc,pair,orders,trades,pf,jup,hx:hOk?hx:null,now:Date.now()/1000,meta:{ca,sym:pair?.baseToken?.symbol||rc?.tokenMeta?.symbol||'?',name:pair?.baseToken?.name||rc?.tokenMeta?.name||'',when:new Date().toUTCString().slice(5,22)}};
   render();
 }
 
