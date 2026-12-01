@@ -231,12 +231,16 @@ async function hist(addr,key,pages){
   let all=[],before='';
   for(let p=0;p<pages;p++){
     const q='/v0/addresses/'+addr+'/transactions?api-key='+encodeURIComponent(key)+'&limit=100'+(before?'&before='+before:'');
-    let page;
-    try{page=await get('https://api-mainnet.helius-rpc.com'+q)}catch(e){page=await get('https://api.helius.xyz'+q)}
+    let page=null;
+    for(let a=0;a<4&&!page;a++){
+      try{page=await get('https://api-mainnet.helius-rpc.com'+q)}catch(e){try{page=await get('https://api.helius.xyz'+q)}catch(e2){
+        if(a===3){if(p>0)return {txs:all,complete:false};throw e2}
+        await sleep(800*(a+1)*(a+1));}}
+    }
     if(!Array.isArray(page))break;
     all=all.concat(page);
     if(page.length<100)return {txs:all,complete:true};
-    before=page[page.length-1].signature;await sleep(120);
+    before=page[page.length-1].signature;await sleep(250);
   }
   return {txs:all,complete:false};
 }
@@ -249,11 +253,16 @@ async function heliusIntel(ca,rc,launch,key,say){
     try{
       const {txs,complete}=await hist(h.owner,key,3);
       const old=[...txs].sort((a,b)=>a.timestamp-b.timestamp);
-      let funder=null;for(const x of old){const n=(x.nativeTransfers||[]).find(y=>y.toUserAccount===h.owner&&y.amount>0&&y.fromUserAccount!==h.owner);if(n){funder=n.fromUserAccount;break}}
       const fb=old.find(x=>(x.tokenTransfers||[]).some(y=>y.mint===ca&&y.toUserAccount===h.owner));
       const firstBuy=fb?fb.timestamp:null;
+      /* Funding = SOL received BEFORE the first buy; senders summed; under 0.05 SOL ignored (dust, rewards, tips) */
+      const MIN=5e7,got={};
+      for(const x of old){if(firstBuy!=null&&x.timestamp>firstBuy)break;
+        (x.nativeTransfers||[]).forEach(y=>{if(y.toUserAccount===h.owner&&y.amount>0&&y.fromUserAccount!==h.owner)got[y.fromUserAccount]=(got[y.fromUserAccount]||0)+y.amount;});}
+      let funder=null,best=0;for(const [f,a] of Object.entries(got))if(a>=MIN&&a>best){best=a;funder=f;}
+      const devPaid=creator?(got[creator]||0)>=MIN:false;
       out.push({owner:h.owner,pct:h.pct||0,funder:complete?funder:null,fresh:complete&&txs.length<=30,complete,firstBuy,
-        sniper:!!(launch&&firstBuy&&firstBuy-launch<=60),fundedByDev:!!(creator&&funder===creator)});
+        sniper:!!(launch&&firstBuy&&firstBuy-launch<=60),fundedByDev:!!(complete&&devPaid)});
     }catch(e){out.push({owner:h.owner,pct:h.pct||0,err:true})}
   }
   let devOut=null,devSells=0;
@@ -431,7 +440,7 @@ function analyzeBase(ca,rc,pair,orders,trades,pump,hx,now){let taxPct=0,taxAuth=
       s=s==null?10:s;
       hx.clusters.forEach(c=>{it.push('🔴 '+t('cluster',c.size,sol(c.funder),pct(c.pct)));s-=c.size>=3?4:2;});
       if(hx.clusters.length)red.push(t('f_clusters',hx.clusters.length));else it.push('🟢 '+t('noCluster'));
-      if(fd.length){it.push('🔴 '+t('devFunded',fd.length));red.push(t('f_devFund'));s-=3;}
+      if(fd.length){it.push('🔴 '+t('devFunded',fd.length)+' : '+fd.map(h=>sol(h.owner)+' ('+pct(h.pct)+')').join(', '));red.push(t('f_devFund'));s-=3;}
       if(sn.length){it.push((snP>=5?'🔴':'🟡')+' '+t('snipers',sn.length,pct(snP)));if(snP>=5)red.push(t('f_snip',pct(snP)));s-=snP>=5?2:1;}else it.push('🟢 '+t('noSniper'));
       if(fr.length>=3){it.push('🟡 '+t('fresh',fr.length));s-=1;}
       if(hx.errors)it.push('⚪ '+t('unread',hx.errors));
@@ -504,6 +513,7 @@ function analyzeBase(ca,rc,pair,orders,trades,pump,hx,now){let taxPct=0,taxAuth=
 
 for(const [l,v] of Object.entries({"en": ["24h peak-to-current price collapse: {0}% (GeckoTerminal)", "24h price history unavailable; crash risk not verified"], "fr": ["Chute du prix depuis le sommet sur 24 h : {0} % (GeckoTerminal)", "Historique des prix sur 24 h indisponible ; risque de crash non vérifié"], "es": ["Caída desde el máximo de 24 h: {0}% (GeckoTerminal)", "Historial de 24 h no disponible; caída no verificada"], "ar": ["انخفاض السعر من قمة 24 ساعة: {0}% (GeckoTerminal)", "سجل أسعار 24 ساعة غير متاح؛ لم يتم التحقق من الانهيار"], "zh": ["较24小时最高价下跌 {0}%（GeckoTerminal）", "24小时价格历史不可用；未验证暴跌风险"], "hi": ["24 घंटे के उच्चतम मूल्य से गिरावट: {0}% (GeckoTerminal)", "24 घंटे का मूल्य इतिहास उपलब्ध नहीं; गिरावट का जोखिम अपुष्ट"]})){D[l].crashAudit=v[0];D[l].crashUnknown=v[1];}
 for(const [l,v] of Object.entries({"en": ["Crash investigation", "Observed peak: ${0}; latest candle close: ${1} (GeckoTerminal, 24h)", "Direct liquidity withdrawal and coordinated historical sales not verified. Price collapse alone does not establish the cause.", "Developer transfers/sales observed (Helius): {0} tokens, {1} swaps; link to crash unconfirmed.", "Current linked-wallet concentration (Helius): {0}; historical sales unverified.", "RugCheck flags this token as rugged; mechanism not independently established."], "fr": ["Enquête sur le crash", "Sommet observé : {0} $ ; dernière clôture : {1} $ (GeckoTerminal, 24 h)", "Retrait direct de liquidité et ventes historiques coordonnées non vérifiés. La chute seule ne prouve pas la cause.", "Transferts/ventes du dev observés (Helius) : {0} tokens, {1} swaps ; lien avec le crash non confirmé.", "Concentration actuelle des wallets liés (Helius) : {0} ; ventes historiques non vérifiées.", "RugCheck signale un rug ; mécanisme non confirmé indépendamment."], "es": ["Investigación de la caída", "Máximo observado: ${0}; último cierre: ${1} (GeckoTerminal, 24 h)", "Retiro de liquidez y ventas históricas coordinadas no verificados. La caída no demuestra la causa.", "Transferencias/ventas del dev (Helius): {0} tokens, {1} swaps; vínculo no confirmado.", "Concentración actual de wallets vinculadas (Helius): {0}; ventas históricas no verificadas.", "RugCheck indica rug; mecanismo no confirmado independientemente."], "ar": ["تحقيق الانهيار", "القمة: {0} دولار؛ آخر إغلاق: {1} دولار (GeckoTerminal، 24 ساعة)", "لم يتم التحقق من سحب السيولة أو المبيعات التاريخية المنسقة. الانخفاض وحده لا يثبت السبب.", "تحويلات أو مبيعات المطور (Helius): {0} رمز، {1} مبادلة؛ الصلة غير مؤكدة.", "تركيز المحافظ المرتبطة الحالي (Helius): {0}؛ المبيعات التاريخية غير مؤكدة.", "يشير RugCheck إلى rug؛ الآلية غير مؤكدة بشكل مستقل."], "zh": ["暴跌调查", "观察到的最高价：${0}；最新收盘价：${1}（GeckoTerminal，24小时）", "未验证直接撤出流动性或历史协同抛售。暴跌本身不能证明原因。", "开发者转账或卖出（Helius）：{0} 枚，{1} 次兑换；关联未确认。", "当前关联钱包集中度（Helius）：{0}；历史卖出未验证。", "RugCheck 标记为 rug；机制未独立确认。"], "hi": ["गिरावट की जाँच", "देखा गया शिखर: ${0}; अंतिम बंद भाव: ${1} (GeckoTerminal, 24 घंटे)", "सीधी लिक्विडिटी निकासी और ऐतिहासिक समन्वित बिक्री सत्यापित नहीं हैं। गिरावट अकेले कारण सिद्ध नहीं करती।", "डेव ट्रांसफ़र/बिक्री (Helius): {0} टोकन, {1} स्वैप; संबंध अपुष्ट।", "वर्तमान जुड़े वॉलेट का हिस्सा (Helius): {0}; ऐतिहासिक बिक्री अपुष्ट।", "RugCheck ने rug चिह्नित किया; तरीका स्वतंत्र रूप से पुष्ट नहीं।"]})){[D[l].crashInvest,D[l].crashPrices,D[l].crashCauseUnknown,D[l].crashDev,D[l].crashLinked,D[l].crashRug]=v;}
+for(const [l,v] of Object.entries({"en":"{0} red flags at the same time: never buy a coin like this","fr":"{0} red flags en même temps : n'achète jamais un coin comme ça","es":"{0} señales rojas al mismo tiempo: nunca compres una moneda así","ar":"{0} إشارات حمراء في الوقت نفسه: لا تشترِ عملة كهذه أبدًا","zh":"同时出现 {0} 个红色警示：绝不要买这样的币","hi":"एक साथ {0} रेड फ़्लैग: ऐसा कॉइन कभी न खरीदें"}))D[l].sc_many=v;
 function crashStats(rows,now){
  const valid=(rows||[]).filter(r=>Array.isArray(r)&&Number(r[0])>=now-86400&&Number(r[0])<=now&&Number(r[2])>0&&Number(r[4])>0).sort((a,b)=>b[0]-a[0]);
  if(!valid.length)return null;
@@ -563,6 +573,7 @@ function analyze(ca,rc,pair,orders,trades,pump,hx,now){
  }
  const major=alerts.filter(a=>a.major);r.score=score;r.scam=alerts.filter(a=>a.cap===1||a.key==='rcFailed').map(a=>a.msg);r.potentialScam=alerts.some(a=>a.key==='rcFailed'||a.key==='crash'&&a.cap===1)&&!alerts.some(a=>a.cap===1&&a.key!=='crash');
  r.red=[...new Set([...r.red,...major.map(a=>a.msg)])];
+ {const nRed=r.red.length;if(r.score!=null&&nRed)r.score=Math.max(0,Math.round((r.score-nRed)*10)/10);r.redAlert=nRed>=2;if(r.redAlert){r.scam=[t('sc_many',nRed),...r.scam];r.potentialScam=false;}}
  const fmt=a=>(a.major?'🔴 ':'🟡 ')+esc(a.msg)+(a.cap<10?' — '+t('auditCap')+' '+a.cap+'/10':'')+(a.pen?' — '+t('auditPenalty')+' −'+a.pen:'');
  const extra=[...new Set(r.S.flatMap(x=>x.items.filter(i=>/^[🔴🟡]/u.test(i))))];
  const unknown=[...new Set(r.S.flatMap(x=>x.items.filter(i=>i.startsWith('⚪'))))];
@@ -573,7 +584,7 @@ function analyze(ca,rc,pair,orders,trades,pump,hx,now){
  return r;
 }
 
-const labelOf=sc=>sc==null?t('noEnough'):sc>=7?t('low'):sc>=4?t('med'):t('high');
+const labelOf=(sc,ra)=>ra?t('high'):sc==null?t('noEnough'):sc>=7?t('low'):sc>=4?t('med'):t('high');
 
 /* ---------- Report (PDF / PowerPoint) ---------- */
 let inp=null,statusFn=null;
@@ -582,12 +593,12 @@ const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&
 const latin=s=>plain(s).replace(/→/g,'->').replace(/…/g,'...').replace(/·/g,'-').replace(/[^\x20-\x7E -ÿ]/g,'').trim();
 function load(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('load'));document.head.appendChild(s)})}
 function reportData(l){const keep=LANG;LANG=l;try{const r=analyze(inp.ca,inp.rc,inp.pair,inp.orders,inp.trades,inp.pf,inp.hx,inp.now);
-  return {...inp.meta,score:r.score,label:labelOf(r.score),red:r.red,green:r.green,S:r.S,src:'RugCheck, DexScreener, GeckoTerminal, Pump.fun'+(inp.hx?', Helius':''),title:t('r_title'),sc:t('r_score'),gf:t('r_green'),rf:t('r_red'),srcT:t('r_src','RugCheck, DexScreener, GeckoTerminal, Pump.fun'+(inp.hx?', Helius':'')),by:t('r_by'),scanned:t('scanned')}}finally{LANG=keep}}
+  return {...inp.meta,score:r.score,redAlert:r.redAlert,label:labelOf(r.score,r.redAlert),red:r.red,green:r.green,S:r.S,src:'RugCheck, DexScreener, GeckoTerminal, Pump.fun'+(inp.hx?', Helius':''),title:t('r_title'),sc:t('r_score'),gf:t('r_green'),rf:t('r_red'),srcT:t('r_src','RugCheck, DexScreener, GeckoTerminal, Pump.fun'+(inp.hx?', Helius':'')),by:t('r_by'),scanned:t('scanned')}}finally{LANG=keep}}
 async function pdf(){
   if(!window.jspdf)await load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
   const L=reportData(['en','fr','es'].includes(LANG)?LANG:'en'),d=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),M=48,Wd=595-2*M;let y=M;
   const line=(s,size,bold,rgb)=>{d.setFont('helvetica',bold?'bold':'normal');d.setFontSize(size);d.setTextColor(...(rgb||[30,30,30]));d.splitTextToSize(latin(s),Wd).forEach(l=>{if(y>800){d.addPage();y=M}d.text(l,M,y);y+=size*1.35})};
-  const c=L.score>=7?[60,120,40]:L.score>=4?[170,120,20]:[190,60,40];
+  const c=L.redAlert?[190,60,40]:L.score>=7?[60,120,40]:L.score>=4?[170,120,20]:[190,60,40];
   line(L.title,22,true,[60,100,30]);line('$'+L.sym+' '+L.name,14,true);line('CA: '+L.ca,9);line(L.scanned+' '+L.when+' UTC',9,false,[110,110,110]);y+=8;
   line(L.sc+': '+(L.score??'?')+'/10 - '+L.label,18,true,c);
   if(L.green.length)line(L.gf+': '+L.green.join(' / '),11,false,[60,120,40]);
@@ -604,8 +615,8 @@ async function ppt(){
   s.addText('Trader Scan',{x:.6,y:.4,w:8,h:.6,fontSize:20,color:GR,bold:true,fontFace:'Arial'});
   s.addText(plain('$'+L.sym+' '+L.name),{x:.6,y:1,w:8,h:.8,fontSize:36,color:INK,bold:true,fontFace:'Arial'});
   s.addText(plain('CA: '+L.ca+'\n'+L.scanned+' '+L.when+' UTC'),{x:.6,y:1.8,w:8,h:.7,fontSize:12,color:'A8A593',fontFace:'Arial'});
-  s.addText((L.score??'?')+'/10',{x:9.2,y:.6,w:3.4,h:1.6,fontSize:64,bold:true,color:hue(L.score),align:'center',fontFace:'Arial'});
-  s.addText(L.label,{x:9.2,y:2.1,w:3.4,h:.5,fontSize:18,color:hue(L.score),align:'center',...F});
+  s.addText((L.score??'?')+'/10',{x:9.2,y:.6,w:3.4,h:1.6,fontSize:64,bold:true,color:(L.redAlert?'E0634F':hue(L.score)),align:'center',fontFace:'Arial'});
+  s.addText(L.label,{x:9.2,y:2.1,w:3.4,h:.5,fontSize:18,color:(L.redAlert?'E0634F':hue(L.score)),align:'center',...F});
   const fl=L.green.map(g=>({text:'✓ '+g,options:{color:GR,breakLine:true}})).concat(L.red.map(r=>({text:'✗ '+r,options:{color:'E0634F',breakLine:true}})));
   if(fl.length)s.addText(fl,{x:.6,y:2.8,w:12,h:4,fontSize:16,valign:'top',align:rtl?'right':'left',...F});
   L.S.flatMap(x=>x.items.length>8?Array.from({length:Math.ceil(x.items.length/8)},(_,i)=>({...x,name:x.name+" ("+(i+1)+")",items:x.items.slice(i*8,i*8+8)})):[x]).forEach(x=>{const sl=p.addSlide();sl.background={color:BG};
@@ -623,8 +634,8 @@ function render(){
   const {ca,rc,pair,orders,trades,pf,hx}=inp;
   const res=analyze(ca,rc,pair,orders,trades,pf,hx,inp.now);
   const {sym,name,when}=inp.meta;
-  const sc=res.score,col=sc==null?'var(--mute)':sc>=7?'var(--green)':sc>=4?'var(--amber)':'var(--red)';
-  const label=labelOf(sc);
+  const sc=res.score,col=res.redAlert?'var(--red)':sc==null?'var(--mute)':sc>=7?'var(--green)':sc>=4?'var(--amber)':'var(--red)';
+  const label=labelOf(sc,res.redAlert);
   const C=2*Math.PI*78,off=C*(1-(sc||0)/10);
   const rows=res.S.map(x=>{const c=x.score==null?'var(--line)':x.score>=7?'var(--green)':x.score>=4?'var(--amber)':'var(--red)';
     return `<details class="sec" open ${x.name===t("majorWarning")&&x.items.some(i=>i.startsWith("🔴"))?'style="border:2px solid #e0533f;background:#451b16"':''}><summary><span>${x.name}</span><span class="num">${x.score==null?(x.info?'info':'n/a'):x.score+'/10'}</span></summary><div class="bar"><i style="width:${(x.score||0)*10}%;background:${c}"></i></div><ul>${x.items.map(i=>'<li>'+i+'</li>').join('')}</ul></details>`}).join('');
