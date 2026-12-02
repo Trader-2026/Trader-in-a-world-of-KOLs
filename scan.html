@@ -314,6 +314,24 @@ function pumpTierRate(hr,pair){
 }
 const B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 function b58(bytes){let n=0n;for(const x of bytes)n=n*256n+BigInt(x);let o='';while(n>0n){o=B58[Number(n%58n)]+o;n/=58n;}for(const x of bytes){if(x!==0)break;o='1'+o;}return o;}
+/* ---------- Streamflow token locks (API by dev wallet + on-chain by mint) ---------- */
+const SF_PROG='strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m';
+async function streamflowLocks(ca,creator,key){
+  const out=new Map();
+  const addL=(escrow,amt,unlock,cancel,dead)=>{if(dead||!escrow||!(amt>0))return;const o=out.get(escrow);if(!o||amt>o.amt)out.set(escrow,{escrow,amt,unlock,cancel});};
+  if(creator){try{const j=await get('https://api-public.streamflow.finance/v2/api/contracts/tabularium/?sender='+encodeURIComponent(creator));
+    (Array.isArray(j)?j:(j&&j.data)||[]).forEach(c=>{if(c.mint!==ca)return;
+      addL(c.escrow,(+c.amount||0)-(+c.claimedAmount||0),Date.parse(c.endDt)/1000||0,!!(c.isCancelableBySender||c.isCancelableByRecipient),!!(c.isClosed||c.canceledDt));});}catch(e){}}
+  const urls=[key?'https://mainnet.helius-rpc.com/?api-key='+encodeURIComponent(key):null,'https://solana-rpc.publicnode.com'].filter(Boolean);
+  for(const u of urls){try{
+    const res=await rpc(u,'getProgramAccounts',[SF_PROG,{encoding:'base64',filters:[{memcmp:{offset:177,bytes:ca}}]}]);
+    (res||[]).forEach(a=>{const d=Uint8Array.from(atob(a.account.data[0]),c=>c.charCodeAt(0));if(d.length<672)return;
+      const v=new DataView(d.buffer),u64=o=>Number(v.getBigUint64(o,true));
+      addL(b58(d.slice(209,241)),u64(417)-u64(17),u64(33),!!(d[457]||d[458]),!!d[671]||u64(25)>0);});
+    break;}catch(e){}}
+  return [...out.values()];
+}
+
 async function pumpHolderRewards(ca,pairs,key){
   const mine=(pairs||[]).filter(p=>p.chainId==='solana'&&p.baseToken?.address===ca);
   let cands=[...mine.filter(p=>p.dexId==='pumpswap'),...mine.filter(p=>p.dexId==='pumpfun')].map(p=>p.pairAddress).filter(Boolean);
@@ -460,6 +478,9 @@ function analyzeBase(ca,rc,pair,orders,trades,pump,hx,now){let taxPct=0,taxAuth=
       if(burn>1)it.push('🔥 '+t('burnT',Math.round(burn).toLocaleString('en'),pct(burn/1e9*100))+' · '+t('burnNote'));else it.push('ℹ️ '+t('noBurn'));}
     if(rc.rugged){s=0;red.push(t('f_rugged'));it.push('🔴 '+t('rugged'));}
     if(rc.creator)it.push('🔎 '+t('devW','<a href="https://pump.fun/profile/'+esc(rc.creator)+'" target="_blank" rel="noopener">'+t('pfProfile')+'</a> · '+sol(rc.creator)));
+    (rc._locks||[]).forEach(l=>{const d=l.unlock?new Date(l.unlock*1000).toISOString().slice(0,10):'?';
+      if(l.strong){it.push('🔒 '+t('sfLock',pct(l.pct),d));l.pct>=1&&green.push(t('f_lock',pct(l.pct),d.slice(0,4)));}
+      else it.push('🟡 '+t('sfWeak',pct(l.pct),d));});
     p>5&&red.push(t('f_devHolds',pct(p)));add(5,s,it);}else add(5,null,['⚪ '+t('na_rc')]);
   // 6 trading: information only, no effect on the score
   {const it=['ℹ️ '+t('infoNote')];
@@ -514,6 +535,13 @@ function analyzeBase(ca,rc,pair,orders,trades,pump,hx,now){let taxPct=0,taxAuth=
 for(const [l,v] of Object.entries({"en": ["24h peak-to-current price collapse: {0}% (GeckoTerminal)", "24h price history unavailable; crash risk not verified"], "fr": ["Chute du prix depuis le sommet sur 24 h : {0} % (GeckoTerminal)", "Historique des prix sur 24 h indisponible ; risque de crash non vérifié"], "es": ["Caída desde el máximo de 24 h: {0}% (GeckoTerminal)", "Historial de 24 h no disponible; caída no verificada"], "ar": ["انخفاض السعر من قمة 24 ساعة: {0}% (GeckoTerminal)", "سجل أسعار 24 ساعة غير متاح؛ لم يتم التحقق من الانهيار"], "zh": ["较24小时最高价下跌 {0}%（GeckoTerminal）", "24小时价格历史不可用；未验证暴跌风险"], "hi": ["24 घंटे के उच्चतम मूल्य से गिरावट: {0}% (GeckoTerminal)", "24 घंटे का मूल्य इतिहास उपलब्ध नहीं; गिरावट का जोखिम अपुष्ट"]})){D[l].crashAudit=v[0];D[l].crashUnknown=v[1];}
 for(const [l,v] of Object.entries({"en": ["Crash investigation", "Observed peak: ${0}; latest candle close: ${1} (GeckoTerminal, 24h)", "Direct liquidity withdrawal and coordinated historical sales not verified. Price collapse alone does not establish the cause.", "Developer transfers/sales observed (Helius): {0} tokens, {1} swaps; link to crash unconfirmed.", "Current linked-wallet concentration (Helius): {0}; historical sales unverified.", "RugCheck flags this token as rugged; mechanism not independently established."], "fr": ["Enquête sur le crash", "Sommet observé : {0} $ ; dernière clôture : {1} $ (GeckoTerminal, 24 h)", "Retrait direct de liquidité et ventes historiques coordonnées non vérifiés. La chute seule ne prouve pas la cause.", "Transferts/ventes du dev observés (Helius) : {0} tokens, {1} swaps ; lien avec le crash non confirmé.", "Concentration actuelle des wallets liés (Helius) : {0} ; ventes historiques non vérifiées.", "RugCheck signale un rug ; mécanisme non confirmé indépendamment."], "es": ["Investigación de la caída", "Máximo observado: ${0}; último cierre: ${1} (GeckoTerminal, 24 h)", "Retiro de liquidez y ventas históricas coordinadas no verificados. La caída no demuestra la causa.", "Transferencias/ventas del dev (Helius): {0} tokens, {1} swaps; vínculo no confirmado.", "Concentración actual de wallets vinculadas (Helius): {0}; ventas históricas no verificadas.", "RugCheck indica rug; mecanismo no confirmado independientemente."], "ar": ["تحقيق الانهيار", "القمة: {0} دولار؛ آخر إغلاق: {1} دولار (GeckoTerminal، 24 ساعة)", "لم يتم التحقق من سحب السيولة أو المبيعات التاريخية المنسقة. الانخفاض وحده لا يثبت السبب.", "تحويلات أو مبيعات المطور (Helius): {0} رمز، {1} مبادلة؛ الصلة غير مؤكدة.", "تركيز المحافظ المرتبطة الحالي (Helius): {0}؛ المبيعات التاريخية غير مؤكدة.", "يشير RugCheck إلى rug؛ الآلية غير مؤكدة بشكل مستقل."], "zh": ["暴跌调查", "观察到的最高价：${0}；最新收盘价：${1}（GeckoTerminal，24小时）", "未验证直接撤出流动性或历史协同抛售。暴跌本身不能证明原因。", "开发者转账或卖出（Helius）：{0} 枚，{1} 次兑换；关联未确认。", "当前关联钱包集中度（Helius）：{0}；历史卖出未验证。", "RugCheck 标记为 rug；机制未独立确认。"], "hi": ["गिरावट की जाँच", "देखा गया शिखर: ${0}; अंतिम बंद भाव: ${1} (GeckoTerminal, 24 घंटे)", "सीधी लिक्विडिटी निकासी और ऐतिहासिक समन्वित बिक्री सत्यापित नहीं हैं। गिरावट अकेले कारण सिद्ध नहीं करती।", "डेव ट्रांसफ़र/बिक्री (Helius): {0} टोकन, {1} स्वैप; संबंध अपुष्ट।", "वर्तमान जुड़े वॉलेट का हिस्सा (Helius): {0}; ऐतिहासिक बिक्री अपुष्ट।", "RugCheck ने rug चिह्नित किया; तरीका स्वतंत्र रूप से पुष्ट नहीं।"]})){[D[l].crashInvest,D[l].crashPrices,D[l].crashCauseUnknown,D[l].crashDev,D[l].crashLinked,D[l].crashRug]=v;}
 for(const [l,v] of Object.entries({"en":"{0} red flags at the same time: never buy a coin like this","fr":"{0} red flags en même temps : n'achète jamais un coin comme ça","es":"{0} señales rojas al mismo tiempo: nunca compres una moneda así","ar":"{0} إشارات حمراء في الوقت نفسه: لا تشترِ عملة كهذه أبدًا","zh":"同时出现 {0} 个红色警示：绝不要买这样的币","hi":"एक साथ {0} रेड फ़्लैग: ऐसा कॉइन कभी न खरीदें"}))D[l].sc_many=v;
+for(const [l,v] of Object.entries({
+en:["{0} of supply locked until {1} on Streamflow (cannot be cancelled): excluded from holders","{0} locked on Streamflow until {1}, but the lock can be cancelled or ends soon: still counted as tradable","{0} locked until {1}"],
+fr:["{0} de la supply lockés jusqu'au {1} sur Streamflow (non annulable) : exclus des holders","{0} lockés sur Streamflow jusqu'au {1}, mais le lock est annulable ou se termine bientôt : toujours comptés comme vendables","{0} lockés jusqu'en {1}"],
+es:["{0} del supply bloqueado hasta el {1} en Streamflow (no cancelable): excluido de los holders","{0} bloqueado en Streamflow hasta el {1}, pero el bloqueo es cancelable o termina pronto: se sigue contando como vendible","{0} bloqueado hasta {1}"],
+ar:["{0} من المعروض مقفل حتى {1} على Streamflow (غير قابل للإلغاء): مستبعد من الحائزين","{0} مقفل على Streamflow حتى {1}، لكن القفل قابل للإلغاء أو ينتهي قريبًا: ما زال يُحتسب قابلًا للبيع","{0} مقفل حتى {1}"],
+zh:["{0} 的供应量在 Streamflow 锁定至 {1}（不可取消）：不计入持有者","{0} 在 Streamflow 锁定至 {1}，但锁仓可取消或即将到期：仍按可卖出计算","{0} 锁定至 {1}"],
+hi:["सप्लाई का {0} Streamflow पर {1} तक लॉक (रद्द नहीं हो सकता): होल्डर्स से बाहर","{0} Streamflow पर {1} तक लॉक, पर लॉक रद्द हो सकता है या जल्द खत्म होगा: अब भी बेचने योग्य गिना गया","{0} {1} तक लॉक"]}))Object.assign(D[l],{sfLock:v[0],sfWeak:v[1],f_lock:v[2]});
 function crashStats(rows,now){
  const valid=(rows||[]).filter(r=>Array.isArray(r)&&Number(r[0])>=now-86400&&Number(r[0])<=now&&Number(r[2])>0&&Number(r[4])>0).sort((a,b)=>b[0]-a[0]);
  if(!valid.length)return null;
@@ -671,6 +699,10 @@ async function scan(ca){
   let trades=null;if(pair)trades=await get('https://api.geckoterminal.com/api/v2/networks/solana/pools/'+pair.pairAddress+'/trades').then(j=>j.data).catch(()=>null);
   if(pair)pair._ohlcv=await get('https://api.geckoterminal.com/api/v2/networks/solana/pools/'+encodeURIComponent(pair.pairAddress)+'/ohlcv/hour?aggregate=1&limit=25&currency=usd&token=base').then(j=>j.data?.attributes?.ohlcv_list).catch(()=>null);
   const key=store.get(KEY);let hx=null;
+  if(rc&&(rc.topHolders||[]).length){try{const L=await streamflowLocks(ca,rc.creator,key),sup=+rc.token?.supply||0,now=Date.now()/1000;
+    if(L.length&&sup){rc._locks=L.map(l=>({...l,pct:l.amt/sup*100,strong:!l.cancel&&l.unlock-now>90*86400}));
+      const strong=new Set(rc._locks.filter(l=>l.strong).map(l=>l.escrow));
+      rc.topHolders=rc.topHolders.filter(h=>!strong.has(h.address)&&!strong.has(h.owner));}}catch(e){}}
   if(key&&rc){const launch=pf?.created_timestamp?pf.created_timestamp/1000:pair?.pairCreatedAt?pair.pairCreatedAt/1000:null;
     try{hx=await heliusIntel(ca,rc,launch,key,say)}catch(e){hx=null}}
   let hr=null;if(pf||/pump$/.test(ca)){try{hr=await pumpHolderRewards(ca,ds?.pairs,store.get(KEY))}catch(e){}}
