@@ -6,44 +6,51 @@
 <title>Trader Scan — Solana anti-rug</title>
 <meta name="description" content="Free Solana token scanner by the $Trader community. Paste a contract address, get a score out of 10 with red and green flags, and download the report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: field radio report — terse, military, trustworthy
    IDEA: a soldier's inspection sheet stamped over a token
    PICTURE: big score dial + seven inspection rows
-   COLOUR/TYPE: $Trader palette — deep 11140F, green 8FBF5A, bone EAE6D3; Space Grotesk + Inter
+   COLOUR/TYPE: site palette — black 0C0A07, cream F3E9D2, banner gold F2B544 (accent), green/amber/red kept for scores only; Anton + Inter
    LAYOUT: one column, input on top, verdict, then sections, then report buttons */
-:root{--bg:#11140F;--panel:#1A1F17;--line:#2C3527;--ink:#EAE6D3;--mute:#A8A593;--green:#8FBF5A;--amber:#E2B54A;--red:#E0634F}
+:root{color-scheme:dark;--bg:#0C0A07;--panel:#15120D;--line:#2C261C;--ink:#F3E9D2;--mute:#B9AE97;--gold:#F2B544;--green:#7FC26B;--amber:#E8873A;--red:#E0634F}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 html[lang=ar] body{font-family:'Noto Sans Arabic',Inter,sans-serif}
 html[lang=hi] body{font-family:'Noto Sans Devanagari',Inter,sans-serif;line-height:1.75}
 html[lang=zh] body{font-family:Inter,'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif}
-a{color:var(--green)}
+a{color:var(--gold)}
 .wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.back{font-size:14px;color:var(--mute);text-decoration:none}
-.lang{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.back{display:inline-flex;align-items:center;gap:10px;font-family:Anton,Impact,sans-serif;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.back img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold)}
+.back:hover{color:var(--gold)}
+.lang{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#00000066}
+@media(max-width:600px){.lang{border-radius:16px}.lang button{flex:1 1 30%;min-width:0;padding:0 8px}}
 .lang button{min-height:38px;min-width:44px;padding:0 12px;background:transparent;color:var(--mute);border:0;border-radius:0;font:700 14px Inter,sans-serif;cursor:pointer}
-.lang button.on{background:var(--green);color:#11140F}
-h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
-h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px}
-h1 span{color:var(--green)}
+.lang button.on{background:var(--gold);color:#1A1205}
+h1{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+h2,.num{font-family:Inter,sans-serif;font-weight:800}
+h1{font-size:clamp(48px,8vw,88px);line-height:.95;margin:0 0 12px;text-shadow:0 10px 40px #000}
+.kick{display:block;color:var(--gold);font-weight:800;font-size:14px;margin:6px 0 10px}
+h1 span{color:var(--gold)}
 .sub{color:var(--mute);margin:0 0 24px}
 form{display:flex;gap:10px;flex-wrap:wrap}
-input{flex:1 1 320px;font:16px Inter,sans-serif;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-input:focus,button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-button{font:600 16px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:10px;border:0;background:var(--green);color:#11140F;cursor:pointer}
+input{flex:1 1 320px;font:16px Inter,sans-serif;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:800 16px Inter,sans-serif;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--gold);color:#1A1205;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 34px #f2b54455}
+.lang button:hover{transform:none;box-shadow:none}
 html[lang=ar] button,html[lang=hi] button{font-family:inherit}
 button.ghost,a.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-a.ghost{display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;min-height:48px;text-decoration:none;font-weight:600}
+a.ghost{display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;min-height:48px;text-decoration:none;font-weight:600}
 button:disabled{opacity:.5;cursor:wait}
-.keybox{margin:12px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.keybox{margin:12px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .keybox summary{padding:12px 14px;cursor:pointer;color:var(--mute);font-size:14px}
 .keybox .in{padding:0 14px 14px;font-size:14px;color:var(--mute)}
 .keybox form{margin-top:8px}
 .status{margin:16px 0;color:var(--mute);min-height:1.5em}
-.verdict{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:8px 0 20px}
+.verdict{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border:1px solid #f2b54533;border-radius:22px;box-shadow:0 30px 80px #000a;padding:24px;margin:8px 0 20px}
 .dial{position:relative;width:180px;height:180px}
 .dial svg{width:100%;height:100%;transform:rotate(-90deg)}
 .dial .num{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-weight:700;direction:ltr}
@@ -52,11 +59,11 @@ button:disabled{opacity:.5;cursor:wait}
 .mute{color:var(--mute)}
 .tag{display:inline-block;padding:4px 10px;border-radius:99px;font-weight:600;font-size:14px;margin:8px 0}
 .flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.flags span{font-size:13px;padding:3px 8px;border-radius:6px;background:#0c0e0a;border:1px solid var(--line)}
-.sec{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--panel)}
+.flags span{font-size:13px;padding:3px 8px;border-radius:6px;background:#0a0806;border:1px solid var(--line)}
+.sec{border:1px solid var(--line);border-radius:16px;margin:10px 0;background:var(--panel)}
 .sec summary{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer;font-weight:600;list-style:none}
 .sec summary::-webkit-details-marker{display:none}
-.bar{height:6px;background:#0c0e0a;border-radius:3px;margin:0 16px 4px;overflow:hidden}
+.bar{height:6px;background:#0a0806;border-radius:3px;margin:0 16px 4px;overflow:hidden}
 .bar i{display:block;height:100%}
 .sec ul{margin:8px 0 14px;padding:0;padding-inline:36px 16px}
 .sec li{margin:4px 0;overflow-wrap:anywhere}
@@ -65,12 +72,67 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-
 code{overflow-wrap:anywhere;font-size:13px}
 @media(max-width:600px){.verdict{grid-template-columns:1fr;justify-items:center;text-align:center}.flags{justify-content:center}}
 @media(prefers-reduced-motion:no-preference){.dial circle.v{transition:stroke-dashoffset .9s ease}}
+
+/* side cats */
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,860px) minmax(0,1fr);grid-template-areas:"l m r";gap:clamp(16px,2vw,32px);max-width:1520px;margin:0 auto;padding:0 max(2vw,12px)}
+.shell>.wrap{grid-area:m;width:100%;padding-inline:0}
+.cat{position:sticky;top:24px;align-self:start;margin-top:clamp(20px,4vw,48px);width:min(280px,100%);aspect-ratio:480/802;border-radius:26px;overflow:hidden;border:1px solid #f2b54544;box-shadow:0 40px 100px #000,0 0 0 6px #f2b5440d;background:#000}
+.cat.l{grid-area:l;justify-self:end;transform:rotate(-2deg)}.cat.r{grid-area:r;justify-self:start;transform:rotate(2deg)}
+.cat video{width:100%;height:100%;object-fit:cover;display:block}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 70%,#0C0A07cc);pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -10%,#f2b5441f,transparent 55%),radial-gradient(ellipse at 0% 100%,#e8873a12,transparent 50%)}
+@media(max-width:1180px){.shell{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"l r" "m m";padding:0 max(4vw,16px)}
+ .cat{position:relative;top:0;width:100%;max-width:300px;aspect-ratio:4/5;border-radius:20px}.cat.l,.cat.r{transform:none}
+ .cat video{object-position:center 30%}}
+@media(max-width:600px){.cat{aspect-ratio:1/1;border-radius:16px;margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.cat.l,.cat.r{transform:none}}
+
+/* ---- site nav (same as home page) ---- */
+body{padding-top:76px}
+.top{display:none!important}
+.tn{position:fixed;inset:0 0 auto;z-index:60;background:rgba(12,10,7,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font-family:Inter,system-ui,sans-serif}
+.tn-w{display:flex;align-items:center;gap:14px;padding:12px max(4vw,14px);max-width:1400px;margin:0 auto}
+.tn-logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;min-width:0;flex:0 1 auto}
+.tn-logo img{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);flex:none}
+.tn-logo span{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.02em;white-space:nowrap;direction:ltr;unicode-bidi:isolate;overflow:hidden;text-overflow:ellipsis}
+.tn-l{display:flex;gap:2px;margin-inline-start:auto}
+.tn-l a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 10px;border-radius:999px;opacity:.85;white-space:nowrap}
+.tn-l a:hover{opacity:1;background:#ffffff12}
+.tn-l a.cur{background:var(--gold);color:#1A1205;opacity:1}
+.tn-l sup{font-size:10px;color:var(--gold);margin-inline-start:3px;text-transform:uppercase}
+.tn-l a.cur sup{color:#1A1205}
+.tn-lg{position:relative}
+.tn-lg select{appearance:none;min-height:44px;padding:0 30px 0 14px;border-radius:999px;border:1px solid #ffffff33;background:#00000066;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.tn-lg::after{content:"▾";position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:12px;color:var(--mute)}
+.tn-lg option{background:#15120D;color:var(--ink)}
+.tn button.tn-snd{min-height:44px;height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;border:1px solid #f2b54599;background:#0c0a07b3;color:var(--ink);font:800 14px Inter,sans-serif;cursor:pointer;flex:none;box-shadow:none;transform:none}
+.tn button.tn-snd.on{background:var(--gold);color:#1A1205;border-color:var(--gold)}
+.tn-snd .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.tn-snd .eq i{width:3px;height:4px;background:currentColor;border-radius:1px}
+.tn-snd.on .eq i{animation:tneq .9s ease-in-out infinite}.tn-snd.on .eq i:nth-child(2){animation-delay:.2s}.tn-snd.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes tneq{50%{height:14px}}
+@media(max-width:1500px){.tn-logo span{font-size:19px}.tn-l a{padding:10px 8px}}
+@media(max-width:1180px){body{padding-top:124px}.tn-w{flex-wrap:wrap;row-gap:8px;padding-bottom:10px}
+ .tn-l{order:5;flex:1 0 100%;margin:0;overflow-x:auto;gap:6px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 88%,transparent)}.tn-l::-webkit-scrollbar{display:none}
+ .tn-l a{flex:none;padding:8px 14px;border:1px solid #ffffff22;background:#ffffff0a;opacity:1}.tn-lg{margin-inline-start:auto}}
+html[dir=rtl] .tn-l{mask-image:linear-gradient(270deg,#000 88%,transparent)}
+@media(max-width:560px){.tn-lg select{width:66px;padding:0 20px 0 12px;font-size:13px}.tn-lg::after{inset-inline-end:9px}.tn button.tn-snd{padding:0 12px}.tn-snd .tx{display:none}}
+@media(max-width:480px){.tn-logo{gap:8px}.tn-w{gap:8px}.tn-logo span{font-size:15px;white-space:normal;line-height:1.05;max-width:150px;overflow:visible}.tn-logo img{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.tn-snd.on .eq i{animation:none}}
 </style>
 </head>
 <body>
+<nav class="tn" id="tnav"><div class="tn-w">
+<a class="tn-logo" href="index.html"><img src="img/logo.png" alt="The Trader, an orange kitten in a helmet"><span>$Trader in a world of KOLs</span></a>
+<div class="tn-l" id="tnl"><a data-n="nav_story" data-h="story"></a><a data-n="nav_raid" data-h="raid"></a><a data-n="nav_tv" data-h="tv"></a><a data-n="nav_army" data-h="army"></a><a data-n="nav_bank" data-h="bank"></a><a data-n="nav_verify" data-h="verify"></a><a class="cur" data-n="nav_scan" href="scan.html" aria-current="page"></a><a data-h="tools"><span data-n="nav_radar"></span><sup data-n="soon"></sup></a></div>
+<label class="tn-lg"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</span><select id="tlang" aria-label="Language"><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="ar">AR</option><option value="zh">ZH</option><option value="hi">HI</option></select></label>
+<button type="button" class="tn-snd" id="tsnd" aria-pressed="false"><span id="tsndIc">🔇</span><span class="tx" data-n="music"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div></nav>
+<audio id="tmusic" src="media/trader-music.mp3" loop preload="auto"></audio>
+<div class="shell">
+<div class="cat l" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="img/scan-cat-left.jpg"><source src="media/scan-cat-left.mp4" type="video/mp4"></video></div>
 <div class="wrap">
   <div class="top">
-    <a class="back" href="./" dir="ltr">← Trader in a world of KOLs</a>
+    <a class="back" href="index.html" dir="ltr"><img src="img/logo.png" alt="">$Trader in a world of KOLs</a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="hi">हिन्दी</button>
     </div>
@@ -99,6 +161,8 @@ code{overflow-wrap:anywhere;font-size:13px}
     <span data-t="foot2"></span> · <a href="https://trader-2026.github.io/Trader-in-a-world-of-KOLs/" data-t="website"></a> · <a href="https://x.com/traderinaworld" dir="ltr">@traderinaworld</a><br>
     <strong>DYOR · NFA</strong>
   </footer>
+</div>
+<div class="cat r" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="img/scan-cat-right.jpg"><source src="media/scan-cat-right.mp4" type="video/mp4"></video></div>
 </div>
 <script>
 {
@@ -789,7 +853,7 @@ async function pdf(){
 async function ppt(){
   if(!window.PptxGenJS)await load('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');
   const L=reportData(LANG),p=new window.PptxGenJS();p.layout='LAYOUT_WIDE';const rtl=LANG==='ar';
-  const BG='11140F',INK='EAE6D3',GR='8FBF5A',hue=v=>v==null?'A8A593':v>7?GR:v>4?'E2B54A':'E0634F',F={fontFace:'Arial',rtlMode:rtl};
+  const BG='0C0A07',INK='F3E9D2',GR='7FC26B',hue=v=>v==null?'B9AE97':v>7?GR:v>4?'E8873A':'E0634F',F={fontFace:'Arial',rtlMode:rtl};
   let s=p.addSlide();s.background={color:BG};
   s.addText('Trader Scan',{x:.6,y:.4,w:8,h:.6,fontSize:20,color:GR,bold:true,fontFace:'Arial'});
   s.addText(plain('$'+L.sym+' '+L.name),{x:.6,y:1,w:8,h:.8,fontSize:36,color:INK,bold:true,fontFace:'Arial'});
@@ -891,6 +955,27 @@ const nav=(navigator.language||'en').slice(0,2).toLowerCase();
 setLang(P.get('lang')||store.get('trader-lang')||(LANGS.includes(nav)?nav:'en'));
 const q=P.get('ca');if(q){$('#ca').value=q;scan(q);}
 window.__analyze=analyze;window.__setLang=l=>{LANG=l};
+}
+</script>
+<script>
+{
+const N={"en": {"nav_story": "Story", "nav_raid": "Sunday Raid", "nav_tv": "Trader TV", "nav_army": "Army", "nav_bank": "Bank", "nav_verify": "Verify", "nav_scan": "Scan", "nav_radar": "Radar", "soon": "soon", "music": "Music"}, "fr": {"nav_story": "Histoire", "nav_raid": "Raid du dimanche", "nav_tv": "Trader TV", "nav_army": "Armée", "nav_bank": "Banque", "nav_verify": "Vérifier", "nav_scan": "Scanner", "nav_radar": "Radar", "soon": "bientôt", "music": "Musique"}, "es": {"nav_story": "Historia", "nav_raid": "Raid del domingo", "nav_tv": "Trader TV", "nav_army": "Ejército", "nav_bank": "Banco", "nav_verify": "Verificar", "nav_scan": "Escanear", "nav_radar": "Radar", "soon": "pronto", "music": "Música"}, "ar": {"nav_story": "القصة", "nav_raid": "غارة الأحد", "nav_tv": "Trader TV", "nav_army": "الجيش", "nav_bank": "البنك", "nav_verify": "تحقّق", "nav_scan": "فحص", "nav_radar": "الرادار", "soon": "قريبًا", "music": "الموسيقى"}, "zh": {"nav_story": "故事", "nav_raid": "周日突袭", "nav_tv": "Trader TV", "nav_army": "军团", "nav_bank": "银行", "nav_verify": "验证", "nav_scan": "扫描", "nav_radar": "雷达", "soon": "即将", "music": "音乐"}, "hi": {"nav_story": "कहानी", "nav_raid": "संडे रेड", "nav_tv": "Trader TV", "nav_army": "सेना", "nav_bank": "बैंक", "nav_verify": "जाँचें", "nav_scan": "स्कैन", "nav_radar": "रडार", "soon": "जल्द", "music": "संगीत"}};
+const $=id=>document.getElementById(id),sel=$('tlang'),au=$('tmusic'),sb=$('tsnd');
+const LN={en:'English',es:'Español',fr:'Français',ar:'العربية',zh:'中文',hi:'हिन्दी'},mq=matchMedia('(max-width:560px)');
+const lab=()=>[...sel.options].forEach(o=>o.textContent=o.value.toUpperCase()+(mq.matches?'':' · '+LN[o.value]));lab();mq.addEventListener('change',lab);
+const paint=()=>{const l=N[document.documentElement.lang]?document.documentElement.lang:'en',d=N[l];
+ document.querySelectorAll('#tnav [data-n]').forEach(e=>e.textContent=d[e.dataset.n]);
+ document.querySelectorAll('#tnl a[data-h]').forEach(a=>a.href='index.html?lang='+l+'#'+a.dataset.h);
+ document.querySelector('.tn-logo').href='index.html?lang='+l;sel.value=l};
+new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint();
+const cen=()=>{const l=$('tnl'),c=l.querySelector('a.cur');if(l.scrollWidth>l.clientWidth&&c){const r=c.getBoundingClientRect(),lr=l.getBoundingClientRect();l.scrollLeft+=(r.left+r.width/2)-(lr.left+lr.width/2)}};cen();addEventListener('load',cen);new MutationObserver(cen).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+sel.addEventListener('change',()=>{const b=document.querySelector('.lang button[data-lang="'+sel.value+'"]');if(b)b.click();try{const u=new URL(location.href);u.searchParams.set('lang',sel.value);history.replaceState(null,'',u)}catch(e){}});
+// music: same track as the home page, same on/off choice
+const set=on=>{sb.classList.toggle('on',on);sb.setAttribute('aria-pressed',on);$('tsndIc').textContent=on?'🔊':'🔇';if(on)au.play().catch(()=>{});else au.pause()};
+sb.addEventListener('click',()=>{const on=au.paused;set(on);try{localStorage.setItem('trader-music',on?'on':'off')}catch(e){}});
+let off=false;try{off=localStorage.getItem('trader-music')==='off'}catch(e){}
+const GE=['click','touchend','keydown'],unlock=e=>{GE.forEach(t=>removeEventListener(t,unlock,true));if(e&&e.target.closest&&e.target.closest('#tsnd'))return;set(true)};
+if(!off){au.play().then(()=>set(true)).catch(()=>{set(false);GE.forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}))})}
 }
 </script>
 </body>

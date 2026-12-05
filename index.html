@@ -1,418 +1,562 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$Trader · Community Bank & Story</title>
-<meta name="description" content="$Trader, Trader in a world of KOLs: the story, the community bank and every link to verify it yourself.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$Trader · Trader in a world of KOLs</title>
+<meta name="description" content="One world. One army. All traders. The story, the Sunday Raid, Trader TV, the community bank, Verify and the free Trader Scan.">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#11140F;font-family:Inter,system-ui,sans-serif;color:#ECEBDF;line-height:1.55}
-html[lang=hi] body{font-family:'Noto Sans Devanagari',Inter,system-ui,sans-serif;line-height:1.75}
-html[lang=zh] body{font-family:Inter,'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif}
-html[lang=zh] h2,html[lang=hi] h2,html[lang=zh] .ev .d,html[lang=hi] .ev .d,html[lang=zh] .quote,html[lang=hi] .quote{font-family:inherit;font-weight:700}
-html[lang=zh] .tag,html[lang=hi] .tag{letter-spacing:0}
-html[lang=ar] body{font-family:'Noto Sans Arabic',Inter,system-ui,sans-serif;line-height:1.75}
-a{color:#8FBF5A}a:hover{color:#A9D67A}
-.wrap{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
-.nav a{color:#B4B9A3;text-decoration:none}.nav a:hover{color:#8FBF5A}
-.lang{display:flex;flex-wrap:wrap;border:1px solid #343B2A;border-radius:8px;overflow:hidden}
-.lang button{min-height:38px;min-width:44px;padding:0 12px;background:transparent;color:#B4B9A3;border:0;font:700 14px Inter,sans-serif;cursor:pointer}
-.lang button.on{background:#8FBF5A;color:#11140F}
-.tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9FA88A;border:1px solid #343B2A;border-radius:20px;padding:4px 12px;margin-bottom:14px}
-html[lang=ar] .tag{letter-spacing:0}
-h1{font-family:'Black Ops One',Inter,sans-serif;font-weight:400;font-size:clamp(36px,7vw,64px);margin:0 0 8px;line-height:1.05}
-h1 span{color:#8FBF5A}
-h2{font-family:'Black Ops One',Inter,sans-serif;font-weight:400;font-size:28px;margin:52px 0 14px;scroll-margin-top:20px}
-html[lang=ar] h2,html[lang=ar] .ev .d,html[lang=ar] .quote{font-family:'Noto Sans Arabic',sans-serif;font-weight:700}
-.sub{color:#B4B9A3;margin:0 0 26px;font-size:17px;max-width:680px}
-.addr{background:#1B2017;border:1px solid #343B2A;border-radius:12px;padding:14px 16px;margin-bottom:12px}
-.addr .lbl{color:#9FA88A;font-size:13px;font-weight:700;display:block;margin-bottom:6px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-code{font-family:ui-monospace,Menlo,monospace;word-break:break-all;unicode-bidi:isolate;direction:ltr}
-.addr code{font-size:14px;flex:1;min-width:200px}
-.pending{color:#C9A45A;font-style:italic;font-family:inherit}
-button.copy,.btn{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:#8FBF5A;color:#11140F;font:700 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-html[lang=ar] button.copy,html[lang=ar] .btn{font-family:'Noto Sans Arabic',sans-serif}
-button.copy:disabled{background:#3E4A2C;color:#8A8F7C;cursor:not-allowed}
-.btn.ghost{background:transparent;border:1px solid #8FBF5A;color:#8FBF5A}
-h3.sec{margin-top:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:#161A12;border:1px solid #2C3323;border-radius:12px;padding:20px}
-.card .n{font-family:'Black Ops One',Inter,sans-serif;color:#8FBF5A;font-size:30px}
-.card h3{margin:6px 0 8px;font-size:18px}
-.card p{margin:0;color:#B4B9A3;font-size:15px}
-ol.steps{margin:0;padding-inline-start:22px}
-ol.steps li{margin-bottom:10px}
-.timeline{border-inline-start:2px solid #343B2A;margin-inline-start:8px;padding-inline-start:22px}
-.ev{position:relative;margin-bottom:26px}
-.ev:before{content:"";position:absolute;inset-inline-start:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:#8FBF5A;border:3px solid #11140F}
-.ev .d{font-family:'Black Ops One',Inter,sans-serif;color:#8FBF5A;font-size:15px;letter-spacing:.05em}
-.ev h3{margin:2px 0 8px;font-size:19px}
-.ev p{margin:0 0 6px;color:#B4B9A3}
-.ev ul{margin:4px 0 0;padding-inline-start:20px;color:#B4B9A3}
-.ev ul li{margin-bottom:4px}
-.quote{font-family:'Black Ops One',Inter,sans-serif;font-size:22px;color:#ECEBDF!important;margin:10px 0 0}
-.box{overflow-x:auto;border:1px solid #2C3323;border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
-th{background:#2B3A1F;text-align:start;padding:12px 14px}
-td{padding:12px 14px;border-top:1px solid #2C3323;vertical-align:top}
-td.empty{color:#8A8F7C;font-style:italic;text-align:center}
-.vlist{display:grid;gap:12px}
-.v{background:#161A12;border:1px solid #2C3323;border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
-.v .ic{font-size:26px;line-height:1}
-.v .tx{flex:1;min-width:220px}
-.v h3{margin:0 0 4px;font-size:17px}
-.v p{margin:0;color:#B4B9A3;font-size:14px}
-.warn{background:#2A2215;border:1px solid #5A4826;border-radius:12px;padding:16px 18px}
-.warn ul{margin:6px 0 0;padding-inline-start:20px}
-.foot{margin-top:40px;font-size:14px;color:#9FA88A;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;border-top:1px solid #2C3323;padding-top:20px}
-</style></head><body><div class="wrap">
+/* VOICE: a war film premiere for a cat army, epic but warm and honest
+   COLOUR+TYPE: black #0C0A07, cream #F3E9D2, banner gold #F2B544, kitten orange #E8873A, X blue #3FA9F5; Anton + Inter
+   LAYOUT: video hero, gold ticker, story (film first), raid, trader TV, army, bank, verify, tools, footer. 6 languages. */
+:root{color-scheme:dark;--bg:#0C0A07;--bg2:#15120D;--bg3:#1E1A13;--ink:#F3E9D2;--mute:#B9AE97;--gold:#F2B544;--or:#E8873A;--x:#3FA9F5;--line:#2C261C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.an{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;text-wrap:balance;margin:0;text-transform:uppercase;letter-spacing:.01em}
+html:is([lang=ar],[lang=zh],[lang=hi]) :is(h2,h3,.kick,.raidbar b,.tk div){font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:0}
+h2{font-size:clamp(40px,6.4vw,84px)}h3{font-size:clamp(24px,2.6vw,32px)}
+html:is([lang=ar],[lang=zh],[lang=hi]) h2{font-size:clamp(32px,5vw,64px);line-height:1.2}
+p{margin:0 0 1em}a{color:var(--gold)}
+.band{padding:clamp(64px,9vw,140px) max(5vw,18px)}.wrap{max-width:1240px;margin:0 auto}
+.kick{color:var(--gold);font-weight:800;font-size:14px;margin-bottom:14px;display:block}
+.lead{font-size:clamp(16px,1.4vw,19px);color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:800 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--gold);color:#1A1205;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px #f2b54455}
+.btn.gh{background:#ffffff14;color:var(--ink);backdrop-filter:blur(8px);border:1px solid #ffffff33}
+:focus-visible{outline:3px solid var(--x);outline-offset:3px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
 
-<div class="top">
-  <nav class="nav">
-    <a href="#story" data-i="nav_story"></a>
-    <a href="#bank" data-i="nav_bank"></a>
-    <a href="#verify" data-i="nav_verify"></a>
-    <a href="scan.html" data-i="nav_scan"></a>
-  </nav>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="en">English</button>
-    <button type="button" data-lang="es">Español</button>
-    <button type="button" data-lang="fr">Français</button>
-    <button type="button" data-lang="ar">العربية</button>
-    <button type="button" data-lang="zh">中文</button>
-    <button type="button" data-lang="hi">हिन्दी</button>
-  </div>
+<!-- NAV -->
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.s{background:rgba(12,10,7,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;padding:12px max(4vw,14px);max-width:1400px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;min-width:0}
+.logo span{direction:ltr;unicode-bidi:isolate}
+.nav .logo{flex:0 1 auto}.nav .logo span{overflow:hidden;text-overflow:ellipsis}
+.logo img{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);flex:none}
+.logo span{font-family:Anton;font-size:22px;letter-spacing:.02em;white-space:nowrap}
+.nl{display:flex;gap:2px;margin-inline-start:auto}
+.nl a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 10px;border-radius:999px;opacity:.85;white-space:nowrap}
+.nl a:hover{opacity:1;background:#ffffff12}
+.nl sup{font-size:10px;color:var(--gold);margin-inline-start:3px;text-transform:uppercase}
+.nav .btn{min-height:44px;padding:0 20px;white-space:nowrap}
+.lg{position:relative}
+.lg select{appearance:none;min-height:44px;padding:0 30px 0 14px;border-radius:999px;border:1px solid #ffffff33;background:#00000066;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.lg::after{content:"▾";position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:12px;color:var(--mute)}
+.lg option{background:#15120D;color:var(--ink)}
+.mb{display:none;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff33;background:#00000055;color:var(--ink);font-size:20px;cursor:pointer;flex:none}
+@media(max-width:1640px){.nav .btn{display:none}}
+@media(max-width:1500px){.nav .logo span{font-size:19px}.nl a{padding:10px 8px}}
+/* tablet + mobile: tabs always visible as a scrollable row under the logo */
+@media(max-width:1180px){html{scroll-padding-top:124px}.nav{background:rgba(12,10,7,.9);backdrop-filter:blur(14px);border-color:var(--line)}.nav .wrap{flex-wrap:wrap;row-gap:8px;padding-bottom:10px}.nl{order:5;flex:1 0 100%;margin:0;overflow-x:auto;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 88%,transparent)}.nl::-webkit-scrollbar{display:none}.nl a{flex:none;padding:8px 14px;font-size:14px;border:1px solid #ffffff22;background:#ffffff0a;opacity:1}.nl a.cur{background:var(--gold);color:#1A1205;border-color:var(--gold)}.lg{margin-inline-start:auto}.mb{display:none!important}}
+html[dir=rtl] .nl{mask-image:linear-gradient(270deg,#000 88%,transparent)}
+@media(max-width:560px){.lg select{width:66px;padding:0 20px 0 12px;font-size:13px}.lg::after{inset-inline-end:9px}}
+@media(max-width:480px){.logo{gap:8px}.nav .wrap{gap:8px}}
+</style>
+<nav class="nav" id="nav"><div class="wrap">
+<a class="logo" href="#top"><img src="img/logo.png" alt="The Trader, an orange kitten in a helmet"><span>$Trader in a world of KOLs</span></a>
+<div class="nl" id="nl"><a href="#story" data-i="nav_story"></a><a href="#raid" data-i="nav_raid"></a><a href="#tv" data-i="nav_tv"></a><a href="#army" data-i="nav_army"></a><a href="#bank" data-i="nav_bank"></a><a href="#verify" data-i="nav_verify"></a><a class="scanlink" href="scan.html" data-i="nav_scan"></a><a id="radarNav" href="#tools"><span data-i="nav_radar"></span><sup data-i="soon"></sup></a></div>
+<label class="lg"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</span><select id="lang" aria-label="Language">
+<option value="en">EN · English</option><option value="es">ES · Español</option><option value="fr">FR · Français</option><option value="ar">AR · العربية</option><option value="zh">ZH · 中文</option><option value="hi">HI · हिन्दी</option></select></label>
+<button class="mb" id="mb" aria-label="Menu">☰</button>
+<a class="btn" href="https://x.com/traderinaworld" target="_blank" rel="noopener" data-i="join_army"></a>
+</div></nav>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero video,.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0c0a0799 0%,#0c0a0722 30%,#0c0a07aa 70%,#0C0A07 100%),radial-gradient(ellipse at 20% 80%,#0c0a07dd,transparent 60%)}
+.hero .wrap{width:100%;padding:140px max(5vw,18px) clamp(40px,6vh,72px)}
+.hero h1{font-size:clamp(56px,11vw,168px);line-height:.9;text-shadow:0 10px 40px #000;direction:ltr;text-align:start}
+html[dir=rtl] .hero h1{text-align:right}
+.hvb{display:none}
+.hero h1 em{font-style:normal;color:var(--gold);display:block}
+.tag{font-weight:800;color:var(--gold);font-size:clamp(13px,1.3vw,16px);margin:18px 0 26px}
+.hrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ca{display:flex;align-items:center;gap:10px;background:#0c0a07cc;border:1px solid #ffffff2a;border-radius:999px;padding-block:6px;padding-inline:18px 6px;backdrop-filter:blur(8px);max-width:100%}
+.ca code{font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+.ca button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#111;font:800 13px Inter;cursor:pointer}
+.raidbar{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:18px 22px;border-radius:20px;background:linear-gradient(90deg,#3fa9f526,#0c0a07aa);border:1px solid #3fa9f566;backdrop-filter:blur(8px);width:fit-content;max-width:100%}
+.raidbar b{font-family:Anton;font-weight:400;font-size:22px;text-transform:uppercase}
+.raidbar .live{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--x);margin-inline-end:8px;box-shadow:0 0 0 0 var(--x);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px #3fa9f500}}
+.cd{display:flex;gap:14px;direction:ltr}
+.cd div{text-align:center}.cd strong{display:block;font-family:Anton;font-weight:400;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.cd small{font-size:12px;color:var(--mute)}
+.mute{position:absolute;inset-inline-end:max(5vw,18px);bottom:28px;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:#00000066;color:#fff;cursor:pointer;font-size:18px}
+@media(max-width:640px){.mute{top:84px;bottom:auto}}
+.snd{position:absolute;inset-inline-end:calc(max(5vw,18px) + 58px);bottom:28px;height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;border:1px solid #f2b54599;background:#0c0a07b3;color:var(--ink);font:800 14px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.snd.on{background:var(--gold);color:#1A1205;border-color:var(--gold)}
+.snd .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.snd .eq i{width:3px;height:4px;background:currentColor;border-radius:1px}
+.snd.on .eq i{animation:eq .9s ease-in-out infinite}.snd.on .eq i:nth-child(2){animation-delay:.2s}.snd.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:14px}}
+</style>
+<header class="hero" id="top">
+<img class="ph" src="img/poster-raid.jpg" alt="">
+<video id="hv" autoplay muted loop playsinline poster="img/poster-raid.jpg"><source src="media/hero-loop.mp4" type="video/mp4"></video>
+<div class="wrap">
+<h1>Trader in a world <em>of KOLs</em></h1>
+<div class="tag" data-i="tag"></div>
+<div class="hrow">
+<a class="btn" href="#raid" data-i="enter_raid"></a>
+<a class="btn gh" href="#story" data-i="watch_story"></a>
+<div class="ca"><code>CA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump</code><button class="cp" data-copy="7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump" data-i="copy"></button></div>
 </div>
-
-<span class="tag" data-i="tag"></span>
-<h1 dir="ltr"><span>$TRADER</span><br>IN A WORLD OF KOLS</h1>
-<p class="sub" data-i="sub"></p>
-
-<div class="addr">
-  <span class="lbl" data-i="ca_lbl"></span>
-  <div class="row">
-    <code id="ca">7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump</code>
-    <button type="button" class="copy" id="copyCA" data-i="copy"></button>
-  </div>
+<div class="raidbar"><b><span class="live"></span><span id="cdl"></span></b><div class="cd" id="cd"><div><strong id="d">0</strong><small data-i="u_d"></small></div><div><strong id="h">00</strong><small data-i="u_h"></small></div><div><strong id="m">00</strong><small data-i="u_m"></small></div><div><strong id="s">00</strong><small data-i="u_s"></small></div></div><span style="color:var(--mute);font-size:14px" data-i="raid_note"></span></div>
 </div>
+<button class="snd" id="snd" aria-pressed="false"><span id="sndIc">🔇</span><span data-i="music"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<button class="mute" id="pv" aria-label="Pause background video">❚❚</button>
+</header>
 
-<h2 id="story" data-i="story_h"></h2>
-<div class="timeline">
-  <div class="ev">
-    <div class="d" data-i="d1_date"></div>
-    <h3 data-i="d1_h"></h3>
-    <p data-i="d1_p"></p>
-    <ul data-l="d1_l"></ul>
-  </div>
-  <div class="ev">
-    <div class="d" data-i="left_d"></div>
-    <h3 data-i="left_h"></h3>
-    <ul data-l="left_l"></ul>
-  </div>
-  <div class="ev">
-    <div class="d" data-i="take_d"></div>
-    <h3 data-i="take_h"></h3>
-    <p data-i="take_p"></p>
-    <ul data-l="take_l"></ul>
-  </div>
-  <div class="ev">
-    <div class="d" data-i="today_d"></div>
-    <h3 data-i="today_h"></h3>
-    <p data-i="today_p"></p>
-    <p class="quote" data-i="quote"></p>
-  </div>
+<!-- TICKER -->
+<style>
+.tk{background:var(--gold);color:#1A1205;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);margin:0 -20px;position:relative;z-index:2;box-shadow:0 10px 40px #000;direction:ltr}
+.tk div{display:inline-block;padding:14px 0;font-family:Anton;font-size:24px;text-transform:uppercase;animation:tk 38s linear infinite}
+.tk span{margin:0 22px}.tk i{font-style:normal;opacity:.6}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<div style="overflow:hidden;padding:20px 0;margin-top:-20px;position:relative;z-index:2"><div class="tk" aria-hidden="true"><div id="tk"></div></div></div>
+
+<!-- STORY -->
+<style>
+#story{padding-bottom:40px}
+.film{position:relative;margin-top:44px;border-radius:28px;overflow:hidden;box-shadow:0 50px 140px #000,0 0 0 1px #f2b54544;background:#000}
+.film video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.film .play{position:absolute;inset:0;display:grid;place-items:center;border:0;cursor:pointer;background:linear-gradient(transparent 30%,#000a),url(img/poster-story.jpg) center/cover;color:var(--ink);padding:0}
+.film .play i{width:clamp(72px,9vw,110px);height:clamp(72px,9vw,110px);border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 14px #f2b5442e;transition:transform .3s}
+.film .play:hover i{transform:scale(1.08)}
+.film .play i::after{content:"";border-left:clamp(22px,2.6vw,32px) solid #1A1205;border-block:clamp(14px,1.6vw,20px) solid transparent;margin-left:8px}
+.film .play span{position:absolute;inset-inline-start:24px;bottom:20px;font-family:Anton;font-size:clamp(22px,3vw,40px);text-transform:uppercase;text-shadow:0 4px 20px #000}
+.film .play small{position:absolute;inset-inline-end:20px;bottom:24px;background:#000c;border-radius:8px;padding:4px 10px;font-weight:800}
+.ch{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(56px,8vw,120px)}
+.ch:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.ch:nth-child(even) .pic{order:2}
+.pic{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 40px 90px #000c;border:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.ch.in .pic img{transform:scale(1.02)}
+.pic .day{position:absolute;inset-inline-start:18px;top:18px;background:#0c0a07cc;border:1px solid #ffffff2a;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;color:var(--gold);backdrop-filter:blur(6px)}
+.ch .txt .n{font-family:Anton;font-size:clamp(70px,9vw,130px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px #f2b54577}
+.ch h3{font-size:clamp(30px,3.6vw,48px);margin:10px 0 14px}
+.ch p{color:var(--mute);font-size:17px;max-width:46ch}
+@media(max-width:820px){.ch,.ch:nth-child(even){grid-template-columns:minmax(0,1fr)}.ch:nth-child(even) .pic{order:0}}
+</style>
+<section class="band" id="story"><div class="wrap">
+<span class="kick rv" data-i="story_kick"></span>
+<h2 class="rv" data-i="story_h"></h2>
+<div class="film rv"><video id="sv" controls playsinline preload="metadata" poster="img/poster-story.jpg"><source src="media/story.mp4" type="video/mp4"></video>
+<button class="play" id="svp" aria-label="Play"><i></i><span data-i="story_film"></span><small>0:34</small></button></div>
+<div id="chs"></div>
+</div></section>
+
+<!-- RAID -->
+<style>
+#raid{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 0%,#3fa9f522,transparent 55%),linear-gradient(#0C0A07,#0E1218)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:44px}
+@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.poster{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px #3fa9f555,0 40px 120px #3fa9f533;transform:perspective(1200px) rotateY(-6deg) rotateX(2deg);transition:transform .6s}
+.poster:hover{transform:none}
+.poster img{display:block;width:100%;height:auto}
+.prize{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.pz{border-radius:18px;padding:18px 12px;text-align:center;background:var(--bg2);border:1px solid var(--line)}
+.pz:nth-child(1){background:linear-gradient(160deg,#F2B544,#B97A14);color:#1A1205;border:0}
+.pz strong{display:block;font-family:Anton;font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1}
+.pz small{font-weight:800;font-size:13px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-block:16px;padding-inline:72px 18px;border-radius:18px;background:#ffffff08;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:18px;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--x);color:#04121F;font-family:Anton;font-size:20px}
+.steps b{display:block}.steps span{color:var(--mute);font-size:15px}
+.fair{margin-top:14px;padding:16px 18px;border-radius:18px;border:1px dashed #e8873a99;color:#F1D2B4;font-size:15px}
+.tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+@media(max-width:900px){.tpl{grid-template-columns:minmax(0,1fr)}}
+.tw{background:#0f141b;border:1px solid #23303d;border-radius:20px;padding:18px;display:flex;flex-direction:column}
+.tw .hd{display:flex;gap:10px;align-items:center;font-weight:800;font-size:14px}
+.tw .hd img{width:40px;height:40px;border-radius:50%}
+.tw .hd small{display:block;color:#7d8b99;font-weight:500}
+.tw pre{white-space:pre-wrap;font:15px/1.5 Inter;margin:14px 0;flex:1;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
+.cpb{min-height:46px;border-radius:999px;border:1px solid var(--x);background:transparent;color:var(--x);font:800 14px Inter;cursor:pointer}
+.cpb.ok,.cp.ok{background:var(--x)!important;color:#04121F!important}
+</style>
+<section class="band" id="raid"><div class="wrap">
+<span class="kick rv" style="color:var(--x)" data-i="raid_kick"></span>
+<h2 class="rv" data-i="raid_h"></h2>
+<p class="lead rv" style="margin-top:16px" data-i="raid_lead"></p>
+<div class="rgrid">
+<div class="poster rv"><img src="img/raid-on-x.jpg" alt="Kitten army raiding X, with #7, #10 and #21 in front"></div>
+<div class="rv">
+<div class="prize"><div class="pz"><strong>1M</strong><small data-i="p1"></small></div><div class="pz"><strong>1M</strong><small data-i="p2"></small></div><div class="pz"><strong>1M</strong><small data-i="p3"></small></div></div>
+<ol class="steps" id="steps"></ol>
+<div class="fair" data-i="fair"></div>
 </div>
-
-<h2 id="bank" data-i="bank_h"></h2>
-<p class="sub" data-i="bank_sub"></p>
-
-<div class="addr">
-  <span class="lbl" data-i="wallet_lbl"></span>
-  <div class="row">
-    <code id="wallet" class="pending" data-i="wallet_pending"></code>
-    <button type="button" class="copy" id="copyW" data-i="copy" disabled></button>
-    <a class="btn ghost" id="scan" href="https://solscan.io" target="_blank" rel="noopener" style="display:none" data-i="scan"></a>
-  </div>
 </div>
+<h3 class="rv" style="margin-top:72px" data-i="ammo_h"></h3>
+<div class="tpl" id="tpl"></div>
+</div></section>
 
-<h3 class="sec" data-i="money_h"></h3>
-<div class="grid">
-  <div class="card"><div class="n">01</div><h3 data-i="c1_h"></h3><p data-i="c1_p"></p></div>
-  <div class="card"><div class="n">02</div><h3 data-i="c2_h"></h3><p data-i="c2_p"></p></div>
-  <div class="card"><div class="n">03</div><h3 data-i="c3_h"></h3><p data-i="c3_p"></p></div>
+<!-- TRADER TV -->
+<style>
+#tv{background:#070605}
+.feat{position:relative;margin-top:40px;border-radius:28px;overflow:hidden;box-shadow:0 50px 140px #000;border:1px solid var(--line);background:#000}
+.feat video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:820px){.vg{grid-template-columns:minmax(0,1fr)}}
+.vc{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--bg2);text-align:start;padding:0;color:var(--ink);font:inherit}
+.vc .th{position:relative;aspect-ratio:16/9;overflow:hidden}
+.vc img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.vc:hover img{transform:scale(1.07)}
+.vc .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 40%,#000a)}
+.vc .pl i{width:64px;height:64px;border-radius:50%;background:#ffffffe6;display:grid;place-items:center;transition:transform .3s}
+.vc:hover .pl i{transform:scale(1.12)}
+.vc .pl i::after{content:"";border-left:20px solid #111;border-block:12px solid transparent;margin-left:6px}
+.vc .du{position:absolute;inset-inline-end:10px;bottom:10px;background:#000c;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}
+.vc .tx{padding:14px 16px}.vc b{display:block}.vc small{color:var(--mute)}
+.chan{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chan a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--bg3);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.chan a:hover{border-color:var(--gold)}
+</style>
+<section class="band" id="tv"><div class="wrap">
+<span class="kick rv" data-i="tv_kick"></span>
+<h2 class="rv" data-i="tv_h"></h2>
+<div class="feat rv"><video id="fv" controls playsinline preload="metadata" poster="img/poster-raid.jpg"><source src="media/raid-on-x.mp4" type="video/mp4"></video></div>
+<div class="vg" id="vg"></div>
+<div class="chan rv"><a href="https://www.youtube.com/@TraderInAWorldandKOLs" target="_blank" rel="noopener">YouTube · @TraderInAWorldandKOLs</a><a href="https://www.tiktok.com/@traderinaworldofk" target="_blank" rel="noopener">TikTok · @traderinaworldofk</a><a href="https://x.com/traderinaworld" target="_blank" rel="noopener">X · @traderinaworld</a></div>
+</div></section>
+
+<!-- ARMY -->
+<style>
+#army{position:relative;overflow:hidden;padding-top:0}
+.ahero{position:relative;height:clamp(360px,60vw,640px);overflow:hidden}
+.ahero img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;object-position:center 40%;will-change:transform}
+.ahero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0C0A07 0%,transparent 25%,transparent 55%,#0C0A07 100%)}
+.ahero .wrap{position:absolute;inset:auto 0 0;z-index:2;padding:0 max(5vw,18px) 20px}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:36px;padding:0 max(5vw,18px)}
+.sd{position:relative;border-radius:22px;padding:22px 16px 18px;text-align:center;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .35s,border-color .35s}
+.sd:hover{transform:translateY(-8px);border-color:var(--gold)}
+.sd .av{position:relative;width:104px;height:104px;margin:0 auto 14px}
+.sd .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.sd .av span{position:absolute;right:-6px;bottom:-4px;min-width:40px;height:40px;padding:0 8px;border-radius:999px;background:var(--gold);color:#1A1205;font-family:Anton;font-size:20px;display:grid;place-items:center;border:3px solid var(--bg2)}
+.sd b{display:block;font-size:15px;overflow-wrap:anywhere;direction:ltr}.sd small{color:var(--mute);font-size:13px}
+.sd.you{border:2px dashed var(--gold);background:#f2b5440d}
+</style>
+<section class="band" id="army">
+<div class="ahero"><img id="aimg" src="img/army.jpg" alt="Thousands of helmeted kittens under $TRADER flags, #10 in front"><div class="wrap"><span class="kick" data-i="army_kick"></span><h2 data-i="army_h"></h2></div></div>
+<div class="wrap"><p class="lead rv" style="padding:0 max(5vw,18px);margin-top:20px" data-i="army_lead"></p></div>
+<div class="wrap"><div class="ag" id="ag"></div></div>
+</section>
+
+<!-- BANK -->
+<style>
+#bank{position:relative;overflow:hidden;isolation:isolate}
+#bank .bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(#0C0A07,#0c0a07d0 30%,#0c0a07e6),url(img/ch7.jpg) center/cover}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:40px 0}
+@media(max-width:780px){.st{grid-template-columns:minmax(0,1fr)}}
+.st div{border-radius:22px;padding:26px;background:#15120dcc;border:1px solid #f2b54533;backdrop-filter:blur(8px)}
+.st b{display:block;font-family:Anton;font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:start}
+.st small{color:var(--mute);font-size:14px;display:block;margin-top:8px}
+.wl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:14px;padding-inline:20px 14px;border-radius:20px;background:#0c0a07e6;border:1px solid var(--line)}
+.wl code{flex:1 1 280px;font-size:15px;overflow-wrap:anywhere;direction:ltr;text-align:start}
+.wl button{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--gold);color:#1A1205;font:800 14px Inter;cursor:pointer}
+.vf{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.vf a{min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.vf a:hover{border-color:var(--gold)}
+</style>
+<section class="band" id="bank"><div class="bg"></div><div class="wrap">
+<span class="kick rv" data-i="bank_kick"></span>
+<h2 class="rv" data-i="bank_h"></h2>
+<p class="lead rv" style="margin-top:16px" data-i="bank_lead"></p>
+<div class="st">
+<div class="rv"><b data-to="7750000">0</b><small data-i="st1"></small></div>
+<div class="rv"><b data-to="4400000">0</b><small data-i="st2"></small></div>
+<div class="rv"><b data-to="3000000">0</b><small data-i="st3"></small></div>
 </div>
+<div class="wl rv"><code>5V9axtVv34idU3kYgigZzDUpDGMUcWjpRyNvgX29Nx8B</code><button class="cp" data-copy="5V9axtVv34idU3kYgigZzDUpDGMUcWjpRyNvgX29Nx8B" data-i="copy_bank"></button></div>
+<div class="vf rv">
+<a href="https://solscan.io/account/5V9axtVv34idU3kYgigZzDUpDGMUcWjpRyNvgX29Nx8B#transfers" target="_blank" rel="noopener" data-i="l_bank"></a>
+<a href="https://solscan.io/token/7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump" target="_blank" rel="noopener" data-i="l_token"></a>
+</div>
+</div></section>
 
-<h3 class="sec" data-i="how_h"></h3>
-<ol class="steps" data-l="how_l"></ol>
-
-<h3 class="sec" data-i="ledger_h"></h3>
-<div class="box"><table>
-<thead><tr><th data-i="th_date"></th><th data-i="th_type"></th><th data-i="th_tofrom"></th><th data-i="th_amount"></th><th data-i="th_tx"></th></tr></thead>
-<tbody><tr><td colspan="5" class="empty" data-i="ledger_empty"></td></tr></tbody>
-</table></div>
-
-<h2 id="verify" data-i="verify_h"></h2>
-<p class="sub" data-i="verify_sub"></p>
+<!-- VERIFY -->
+<style>
+#verify{background:linear-gradient(#0C0A07,#0F0D09)}
+.vlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:820px){.vlist{grid-template-columns:minmax(0,1fr)}}
+.v{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;padding:22px;border-radius:22px;background:var(--bg2);border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.v:hover{border-color:#f2b54577;transform:translateY(-3px)}
+.v .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:#f2b54514;border:1px solid #f2b54533}
+.v .tx{flex:1 1 220px}
+.v h3{font-size:22px;margin:4px 0 8px}
+html:is([lang=ar],[lang=zh],[lang=hi]) .v h3{font-size:19px}
+.v p{color:var(--mute);font-size:15px;margin:0}
+.v .btn{min-height:44px;padding:0 20px;font-size:14px;align-self:center}
+.v .btn.gh{background:#ffffff0d}
+.v.join{border-color:#f2b54566;background:linear-gradient(135deg,#f2b5441a,var(--bg2))}
+</style>
+<section class="band" id="verify"><div class="wrap">
+<span class="kick rv" data-i="verify_kick"></span>
+<h2 class="rv" data-i="verify_h"></h2>
+<p class="lead rv" style="margin-top:16px" data-i="verify_sub"></p>
 <div class="vlist">
-  <div class="v"><div class="ic">🛡️</div><div class="tx"><h3>RugCheck</h3><p data-i="v_rug"></p></div>
-    <a class="btn ghost" href="https://rugcheck.xyz/tokens/7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump" target="_blank" rel="noopener" data-i="open"></a></div>
-  <div class="v"><div class="ic">📊</div><div class="tx"><h3>DexScreener</h3><p data-i="v_dex"></p></div>
-    <a class="btn ghost" href="https://dexscreener.com/solana/AAzZ8nV8k5Vs9pNRJoKF7y5jJtHhdEDNUHhx4jcRyXLL" target="_blank" rel="noopener" data-i="open"></a></div>
-  <div class="v"><div class="ic">💊</div><div class="tx"><h3>Pump.fun</h3><p data-i="v_pump"></p></div>
-    <a class="btn ghost" href="https://pump.fun/coin/7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump" target="_blank" rel="noopener" data-i="open"></a></div>
-  <div class="v"><div class="ic">🧾</div><div class="tx"><h3>Solscan · Token</h3><p data-i="v_solt"></p></div>
-    <a class="btn ghost" href="https://solscan.io/token/7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump" target="_blank" rel="noopener" data-i="open"></a></div>
-  <div class="v"><div class="ic">🏦</div><div class="tx"><h3>Solscan · Traders Bank</h3><p data-i="v_bank"></p></div>
-    <a class="btn ghost" href="https://solscan.io/account/5V9axtVv34idU3kYgigZzDUpDGMUcWjpRyNvgX29Nx8B" target="_blank" rel="noopener" data-i="open"></a></div>
-  <div class="v"><div class="ic">🪖</div><div class="tx"><h3 data-i="v_join_h"></h3><p data-i="v_join"></p></div>
-    <a class="btn" href="https://x.com/i/chat/group_join/g2122770946905755914/xbahRY0Ljf" target="_blank" rel="noopener" data-i="join"></a></div>
+<div class="v rv"><div class="ic">🛡️</div><div class="tx"><h3>RugCheck</h3><p data-i="v_rug"></p></div><a class="btn gh" href="https://rugcheck.xyz/tokens/7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump" target="_blank" rel="noopener" data-i="open"></a></div>
+<div class="v rv"><div class="ic">📊</div><div class="tx"><h3>DexScreener</h3><p data-i="v_dex"></p></div><a class="btn gh" href="https://dexscreener.com/solana/AAzZ8nV8k5Vs9pNRJoKF7y5jJtHhdEDNUHhx4jcRyXLL" target="_blank" rel="noopener" data-i="open"></a></div>
+<div class="v rv"><div class="ic">💊</div><div class="tx"><h3>Pump.fun</h3><p data-i="v_pump"></p></div><a class="btn gh" href="https://pump.fun/coin/7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump" target="_blank" rel="noopener" data-i="open"></a></div>
+<div class="v rv"><div class="ic">🧾</div><div class="tx"><h3>Solscan · Token</h3><p data-i="v_solt"></p></div><a class="btn gh" href="https://solscan.io/token/7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump" target="_blank" rel="noopener" data-i="open"></a></div>
+<div class="v rv"><div class="ic">🏦</div><div class="tx"><h3>Solscan · Traders Bank</h3><p data-i="v_bank"></p></div><a class="btn gh" href="https://solscan.io/account/5V9axtVv34idU3kYgigZzDUpDGMUcWjpRyNvgX29Nx8B" target="_blank" rel="noopener" data-i="open"></a></div>
+<div class="v join rv"><div class="ic">🪖</div><div class="tx"><h3 data-i="v_join_h"></h3><p data-i="v_join"></p></div><a class="btn" href="https://x.com/i/chat/group_join/g2122770946905755914/xbahRY0Ljf" target="_blank" rel="noopener" data-i="join"></a></div>
 </div>
+</div></section>
 
-<h2 data-i="safe_h"></h2>
-<div class="warn"><strong data-i="safe_strong"></strong>
-<ul data-l="safe_l"></ul>
-<p style="margin:10px 0 0"><span data-i="copycat"></span> <code>7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump</code></p>
+<!-- TOOLS: SCAN + RADAR -->
+<style>
+#tools{position:relative;overflow:hidden;background:radial-gradient(ellipse at 15% 0%,#f2b54518,transparent 50%),#0A0906}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+@media(max-width:820px){.tg{grid-template-columns:minmax(0,1fr)}}
+.tool{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(24px,3vw,36px);border-radius:26px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.tool::before{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(#f2b54533,transparent 70%)}
+.tool .tic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:32px;background:#f2b5441a;border:1px solid #f2b54544}
+.tool h3{font-size:clamp(28px,3vw,40px)}
+.tool p{color:var(--mute);margin:0;flex:1}
+.tool .btn{align-self:flex-start}
+.tool .badge{position:absolute;inset-inline-end:22px;top:22px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;background:#3fa9f522;color:var(--x);border:1px solid #3fa9f566}
+.tool.soonc .btn{opacity:.5;pointer-events:none}
+.tool .badge.live{background:#5bd17a22;color:#7ee29a;border-color:#5bd17a66}
+</style>
+<section class="band" id="tools"><div class="wrap">
+<span class="kick rv" data-i="tools_kick"></span>
+<h2 class="rv" data-i="tools_h"></h2>
+<p class="lead rv" style="margin-top:16px" data-i="tools_lead"></p>
+<div class="tg">
+<article class="tool rv"><span class="badge live">LIVE</span><div class="tic">🔎</div><h3 data-i="scan_h"></h3><p data-i="scan_p"></p><a class="btn scanlink" href="scan.html" data-i="scan_btn"></a></article>
+<article class="tool rv" id="radarCard"><span class="badge" id="radarBadge" data-i="radar_soon"></span><div class="tic">📡</div><h3 data-i="radar_h"></h3><p data-i="radar_p"></p><a class="btn" id="radarBtn" href="radar.html" data-i="radar_btn"></a></article>
 </div>
+</div></section>
 
-<div class="foot"><span data-i="foot1"></span><span data-i="foot2"></span></div>
+<!-- MOBILE -->
+<style>
+@media(hover:none){.btn:hover,.sd:hover,.mi:hover,.poster:hover,.vc:hover img{transform:none;box-shadow:none}}
+@media(max-width:640px){
+ body{font-size:15px}
+ .band{padding:56px 18px}
+ h2{font-size:clamp(34px,10vw,44px)}
+ .kick{font-size:12px;margin-bottom:10px}
+ .lead{font-size:15px}
+ .btn{min-height:50px;padding:0 20px;font-size:14px}
+ .nav .wrap{padding:10px 16px}
+ .logo img{width:38px;height:38px}
+ .nav .logo span{font-size:15px;white-space:normal;line-height:1.05;max-width:170px;overflow:visible}
+ .mb{width:44px;height:44px}
+ .hero{min-height:100svh}
+ .hero .wrap{padding:calc(56.25vw + 130px) 18px 28px}
+ .hero #hv{object-fit:contain;object-position:center 112px}
+ .hero .hvb{display:block;object-fit:cover;filter:blur(22px) brightness(.5) saturate(1.2);transform:scale(1.25)}
+ .hero::after{background:linear-gradient(180deg,#0c0a0766 0%,transparent 8%,transparent calc(56.25vw + 86px),#0c0a07cc calc(56.25vw + 176px),#0C0A07 100%)}
+ .hero .ph{filter:blur(22px) brightness(.5);transform:scale(1.25)}
+ .hero h1{font-size:clamp(44px,14.5vw,64px);line-height:.92}
+ .tag{font-size:12px;margin:14px 0 18px}
+ .hrow{gap:10px}
+ .hrow .btn{flex:1 1 calc(50% - 5px);padding:0 12px}
+ .ca{width:100%;padding-block:5px;padding-inline:14px 5px}
+ .ca code{font-size:11px;flex:1}
+ .ca button{min-height:38px;padding:0 14px}
+ .raidbar{margin-top:18px;width:100%;padding:14px 16px;gap:10px 16px;border-radius:16px}
+ .raidbar b{font-size:17px;width:100%}
+ .cd{gap:0;width:100%;justify-content:space-between}
+ .cd div{flex:1}
+ .cd strong{font-size:30px}
+ .raidbar>span{font-size:13px!important}
+ .mute{bottom:auto;top:calc(56.25vw + 112px - 50px);inset-inline-end:12px;width:40px;height:40px;font-size:15px}
+ .snd{bottom:auto;top:calc(56.25vw + 112px - 50px);inset-inline-end:60px;height:40px;padding:0 14px;font-size:13px}
+ .tk div{font-size:18px;padding:10px 0}
+ .tk span{margin:0 14px}
+ .ch{margin-top:44px;gap:18px}
+ .pic{border-radius:18px;aspect-ratio:4/3}
+ .ch .txt .n{font-size:56px}
+ .ch h3{font-size:28px;margin:6px 0 10px}
+ .ch p{font-size:15px}
+ .rgrid{margin-top:28px;gap:24px}
+ .poster{transform:none;border-radius:18px}
+ .prize{gap:8px;margin-bottom:18px}
+ .pz{padding:14px 6px;border-radius:14px}
+ .pz strong{font-size:30px}.pz small{font-size:11px}
+ .steps li{padding-block:14px;padding-inline:60px 14px;border-radius:14px}
+ .steps li::before{inset-inline-start:14px;top:14px;width:32px;height:32px;font-size:17px}
+ .steps span{font-size:14px}
+ .fair{font-size:14px;padding:14px}
+ #raid h3{margin-top:44px!important}
+ .tpl{margin-top:20px;gap:12px}
+ .tw pre{font-size:14px}
+ .feat{margin-top:24px;border-radius:16px}
+ .vg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+ .vc{border-radius:14px}
+ .vc .pl i{width:42px;height:42px}
+ .vc .pl i::after{border-left-width:14px;border-block-width:9px;margin-left:4px}
+ .film{margin-top:28px;border-radius:18px}
+ .v{padding:16px;gap:12px;border-radius:16px}.v .ic{width:44px;height:44px;font-size:22px}.v h3{font-size:19px}.v p{font-size:14px}.v .btn{width:100%}
+ .vlist,.tg{margin-top:24px;gap:10px}
+ .tool{border-radius:18px}.tool .btn{width:100%}
+ .vc .tx{padding:10px 12px}.vc b{font-size:14px}.vc small{font-size:12px}
+ .chan{gap:8px}.chan a{width:100%;justify-content:center;min-height:46px;font-size:14px}
+ .mrow{gap:8px}.mrow span{font-size:12px;padding:8px 12px}
+ .mg{columns:2;column-gap:10px;margin-top:24px}
+ .mi{border-radius:14px;margin-bottom:10px!important}
+ .mi figcaption{font-size:11px;left:8px;bottom:8px;padding:4px 10px}
+ .mi.add b{font-size:20px}.mi.add span{font-size:12px}
+ .ahero{height:clamp(300px,90vw,420px)}
+ .ahero .wrap{padding:0 18px 12px}
+ #army .lead{padding:0 18px!important}
+ .ag{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px;padding:0 18px}
+ .sd{padding:16px 10px 14px;border-radius:16px}
+ .sd .av{width:76px;height:76px;margin-bottom:10px}
+ .sd .av span{min-width:32px;height:32px;font-size:16px}
+ .sd b{font-size:13px}.sd small{font-size:12px}
+ .st{margin:24px 0;gap:10px}
+ .st div{padding:18px}
+ .st b{font-size:40px}
+ .wl{padding:12px;border-radius:16px}
+ .wl code{flex-basis:100%;font-size:12px}
+ .wl button{width:100%}
+ .vf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .vf a{justify-content:center;font-size:13px;padding:0 10px}
+ .final{min-height:70svh}
+ .final h2{font-size:clamp(40px,13vw,56px)}
+ .final .hrow .btn{flex:1 1 100%}
+ .final .ops{font-size:20px}
+ footer{padding:40px 18px 32px}
+ .fg{gap:24px}
+}
+</style>
+
+<!-- FINAL CTA + FOOTER -->
+<style>
+.final{position:relative;min-height:80vh;display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate}
+.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;z-index:-2}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0c0a0766,#0C0A07 75%)}
+.final h2{font-size:clamp(48px,8vw,120px)}
+.final .ops{font-family:Anton;color:var(--gold);font-size:24px;margin-top:18px;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:56px max(5vw,18px) 40px;background:#080705}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+@media(max-width:760px){.fg{grid-template-columns:minmax(0,1fr)}}
+footer h4{margin:0 0 12px;font-size:15px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--gold)}
+footer .logo span{white-space:normal}
+.disc{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:#8a8070;font-size:13px}
+</style>
+<section class="final" id="join"><img src="img/general-10.jpg" alt="General #10 raising his paw at sunset"><div class="band"><h2 class="rv" data-i="final_h"></h2><p class="lead rv" style="margin:16px auto 28px" data-i="final_lead"></p><div class="hrow rv" style="justify-content:center"><a class="btn" href="https://x.com/i/chat/group_join/g2122770946905755914/xbahRY0Ljf" target="_blank" rel="noopener" data-i="join_group"></a><a class="btn gh" href="https://x.com/traderinaworld" target="_blank" rel="noopener" data-i="follow"></a></div><div class="ops rv">DYOR · NFA</div></div></section>
+<footer><div class="wrap">
+<div class="fg">
+<div><a class="logo" href="#top"><img src="img/logo.png" alt=""><span>$Trader, Trader in a world of KOLs</span></a>
+<div class="ca" style="margin-top:20px"><code>CA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump</code><button class="cp" data-copy="7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump" data-i="copy"></button></div></div>
+<div><h4 data-i="f_socials"></h4><ul><li><a href="https://x.com/traderinaworld" target="_blank" rel="noopener">X · @traderinaworld</a></li><li><a href="https://x.com/Mabsvegas" target="_blank" rel="noopener">X · @Mabsvegas</a></li><li><a href="https://x.com/i/chat/group_join/g2122770946905755914/xbahRY0Ljf" target="_blank" rel="noopener" data-i="f_group"></a></li><li><a href="https://www.youtube.com/@TraderInAWorldandKOLs" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.tiktok.com/@traderinaworldofk" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+<div><h4 data-i="f_war"></h4><ul><li><a href="#raid" data-i="nav_raid"></a></li><li><a href="#bank" data-i="nav_bank"></a></li><li><a href="#verify" data-i="nav_verify"></a></li><li><a class="scanlink" href="scan.html">Trader Scan</a></li><li><a href="#tools">Trader Radar</a></li></ul></div>
 </div>
+<p class="disc" data-i="disc"></p>
+</div></footer>
 
 <script>
-var WALLET="5V9axtVv34idU3kYgigZzDUpDGMUcWjpRyNvgX29Nx8B";
-var MABS='<a href="https://x.com/Mabsvegas" target="_blank" rel="noopener" dir="ltr">@Mabsvegas</a>';
-var T={
-en:{nav_story:"Story",nav_bank:"Bank",nav_verify:"Verify",nav_scan:"Scan",
-tag:"Day 6 · Community coin · 3 organic KOLs",
-sub:"The story of the $Trader dev, why this is now a COMMUNITY coin, and the war chest of the Traders' army. Everything here is verifiable on-chain. Don't trust us, verify. 👇",
-ca_lbl:"$Trader contract (CA)",copy:"Copy",copied:"Copied",
-story_h:"The story",
-d1_date:"DAY 1 · NOV 16",d1_h:"The dev launched, then left 🚪",
-d1_p:"The dev launched “Trader in a world of KOLs” on Pump.fun. Then he left.",
-d1_l:["✅ He sold all his coins: creator balance = 0 (RugCheck: “SOLD”)","✅ 60M tokens burned 🔥 Supply: 939.9M instead of 1B","✅ The first KOLs dumped too. The coin should have died."],
-left_d:"WHAT HE LEFT BEHIND",left_h:"A clean product 🎁",
-left_l:["🔒 Liquidity locked forever: no unlock date. LP tokens were burned at migration. The dev can never come back to take the liquidity. Nobody can.","🚫 Mint &amp; freeze disabled: no new coins, no frozen wallets","🔏 Metadata locked: name and logo can never change","🧾 Fees: 1.25% on buys, 1.25% on sells. 💰 0.30% is paid to holders in SOL, ⚙️ 0.95% goes to Pump.fun &amp; liquidity providers"],
-take_d:"THE TAKEOVER",take_h:"The community took over 🪖",take_p:"An army of ordinary traders picked it up:",
-take_l:["🐱 Helmets on, one number per soldier","⚔️ Daily raids on X","🫡 3 organic KOLs joined without asking for anything","🏦 A community bank, 100% public on-chain","👀 Even the wallet verified with @blknoiz06 bought on Day 1"],
-today_d:"TODAY",today_h:"No dev. No team. No VC.",today_p:"$Trader belongs to its community. 🌍 We're still looking for the dev, to thank him one day. 🙏",quote:"It's the people's cryptocurrency.",
-bank_h:"Community Bank",
-bank_sub:"The war chest of the Traders' army. Every SOL and every $Trader that comes in is used to grow the community: recruiting real traders, rewarding engaged KOLs and building the ecosystem around the coin. 100% public, 100% transparent.",
-wallet_lbl:"Official bank wallet (Solana)",wallet_pending:"Official address coming soon. Only trust the address published here and on @Mabsvegas.",scan:"View on Solscan",
-money_h:"Where the money goes",
-c1_h:"Recruit Traders",c1_p:"We offer $Trader coins to new soldiers who join, pick a helmet number and fight for the project on X.",
-c2_h:"Real KOLs &amp; marketing",c2_p:"We reward engaged KOLs who hold with us and spread the word. Organic KOLs for an organic project.",
-c3_h:"Ecosystem",c3_p:"We fund development of tools and products around the $Trader coin.",
-how_h:"How it works",
-how_l:["Anyone can send SOL or $Trader to the official bank wallet. No wallet connection is needed on this page.","SOL received is converted into $Trader to support the chart.","Every payment out of the bank (recruit, KOL, dev) is listed below with its on-chain transaction.","Anyone can check the wallet on Solscan at any time."],
-ledger_h:"Bank ledger",th_date:"Date",th_type:"Type",th_tofrom:"To / From",th_amount:"Amount",th_tx:"Transaction",ledger_empty:"First entries coming soon.",
-verify_h:"Verify everything yourself 🔎",verify_sub:"Every claim on this page can be checked in a few clicks. Here is where, and what to look for.",
-v_rug:"Security report: mint &amp; freeze disabled, metadata locked, liquidity locked with no unlock date, creator balance “SOLD”.",
-v_dex:"Live chart, liquidity, volume, and the Top Traders / Holders tabs to see who buys, sells and holds.",
-v_pump:"Holder count, top holders, creation date (Nov 16), dev holding 0%, and the holder rewards distribution.",
-v_solt:"Total supply (939.9M after the 60M burn) and the full on-chain history of the token.",
-v_bank:"Every SOL and $Trader that enters or leaves the community bank, in real time.",
-v_join_h:"Join the army",v_join:"The community group on X. Ask anything, check everything.",open:"Open",join:"Join",
-safe_h:"Stay safe",safe_strong:"The bank will never:",
-safe_l:["ask you to connect your wallet or sign anything,","DM you a different address to send funds to,","ask for your seed phrase or private key."],
-copycat:"⚠️ Copycat coins exist. The only real $Trader CA is:",
-foot1:"Stay connected and follow {MABS}. It's like following all the traders in the world 🌍",
-foot2:"Memecoin: no promise of profit. Contributions are voluntary donations. DYOR · NFA"},
+{
+/* ===== EDIT HERE ===== */
+const RAID_START='2026-12-06T00:00:00Z', RAID_END='2026-12-06T23:59:59Z';
+const RADAR_LIVE=false; // set to true once radar.html is uploaded to GitHub
+/* ===================== */
+const T={"en": {"nav_story": "Story", "nav_raid": "Sunday Raid", "nav_tv": "Trader TV", "nav_army": "Army", "nav_bank": "Bank", "nav_verify": "Verify", "nav_scan": "Scan", "nav_radar": "Radar", "soon": "soon", "join_army": "Join the army", "menu": "Menu", "tag": "Community takeover · One world. One army. All traders.", "enter_raid": "Enter the Sunday Raid", "watch_story": "▶ Watch the story", "copy": "Copy", "copied": "Copied ✓", "raid_starts": "Raid on X starts in", "raid_live": "Raid is live · ends in", "raid_over": "Raid over · winners on X soon", "u_d": "days", "u_h": "hrs", "u_m": "min", "u_s": "sec", "raid_note": "3,000,000 $Trader for the top 3 raiders", "ticker": ["One world", "One army", "All traders", "No bots", "100% transparent", "Raid on X · Sunday", "3,000,000 $Trader to win", "Trader in a world of KOLs", "DYOR · NFA"], "story_kick": "The story so far", "story_h": "The dev left.<br>The Traders stayed.", "ch": [["Day 1", "The dev left", "He sold in the first hour, but left a gift behind: a coin for every Trader in a world of KOLs."], ["Day 2", "The coin should have died", "The KOLs dumped. Red candles everywhere. Most people walked away."], ["Day 3", "An army took over", "Traders, not influencers. Helmets on, numbers painted, a group chat that started with 2 soldiers."], ["Day 4", "The fake appeared", "A copycat coin tried to steal the name. The army answered: always check the CA."], ["Day 5", "Real ones joined", "Organic KOLs came to give strength, by posting and by holding. #7, #10 and #21 lead the charge."], ["Day 7", "Built in the open", "Official X account, CTO approved on DexScreener, a website and a community bank. Everything verifiable."], ["Day 8 and beyond", "Every Trader worked hard", "Look what was built in a few days. Imagine 1 month. 2 months. As more Traders push the project."]], "raid_kick": "Sunday 6 December · Raid on X", "raid_h": "Retweet. Like. Comment. Share.", "raid_lead": "One day, one army, one target: every trader on X hears about $Trader. The 3 raiders with the most raid posts and the most real engagement each win 1,000,000 $Trader, paid from the community bank, with every transaction public on Solscan.", "p1": "1st raider", "p2": "2nd raider", "p3": "3rd raider", "steps": [["Join the army", "Follow @traderinaworld and join the $Trader group on X."], ["Helmet on, number on", "Put on the helmeted kitten and claim your soldier number."], ["Raid all Sunday", "Post, reply, quote. Always with $Trader and the CA. Use the ammo below or write your own."], ["Get paid on-chain", "Top 3 receive 1,000,000 $Trader each from the community bank. Tx posted publicly."]], "fair": "<b>Fair play.<\/b> Bots, bought engagement and spam mean disqualification. We recruit Traders, we never harass anyone.", "ammo_h": "Raid ammo · copy & fire", "soldier": "Soldier", "ammo": "Raid ammo", "copy_tweet": "Copy tweet", "tweets": ["I'm a Trader in a world of KOLs 🪖🐱\n\nNo bots. No paid shills. Just Traders with a helmet and a number.\n\nJoin the army 👉 @traderinaworld\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "$Trader belongs to the Traders in a world of KOLs.\n\nCommunity bank 100% on-chain. Rewards go to the real soldiers.\n\nVerify it yourself on Solscan 🔎\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "The dev sold in the first hour.\nThe Traders stayed. 🪖\n\n$Trader, Trader in a world of KOLs. One world. One army. All traders.\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA"], "tv_kick": "Trader TV", "tv_h": "Watch the war", "vids": [["The Story of $Trader", "Day 1 to the army"], ["Raid on X", "The call to arms"], ["The Number 10", "Narrated, American English"], ["Eyes on the chart", "The Trader is watching"]], "army_kick": "The army", "army_h": "Together we stronger", "army_lead": "Started with 2 soldiers in a group chat. Everyone works for free, wears the helmet and carries a number. Yours is waiting.", "r_general": "The Général", "r_opened": "Opened the X group", "r_core": "Core five", "r_loyal": "Loyal since day one", "your_number": "Your number", "join_on_x": "Join the army on X", "bank_kick": "The community bank", "bank_h": "100% transparent", "bank_lead": "Funded by Mabs from his own wallet. It onboards Traders, rewards the real soldiers and grows the ecosystem. Every token in and out is on-chain.", "st1": "$Trader sent to the bank by Mabs since day one (approx.)", "st2": "$Trader already paid out: 1.4M to a Day-1 holder, 2 × 1.5M to loyal soldiers", "st3": "$Trader on the line this Sunday for the top 3 raiders", "copy_bank": "Copy bank wallet", "l_bank": "Bank on Solscan", "l_token": "Token on Solscan", "verify_kick": "Don't trust, verify", "tools_kick": "Trader tools", "tools_h": "Free tools against rugs", "tools_lead": "Built by the army for every trader, on any Solana coin. Free, no wallet connection, nothing to sign.", "scan_h": "Trader Scan", "scan_p": "Paste any Solana contract address. Get an anti-rug score in seconds: mint & freeze, liquidity, top holders, dev wallet, bundles and more.", "scan_btn": "Open Trader Scan", "radar_h": "Trader Radar", "radar_p": "New Solana coins that pass the anti-rug checklist, surfaced automatically. Only the best-scoring ones.", "radar_btn": "Open Trader Radar", "radar_soon": "Coming soon", "final_h": "Join the army", "final_lead": "Change the world of traders. Helmet on, number on.", "join_group": "Join the group on X", "follow": "Follow @traderinaworld", "f_socials": "Socials", "f_war": "The war", "f_group": "Army group on X", "f_main": "Main site", "disc": "$Trader is a community memecoin. Nothing here is financial advice and nobody here will ever tell you to buy. Crypto is risky: only use money you can afford to lose. 18+. DYOR · NFA", "verify_h": "Verify everything yourself 🔎", "verify_sub": "Every claim on this page can be checked in a few clicks. Here is where, and what to look for.", "v_rug": "Security report: mint &amp; freeze disabled, metadata locked, liquidity locked with no unlock date, creator balance “SOLD”.", "v_dex": "Live chart, liquidity, volume, and the Top Traders / Holders tabs to see who buys, sells and holds.", "v_pump": "Holder count, top holders, creation date (Nov 16), dev holding 0%, and the holder rewards distribution.", "v_solt": "Total supply (939.9M after the 60M burn) and the full on-chain history of the token.", "v_bank": "Every SOL and $Trader that enters or leaves the community bank, in real time.", "v_join_h": "Join the army", "v_join": "The community group on X. Ask anything, check everything.", "open": "Open", "join": "Join", "story_film": "The Story of $Trader", "music": "Music"}, "fr": {"nav_story": "Histoire", "nav_raid": "Raid du dimanche", "nav_tv": "Trader TV", "nav_army": "Armée", "nav_bank": "Banque", "nav_verify": "Vérifier", "nav_scan": "Scanner", "nav_radar": "Radar", "soon": "bientôt", "join_army": "Rejoins l'armée", "menu": "Menu", "tag": "Reprise par la communauté · Un monde. Une armée. Tous les traders.", "enter_raid": "Entrer dans le raid du dimanche", "watch_story": "▶ Voir l'histoire", "copy": "Copier", "copied": "Copié ✓", "raid_starts": "Le raid sur X commence dans", "raid_live": "Raid en cours · fin dans", "raid_over": "Raid terminé · gagnants bientôt sur X", "u_d": "jours", "u_h": "h", "u_m": "min", "u_s": "s", "raid_note": "3 000 000 $Trader pour les 3 meilleurs raiders", "ticker": ["Un monde", "Une armée", "Tous les traders", "Zéro bot", "100 % transparent", "Raid sur X · dimanche", "3 000 000 $Trader à gagner", "Trader in a world of KOLs", "DYOR · NFA"], "story_kick": "L'histoire jusqu'ici", "story_h": "Le dev est parti.<br>Les Traders sont restés.", "ch": [["Jour 1", "Le dev est parti", "Il a tout vendu dans la première heure, mais il a laissé un cadeau : un coin pour chaque Trader dans un monde de KOLs."], ["Jour 2", "Le coin aurait dû mourir", "Les KOLs ont dumpé. Des bougies rouges partout. La plupart sont partis."], ["Jour 3", "Une armée a pris le relais", "Des traders, pas des influenceurs. Casque sur la tête, numéro peint, un groupe qui a commencé avec 2 soldats."], ["Jour 4", "Le faux est apparu", "Un coin copieur a tenté de voler le nom. L'armée a répondu : vérifiez toujours le CA."], ["Jour 5", "Les vrais sont arrivés", "Des KOLs organiques sont venus donner de la force, en postant et en holdant. #7, #10 et #21 mènent la charge."], ["Jour 7", "Construit à découvert", "Compte X officiel, CTO validé sur DexScreener, un site et une banque communautaire. Tout est vérifiable."], ["Jour 8 et après", "Chaque Trader a travaillé dur", "Regardez ce qui a été construit en quelques jours. Imaginez 1 mois. 2 mois. Avec toujours plus de Traders derrière le projet."]], "raid_kick": "Dimanche 6 décembre · Raid sur X", "raid_h": "Retweet. Like. Commente. Partage.", "raid_lead": "Un jour, une armée, une cible : que chaque trader sur X entende parler de $Trader. Les 3 raiders avec le plus de posts de raid et le plus d'engagement réel gagnent chacun 1 000 000 $Trader, payés par la banque communautaire, avec chaque transaction publique sur Solscan.", "p1": "1er raider", "p2": "2e raider", "p3": "3e raider", "steps": [["Rejoins l'armée", "Suis @traderinaworld et rejoins le groupe $Trader sur X."], ["Casque sur la tête, numéro", "Mets le chaton casqué et réclame ton numéro de soldat."], ["Raide tout le dimanche", "Poste, réponds, cite. Toujours avec $Trader et le CA. Utilise les munitions ci-dessous ou écris les tiennes."], ["Paiement on-chain", "Le top 3 reçoit 1 000 000 $Trader chacun de la banque communautaire. Transactions publiées."]], "fair": "<b>Fair-play.<\/b> Bots, engagement acheté et spam = disqualification. On recrute des Traders, on ne harcèle personne.", "ammo_h": "Munitions du raid · copie et tire", "soldier": "Soldat", "ammo": "Munition", "copy_tweet": "Copier le tweet", "tweets": ["Je suis un Trader dans un monde de KOLs 🪖🐱\n\nZéro bot. Zéro shill payé. Juste des Traders avec un casque et un numéro.\n\nRejoins l'armée 👉 @traderinaworld\n\nCA : 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "$Trader appartient aux Traders dans un monde de KOLs.\n\nBanque communautaire 100 % on-chain. Les récompenses vont aux vrais soldats.\n\nVérifie toi-même sur Solscan 🔎\n\nCA : 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "Le dev a vendu dans la première heure.\nLes Traders sont restés. 🪖\n\n$Trader, Trader dans un monde de KOLs. Un monde. Une armée. Tous les traders.\n\nCA : 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA"], "tv_kick": "Trader TV", "tv_h": "Regarde la guerre", "vids": [["L'histoire de $Trader", "Du jour 1 à l'armée"], ["Raid sur X", "L'appel aux armes"], ["Le numéro 10", "Narration en anglais"], ["Les yeux sur le chart", "Le Trader observe"]], "army_kick": "L'armée", "army_h": "Ensemble plus forts", "army_lead": "Tout a commencé avec 2 soldats dans un groupe. Chacun travaille gratuitement, porte le casque et un numéro. Le tien t'attend.", "r_general": "Le Général", "r_opened": "A ouvert le groupe X", "r_core": "Les cinq du noyau", "r_loyal": "Fidèle depuis le jour 1", "your_number": "Ton numéro", "join_on_x": "Rejoins l'armée sur X", "bank_kick": "La banque communautaire", "bank_h": "100 % transparent", "bank_lead": "Financée par Mabs depuis son propre wallet. Elle accueille les Traders, récompense les vrais soldats et fait grandir l'écosystème. Chaque token qui entre ou sort est on-chain.", "st1": "$Trader envoyés à la banque par Mabs depuis le jour 1 (env.)", "st2": "$Trader déjà versés : 1,4 M à un holder du jour 1, 2 × 1,5 M à des soldats fidèles", "st3": "$Trader en jeu ce dimanche pour les 3 meilleurs raiders", "copy_bank": "Copier le wallet de la banque", "l_bank": "Banque sur Solscan", "l_token": "Token sur Solscan", "verify_kick": "Ne faites pas confiance, vérifiez", "tools_kick": "Outils Trader", "tools_h": "Des outils gratuits contre les rugs", "tools_lead": "Construits par l'armée pour tous les traders, sur n'importe quel coin Solana. Gratuit, sans connexion de wallet, rien à signer.", "scan_h": "Trader Scan", "scan_p": "Colle n'importe quelle adresse de contrat Solana. Obtiens un score anti-rug en quelques secondes : mint et freeze, liquidité, top holders, wallet du dev, bundles et plus.", "scan_btn": "Ouvrir Trader Scan", "radar_h": "Trader Radar", "radar_p": "Les nouveaux coins Solana qui passent la checklist anti-rug, détectés automatiquement. Seulement les mieux notés.", "radar_btn": "Ouvrir Trader Radar", "radar_soon": "Bientôt disponible", "final_h": "Rejoins l'armée", "final_lead": "Change le monde des traders. Casque sur la tête, numéro sur le casque.", "join_group": "Rejoindre le groupe sur X", "follow": "Suivre @traderinaworld", "f_socials": "Réseaux", "f_war": "La guerre", "f_group": "Groupe de l'armée sur X", "f_main": "Site principal", "disc": "$Trader est un memecoin communautaire. Rien ici n'est un conseil financier et personne ici ne vous dira jamais d'acheter. La crypto est risquée : n'utilisez que de l'argent que vous pouvez vous permettre de perdre. 18+. DYOR · NFA", "verify_h": "Vérifiez tout vous-mêmes 🔎", "verify_sub": "Chaque affirmation de cette page se vérifie en quelques clics. Voici où, et quoi regarder.", "v_rug": "Rapport de sécurité : mint et freeze désactivés, métadonnées verrouillées, liquidité verrouillée sans date de déblocage, solde du créateur « SOLD ».", "v_dex": "Chart en direct, liquidité, volume, et les onglets Top Traders / Holders pour voir qui achète, vend et hold.", "v_pump": "Nombre de holders, top holders, date de création (16 nov.), dev à 0 %, et la distribution des rewards aux holders.", "v_solt": "Supply totale (939,9 M après le burn de 60 M) et tout l'historique on-chain du token.", "v_bank": "Chaque SOL et chaque $Trader qui entre ou sort de la banque communautaire, en temps réel.", "v_join_h": "Rejoins l'armée", "v_join": "Le groupe de la communauté sur X. Posez vos questions, vérifiez tout.", "open": "Ouvrir", "join": "Rejoindre", "story_film": "L'histoire de $Trader", "music": "Musique"}, "es": {"nav_story": "Historia", "nav_raid": "Raid del domingo", "nav_tv": "Trader TV", "nav_army": "Ejército", "nav_bank": "Banco", "nav_verify": "Verificar", "nav_scan": "Escanear", "nav_radar": "Radar", "soon": "pronto", "join_army": "Únete al ejército", "menu": "Menú", "tag": "Toma comunitaria · Un mundo. Un ejército. Todos los traders.", "enter_raid": "Entrar al raid del domingo", "watch_story": "▶ Ver la historia", "copy": "Copiar", "copied": "Copiado ✓", "raid_starts": "El raid en X empieza en", "raid_live": "Raid en marcha · termina en", "raid_over": "Raid terminado · ganadores pronto en X", "u_d": "días", "u_h": "h", "u_m": "min", "u_s": "s", "raid_note": "3.000.000 $Trader para los 3 mejores raiders", "ticker": ["Un mundo", "Un ejército", "Todos los traders", "Cero bots", "100% transparente", "Raid en X · domingo", "3.000.000 $Trader en premios", "Trader in a world of KOLs", "DYOR · NFA"], "story_kick": "La historia hasta ahora", "story_h": "El dev se fue.<br>Los Traders se quedaron.", "ch": [["Día 1", "El dev se fue", "Vendió en la primera hora, pero dejó un regalo: un coin para cada Trader en un mundo de KOLs."], ["Día 2", "El coin debía morir", "Los KOLs hicieron dump. Velas rojas por todas partes. La mayoría se fue."], ["Día 3", "Un ejército tomó el control", "Traders, no influencers. Casco puesto, número pintado, un grupo que empezó con 2 soldados."], ["Día 4", "Apareció el falso", "Un coin copia intentó robar el nombre. El ejército respondió: revisa siempre el CA."], ["Día 5", "Llegaron los de verdad", "KOLs orgánicos vinieron a dar fuerza, publicando y holdeando. #7, #10 y #21 lideran la carga."], ["Día 7", "Construido a la vista", "Cuenta oficial de X, CTO aprobado en DexScreener, una web y un banco comunitario. Todo verificable."], ["Día 8 en adelante", "Cada Trader trabajó duro", "Mira lo que se construyó en pocos días. Imagina 1 mes. 2 meses. Con más Traders empujando el proyecto."]], "raid_kick": "Domingo 6 de diciembre · Raid en X", "raid_h": "Retuitea. Like. Comenta. Comparte.", "raid_lead": "Un día, un ejército, un objetivo: que todos los traders en X oigan hablar de $Trader. Los 3 raiders con más posts de raid y más engagement real ganan 1.000.000 $Trader cada uno, pagados por el banco comunitario, con cada transacción pública en Solscan.", "p1": "1er raider", "p2": "2º raider", "p3": "3er raider", "steps": [["Únete al ejército", "Sigue a @traderinaworld y únete al grupo de $Trader en X."], ["Casco puesto, número puesto", "Ponte el gatito con casco y reclama tu número de soldado."], ["Raid todo el domingo", "Publica, responde, cita. Siempre con $Trader y el CA. Usa la munición de abajo o escribe la tuya."], ["Cobra on-chain", "El top 3 recibe 1.000.000 $Trader cada uno del banco comunitario. Tx publicadas."]], "fair": "<b>Juego limpio.<\/b> Bots, engagement comprado y spam significan descalificación. Reclutamos Traders, nunca acosamos a nadie.", "ammo_h": "Munición del raid · copia y dispara", "soldier": "Soldado", "ammo": "Munición", "copy_tweet": "Copiar tweet", "tweets": ["Soy un Trader en un mundo de KOLs 🪖🐱\n\nCero bots. Cero shills pagados. Solo Traders con un casco y un número.\n\nÚnete al ejército 👉 @traderinaworld\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "$Trader pertenece a los Traders en un mundo de KOLs.\n\nBanco comunitario 100% on-chain. Las recompensas van a los soldados de verdad.\n\nVerifícalo tú mismo en Solscan 🔎\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "El dev vendió en la primera hora.\nLos Traders se quedaron. 🪖\n\n$Trader, Trader in a world of KOLs. Un mundo. Un ejército. Todos los traders.\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA"], "tv_kick": "Trader TV", "tv_h": "Mira la guerra", "vids": [["La historia de $Trader", "Del día 1 al ejército"], ["Raid en X", "La llamada a las armas"], ["El número 10", "Narrado en inglés"], ["Ojos en el chart", "El Trader está mirando"]], "army_kick": "El ejército", "army_h": "Juntos más fuertes", "army_lead": "Empezó con 2 soldados en un grupo. Todos trabajan gratis, llevan el casco y un número. El tuyo te espera.", "r_general": "El General", "r_opened": "Abrió el grupo de X", "r_core": "Los cinco del núcleo", "r_loyal": "Fiel desde el día 1", "your_number": "Tu número", "join_on_x": "Únete al ejército en X", "bank_kick": "El banco comunitario", "bank_h": "100% transparente", "bank_lead": "Financiado por Mabs desde su propia wallet. Recibe a nuevos Traders, recompensa a los soldados de verdad y hace crecer el ecosistema. Cada token que entra y sale está on-chain.", "st1": "$Trader enviados al banco por Mabs desde el día 1 (aprox.)", "st2": "$Trader ya pagados: 1,4M a un holder del día 1, 2 × 1,5M a soldados fieles", "st3": "$Trader en juego este domingo para los 3 mejores raiders", "copy_bank": "Copiar wallet del banco", "l_bank": "Banco en Solscan", "l_token": "Token en Solscan", "verify_kick": "No confíes, verifica", "tools_kick": "Herramientas Trader", "tools_h": "Herramientas gratis contra los rugs", "tools_lead": "Hechas por el ejército para todos los traders, en cualquier coin de Solana. Gratis, sin conectar wallet, nada que firmar.", "scan_h": "Trader Scan", "scan_p": "Pega cualquier dirección de contrato de Solana. Obtén una puntuación anti-rug en segundos: mint y freeze, liquidez, top holders, wallet del dev, bundles y más.", "scan_btn": "Abrir Trader Scan", "radar_h": "Trader Radar", "radar_p": "Los nuevos coins de Solana que pasan la checklist anti-rug, detectados automáticamente. Solo los mejor puntuados.", "radar_btn": "Abrir Trader Radar", "radar_soon": "Muy pronto", "final_h": "Únete al ejército", "final_lead": "Cambia el mundo de los traders. Casco puesto, número puesto.", "join_group": "Unirme al grupo en X", "follow": "Seguir a @traderinaworld", "f_socials": "Redes", "f_war": "La guerra", "f_group": "Grupo del ejército en X", "f_main": "Web principal", "disc": "$Trader es un memecoin comunitario. Nada aquí es asesoramiento financiero y nadie aquí te dirá nunca que compres. Las cripto son arriesgadas: usa solo dinero que puedas permitirte perder. +18. DYOR · NFA", "verify_h": "Verifícalo todo tú mismo 🔎", "verify_sub": "Cada dato de esta página se puede comprobar en pocos clics. Aquí tienes dónde, y qué mirar.", "v_rug": "Informe de seguridad: mint y freeze desactivados, metadatos bloqueados, liquidez bloqueada sin fecha de desbloqueo, saldo del creador «SOLD».", "v_dex": "Chart en vivo, liquidez, volumen, y las pestañas Top Traders / Holders para ver quién compra, vende y holdea.", "v_pump": "Número de holders, top holders, fecha de creación (16 nov), dev al 0%, y la distribución de recompensas a los holders.", "v_solt": "Supply total (939,9M tras la quema de 60M) y todo el historial on-chain del token.", "v_bank": "Cada SOL y cada $Trader que entra o sale del banco comunitario, en tiempo real.", "v_join_h": "Únete al ejército", "v_join": "El grupo de la comunidad en X. Pregunta lo que quieras, verifícalo todo.", "open": "Abrir", "join": "Unirme", "story_film": "La historia de $Trader", "music": "Música"}, "ar": {"nav_story": "القصة", "nav_raid": "غارة الأحد", "nav_tv": "Trader TV", "nav_army": "الجيش", "nav_bank": "البنك", "nav_verify": "تحقّق", "nav_scan": "فحص", "nav_radar": "الرادار", "soon": "قريبًا", "join_army": "انضم إلى الجيش", "menu": "القائمة", "tag": "استحواذ المجتمع · عالم واحد. جيش واحد. كل المتداولين.", "enter_raid": "ادخل غارة الأحد", "watch_story": "▶ شاهد القصة", "copy": "نسخ", "copied": "تم النسخ ✓", "raid_starts": "الغارة على X تبدأ بعد", "raid_live": "الغارة جارية · تنتهي بعد", "raid_over": "انتهت الغارة · الفائزون قريبًا على X", "u_d": "أيام", "u_h": "ساعات", "u_m": "دقائق", "u_s": "ثوانٍ", "raid_note": "3,000,000 ‎$Trader‎ لأفضل 3 مغيرين", "ticker": ["عالم واحد", "جيش واحد", "كل المتداولين", "بلا بوتات", "شفافية 100%", "غارة على X · الأحد", "3,000,000 $Trader جوائز", "Trader in a world of KOLs", "DYOR · NFA"], "story_kick": "القصة حتى الآن", "story_h": "رحل المطوّر.<br>وبقي المتداولون.", "ch": [["اليوم 1", "رحل المطوّر", "باع كل شيء في الساعة الأولى، لكنه ترك هدية: عملة لكل متداول في عالم من الـ KOLs."], ["اليوم 2", "كان يجب أن تموت العملة", "باع الـ KOLs. شموع حمراء في كل مكان. معظم الناس غادروا."], ["اليوم 3", "جيش تولّى القيادة", "متداولون، لا مؤثرون. الخوذة على الرأس، الرقم مرسوم، ومجموعة بدأت بجنديين."], ["اليوم 4", "ظهرت النسخة المزيفة", "عملة مقلّدة حاولت سرقة الاسم. ردّ الجيش: تحقّق دائمًا من عنوان العقد CA."], ["اليوم 5", "انضم الحقيقيون", "جاء KOLs حقيقيون لإعطاء القوة، بالنشر والاحتفاظ. ‎#7‎ و‎#10‎ و‎#21‎ يقودون الهجوم."], ["اليوم 7", "بُني في العلن", "حساب X رسمي، CTO معتمد على DexScreener، موقع وبنك مجتمعي. كل شيء قابل للتحقق."], ["اليوم 8 وما بعده", "كل متداول عمل بجد", "انظر ما بُني في أيام قليلة. تخيّل شهرًا. شهرين. مع المزيد من المتداولين الذين يدفعون المشروع."]], "raid_kick": "الأحد 6 ديسمبر · غارة على X", "raid_h": "أعد التغريد. أعجب. علّق. شارك.", "raid_lead": "يوم واحد، جيش واحد، هدف واحد: أن يسمع كل متداول على X عن ‎$Trader‎. أفضل 3 مغيرين بأكبر عدد من منشورات الغارة وأكبر تفاعل حقيقي يربح كل منهم 1,000,000 ‎$Trader‎، تُدفع من البنك المجتمعي، وكل معاملة علنية على Solscan.", "p1": "المغير الأول", "p2": "المغير الثاني", "p3": "المغير الثالث", "steps": [["انضم إلى الجيش", "تابع ‎@traderinaworld‎ وانضم إلى مجموعة ‎$Trader‎ على X."], ["الخوذة والرقم", "ضع صورة القط بالخوذة واطلب رقمك كجندي."], ["أغِر طوال الأحد", "انشر، ردّ، اقتبس. دائمًا مع ‎$Trader‎ وعنوان العقد. استخدم الذخيرة أدناه أو اكتب منشوراتك."], ["استلم على البلوكتشين", "يحصل أفضل 3 على 1,000,000 ‎$Trader‎ لكل واحد من البنك المجتمعي. المعاملات تُنشر علنًا."]], "fair": "<b>لعب نظيف.<\/b> البوتات والتفاعل المشترى والسبام تعني الإقصاء. نحن نجنّد متداولين، ولا نضايق أحدًا أبدًا.", "ammo_h": "ذخيرة الغارة · انسخ وأطلق", "soldier": "الجندي", "ammo": "ذخيرة", "copy_tweet": "نسخ التغريدة", "tweets": ["أنا متداول في عالم من الـ KOLs 🪖🐱\n\nبلا بوتات. بلا ترويج مدفوع. فقط متداولون بخوذة ورقم.\n\nانضم إلى الجيش 👉 @traderinaworld\n\n$Trader · Trader in a world of KOLs\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "I'm a Trader in a world of KOLs 🪖🐱\n\nNo bots. No paid shills. Just Traders with a helmet and a number.\n\nJoin the army 👉 @traderinaworld\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "$Trader belongs to the Traders in a world of KOLs.\n\nCommunity bank 100% on-chain. Rewards go to the real soldiers.\n\nVerify it yourself on Solscan 🔎\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA"], "tv_kick": "Trader TV", "tv_h": "شاهد الحرب", "vids": [["قصة ‎$Trader‎", "من اليوم 1 إلى الجيش"], ["غارة على X", "النداء إلى السلاح"], ["الرقم 10", "بتعليق صوتي بالإنجليزية"], ["العين على الرسم البياني", "المتداول يراقب"]], "army_kick": "الجيش", "army_h": "معًا أقوى", "army_lead": "بدأ بجنديين في مجموعة. الجميع يعمل مجانًا، يرتدي الخوذة ويحمل رقمًا. رقمك في انتظارك.", "r_general": "الجنرال", "r_opened": "فتح مجموعة X", "r_core": "الخمسة الأوائل", "r_loyal": "وفيّ منذ اليوم الأول", "your_number": "رقمك", "join_on_x": "انضم إلى الجيش على X", "bank_kick": "البنك المجتمعي", "bank_h": "شفافية 100%", "bank_lead": "يموّله Mabs من محفظته الخاصة. يستقبل المتداولين الجدد، يكافئ الجنود الحقيقيين ويطوّر النظام. كل توكن يدخل أو يخرج موجود على البلوكتشين.", "st1": "‎$Trader‎ أرسلها Mabs إلى البنك منذ اليوم الأول (تقريبًا)", "st2": "‎$Trader‎ دُفعت بالفعل: 1.4 مليون لحامل من اليوم الأول، و2 × 1.5 مليون لجنود أوفياء", "st3": "‎$Trader‎ جوائز هذا الأحد لأفضل 3 مغيرين", "copy_bank": "نسخ محفظة البنك", "l_bank": "البنك على Solscan", "l_token": "التوكن على Solscan", "verify_kick": "لا تثق، تحقّق", "tools_kick": "أدوات Trader", "tools_h": "أدوات مجانية ضد الاحتيال", "tools_lead": "صنعها الجيش لكل المتداولين، لأي عملة على سولانا. مجانية، بلا ربط محفظة، ولا شيء للتوقيع.", "scan_h": "Trader Scan", "scan_p": "الصق أي عنوان عقد على سولانا. احصل على تقييم ضد الاحتيال في ثوانٍ: Mint وFreeze، السيولة، كبار الحاملين، محفظة المطوّر، الحزم والمزيد.", "scan_btn": "افتح Trader Scan", "radar_h": "Trader Radar", "radar_p": "عملات سولانا الجديدة التي تجتاز قائمة الفحص ضد الاحتيال، تُعرض تلقائيًا. الأفضل تقييمًا فقط.", "radar_btn": "افتح Trader Radar", "radar_soon": "قريبًا", "final_h": "انضم إلى الجيش", "final_lead": "غيّر عالم المتداولين. الخوذة على الرأس، والرقم عليها.", "join_group": "انضم إلى المجموعة على X", "follow": "تابع ‎@traderinaworld‎", "f_socials": "الشبكات", "f_war": "الحرب", "f_group": "مجموعة الجيش على X", "f_main": "الموقع الرئيسي", "disc": "‎$Trader‎ عملة ميم مجتمعية. لا شيء هنا نصيحة مالية ولن يطلب منك أحد هنا الشراء أبدًا. العملات الرقمية محفوفة بالمخاطر: استخدم فقط مالًا يمكنك تحمّل خسارته. +18. DYOR · NFA", "verify_h": "تحقّق من كل شيء بنفسك 🔎", "verify_sub": "كل معلومة في هذه الصفحة يمكن التحقق منها ببضع نقرات. إليك أين، وما الذي يجب النظر إليه.", "v_rug": "تقرير الأمان: Mint وFreeze معطّلتان، البيانات الوصفية مقفلة، السيولة مقفلة دون تاريخ فتح، رصيد المنشئ «SOLD».", "v_dex": "الرسم البياني المباشر، السيولة، حجم التداول، وتبويبا Top Traders / Holders لمعرفة من يشتري ومن يبيع ومن يحتفظ.", "v_pump": "عدد الحاملين، أكبر الحاملين، تاريخ الإنشاء (16 نوفمبر)، حصة المطوّر 0%، وتوزيع المكافآت على الحاملين.", "v_solt": "إجمالي المعروض (939.9 مليون بعد حرق 60 مليون) والتاريخ الكامل للتوكن على البلوكتشين.", "v_bank": "كل SOL وكل ‎$Trader‎ يدخل أو يخرج من البنك المجتمعي، في الوقت الفعلي.", "v_join_h": "انضم إلى الجيش", "v_join": "مجموعة المجتمع على X. اسأل عن أي شيء، وتحقّق من كل شيء.", "open": "فتح", "join": "انضمام", "story_film": "قصة ‎$Trader‎", "music": "الموسيقى"}, "zh": {"nav_story": "故事", "nav_raid": "周日突袭", "nav_tv": "Trader TV", "nav_army": "军团", "nav_bank": "银行", "nav_verify": "验证", "nav_scan": "扫描", "nav_radar": "雷达", "soon": "即将", "join_army": "加入军团", "menu": "菜单", "tag": "社区接管 · 一个世界。一支军团。所有交易者。", "enter_raid": "参加周日突袭", "watch_story": "▶ 观看故事", "copy": "复制", "copied": "已复制 ✓", "raid_starts": "X 上的突袭倒计时", "raid_live": "突袭进行中 · 剩余", "raid_over": "突袭结束 · 获胜者即将在 X 公布", "u_d": "天", "u_h": "时", "u_m": "分", "u_s": "秒", "raid_note": "前 3 名突袭者共享 3,000,000 $Trader", "ticker": ["一个世界", "一支军团", "所有交易者", "没有机器人", "100% 透明", "周日 X 突袭", "3,000,000 $Trader 奖励", "Trader in a world of KOLs", "DYOR · NFA"], "story_kick": "故事至今", "story_h": "开发者走了。<br>交易者留下了。", "ch": [["第 1 天", "开发者走了", "他在第一个小时就卖光了，却留下一份礼物：一枚属于 KOL 世界中每位交易者的币。"], ["第 2 天", "这枚币本该死去", "KOL 们抛售。到处都是红色 K 线。大多数人离开了。"], ["第 3 天", "一支军团接管了", "是交易者，不是网红。戴上头盔，涂上编号，一个从 2 名士兵开始的群组。"], ["第 4 天", "假币出现了", "一枚山寨币试图盗用名字。军团回应：永远核对合约地址（CA）。"], ["第 5 天", "真正的人加入了", "自然增长的 KOL 前来助力，发帖并持有。#7、#10 和 #21 冲在最前面。"], ["第 7 天", "公开建设", "官方 X 账号、DexScreener 认证的 CTO、网站和社区银行。一切可查。"], ["第 8 天及以后", "每位交易者都在努力", "看看几天之内建成了什么。想象 1 个月、2 个月之后，越来越多交易者推动这个项目。"]], "raid_kick": "12 月 6 日周日 · X 突袭", "raid_h": "转发。点赞。评论。分享。", "raid_lead": "一天，一支军团，一个目标：让 X 上的每位交易者都听说 $Trader。突袭帖子最多、真实互动最多的前 3 名，每人赢得 1,000,000 $Trader，由社区银行支付，每笔交易都在 Solscan 上公开。", "p1": "第 1 名", "p2": "第 2 名", "p3": "第 3 名", "steps": [["加入军团", "关注 @traderinaworld 并加入 X 上的 $Trader 群组。"], ["戴上头盔，领取编号", "换上戴头盔的小猫头像，领取你的士兵编号。"], ["周日全天突袭", "发帖、回复、引用。始终带上 $Trader 和合约地址。使用下面的弹药或自己写。"], ["链上领奖", "前 3 名每人从社区银行获得 1,000,000 $Trader。交易公开发布。"]], "fair": "<b>公平竞争。<\/b>机器人、购买的互动和刷屏将被取消资格。我们招募交易者，从不骚扰任何人。", "ammo_h": "突袭弹药 · 复制并发射", "soldier": "士兵", "ammo": "弹药", "copy_tweet": "复制推文", "tweets": ["我是 KOL 世界中的交易者 🪖🐱\n\n没有机器人。没有付费喊单。只有戴着头盔和编号的交易者。\n\n加入军团 👉 @traderinaworld\n\n$Trader · Trader in a world of KOLs\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "$Trader belongs to the Traders in a world of KOLs.\n\nCommunity bank 100% on-chain. Rewards go to the real soldiers.\n\nVerify it yourself on Solscan 🔎\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "The dev sold in the first hour.\nThe Traders stayed. 🪖\n\n$Trader, Trader in a world of KOLs. One world. One army. All traders.\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA"], "tv_kick": "Trader TV", "tv_h": "观看这场战争", "vids": [["$Trader 的故事", "从第 1 天到军团"], ["X 突袭", "集结号"], ["10 号", "英语旁白"], ["盯着图表", "交易者在注视"]], "army_kick": "军团", "army_h": "团结更强大", "army_lead": "从群组里的 2 名士兵开始。每个人都无偿付出，戴着头盔，带着编号。你的编号正在等你。", "r_general": "将军", "r_opened": "创建了 X 群组", "r_core": "核心五人", "r_loyal": "第一天起的忠实成员", "your_number": "你的编号", "join_on_x": "在 X 上加入军团", "bank_kick": "社区银行", "bank_h": "100% 透明", "bank_lead": "由 Mabs 用自己的钱包出资。用于迎接新交易者、奖励真正的士兵、发展生态。每一枚代币的进出都在链上。", "st1": "自第一天起 Mabs 转入银行的 $Trader（约）", "st2": "已发放的 $Trader：140 万给第 1 天的持有者，2 × 150 万给忠实士兵", "st3": "本周日前 3 名突袭者的 $Trader 奖励", "copy_bank": "复制银行钱包", "l_bank": "在 Solscan 查看银行", "l_token": "在 Solscan 查看代币", "verify_kick": "不要信任，去验证", "tools_kick": "Trader 工具", "tools_h": "免费防跑路工具", "tools_lead": "由军团为所有交易者打造，适用于任何 Solana 币。免费，无需连接钱包，无需签名。", "scan_h": "Trader Scan", "scan_p": "粘贴任意 Solana 合约地址，几秒内获得防跑路评分：增发和冻结、流动性、大户、开发者钱包、捆绑交易等。", "scan_btn": "打开 Trader Scan", "radar_h": "Trader Radar", "radar_p": "自动发现通过防跑路清单的新 Solana 币。只显示评分最高的。", "radar_btn": "打开 Trader Radar", "radar_soon": "即将推出", "final_h": "加入军团", "final_lead": "改变交易者的世界。戴上头盔，领取编号。", "join_group": "加入 X 群组", "follow": "关注 @traderinaworld", "f_socials": "社交媒体", "f_war": "这场战争", "f_group": "X 上的军团群组", "f_main": "主站", "disc": "$Trader 是社区 meme 币。这里的任何内容都不构成财务建议，这里也不会有人叫你买入。加密货币有风险：只用你能承受损失的钱。18 岁以上。DYOR · NFA", "verify_h": "一切都自己验证 🔎", "verify_sub": "本页面的每一项说法都能在几次点击内核实。以下是去哪里查、看什么。", "v_rug": "安全报告：增发和冻结已关闭、元数据已锁定、流动性锁定且无解锁日期、创建者余额显示 “SOLD”。", "v_dex": "实时走势、流动性、交易量，以及 Top Traders / Holders 标签，查看谁在买、谁在卖、谁在持有。", "v_pump": "持有人数、前排持有者、创建日期（11月16日）、开发者持仓 0%，以及持有者奖励分配。", "v_solt": "总供应量（销毁 6000 万后为 9.399 亿）以及代币完整的链上历史。", "v_bank": "社区银行每一笔 SOL 和 $Trader 的流入流出，实时可查。", "v_join_h": "加入军团", "v_join": "X 上的社区群组。有问必答，一切可查。", "open": "打开", "join": "加入", "story_film": "$Trader 的故事", "music": "音乐"}, "hi": {"nav_story": "कहानी", "nav_raid": "संडे रेड", "nav_tv": "Trader TV", "nav_army": "सेना", "nav_bank": "बैंक", "nav_verify": "जाँचें", "nav_scan": "स्कैन", "nav_radar": "रडार", "soon": "जल्द", "join_army": "सेना में शामिल हों", "menu": "मेनू", "tag": "कम्युनिटी टेकओवर · एक दुनिया। एक सेना। सभी ट्रेडर्स।", "enter_raid": "संडे रेड में शामिल हों", "watch_story": "▶ कहानी देखें", "copy": "कॉपी", "copied": "कॉपी हो गया ✓", "raid_starts": "X पर रेड शुरू होने में", "raid_live": "रेड जारी है · खत्म होने में", "raid_over": "रेड खत्म · विजेता जल्द X पर", "u_d": "दिन", "u_h": "घंटे", "u_m": "मिनट", "u_s": "सेकंड", "raid_note": "टॉप 3 रेडर्स के लिए 3,000,000 $Trader", "ticker": ["एक दुनिया", "एक सेना", "सभी ट्रेडर्स", "कोई बॉट नहीं", "100% पारदर्शी", "X पर रेड · रविवार", "3,000,000 $Trader इनाम", "Trader in a world of KOLs", "DYOR · NFA"], "story_kick": "अब तक की कहानी", "story_h": "डेव चला गया।<br>ट्रेडर्स रुक गए।", "ch": [["दिन 1", "डेव चला गया", "उसने पहले घंटे में सब बेच दिया, पर एक तोहफा छोड़ गया: KOLs की दुनिया के हर ट्रेडर के लिए एक कॉइन।"], ["दिन 2", "कॉइन को मर जाना चाहिए था", "KOLs ने डंप किया। हर तरफ लाल कैंडल। ज़्यादातर लोग चले गए।"], ["दिन 3", "एक सेना ने कमान संभाली", "ट्रेडर्स, इन्फ्लुएंसर नहीं। हेलमेट पहना, नंबर लिखा, एक ग्रुप जो 2 सैनिकों से शुरू हुआ।"], ["दिन 4", "नकली कॉइन आया", "एक नकल वाले कॉइन ने नाम चुराने की कोशिश की। सेना का जवाब: हमेशा CA चेक करें।"], ["दिन 5", "असली लोग जुड़े", "ऑर्गेनिक KOLs पोस्ट करके और होल्ड करके ताकत देने आए। #7, #10 और #21 सबसे आगे।"], ["दिन 7", "सबके सामने बनाया", "ऑफिशियल X अकाउंट, DexScreener पर CTO मंज़ूर, एक वेबसाइट और कम्युनिटी बैंक। सब कुछ जाँचा जा सकता है।"], ["दिन 8 और आगे", "हर ट्रेडर ने मेहनत की", "देखिए कुछ ही दिनों में क्या बना। सोचिए 1 महीने, 2 महीने में, जब और ट्रेडर्स प्रोजेक्ट को आगे बढ़ाएँगे।"]], "raid_kick": "रविवार 6 दिसंबर · X पर रेड", "raid_h": "रीट्वीट। लाइक। कमेंट। शेयर।", "raid_lead": "एक दिन, एक सेना, एक लक्ष्य: X पर हर ट्रेडर $Trader के बारे में सुने। सबसे ज़्यादा रेड पोस्ट और सबसे ज़्यादा असली एंगेजमेंट वाले टॉप 3 रेडर्स को 1,000,000 $Trader मिलेंगे, कम्युनिटी बैंक से, हर ट्रांज़ैक्शन Solscan पर पब्लिक।", "p1": "पहला रेडर", "p2": "दूसरा रेडर", "p3": "तीसरा रेडर", "steps": [["सेना में शामिल हों", "@traderinaworld को फॉलो करें और X पर $Trader ग्रुप जॉइन करें।"], ["हेलमेट और नंबर", "हेलमेट वाला बिल्ली का बच्चा लगाएँ और अपना सैनिक नंबर लें।"], ["पूरा रविवार रेड करें", "पोस्ट करें, रिप्लाई करें, कोट करें। हमेशा $Trader और CA के साथ। नीचे दी गई गोलियाँ इस्तेमाल करें या खुद लिखें।"], ["ऑन-चेन इनाम", "टॉप 3 को कम्युनिटी बैंक से 1,000,000 $Trader मिलेंगे। ट्रांज़ैक्शन पब्लिक।"]], "fair": "<b>फेयर प्ले।<\/b> बॉट्स, खरीदा हुआ एंगेजमेंट और स्पैम = डिसक्वालिफिकेशन। हम ट्रेडर्स जोड़ते हैं, किसी को परेशान नहीं करते।", "ammo_h": "रेड की गोलियाँ · कॉपी करें और दागें", "soldier": "सैनिक", "ammo": "गोली", "copy_tweet": "ट्वीट कॉपी करें", "tweets": ["मैं KOLs की दुनिया का ट्रेडर हूँ 🪖🐱\n\nकोई बॉट नहीं। कोई पेड शिल नहीं। बस हेलमेट और नंबर वाले ट्रेडर्स।\n\nसेना में शामिल हों 👉 @traderinaworld\n\n$Trader · Trader in a world of KOLs\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "I'm a Trader in a world of KOLs 🪖🐱\n\nNo bots. No paid shills. Just Traders with a helmet and a number.\n\nJoin the army 👉 @traderinaworld\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA", "$Trader belongs to the Traders in a world of KOLs.\n\nCommunity bank 100% on-chain. Rewards go to the real soldiers.\n\nVerify it yourself on Solscan 🔎\n\nCA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump\n\nDYOR · NFA"], "tv_kick": "Trader TV", "tv_h": "जंग देखें", "vids": [["$Trader की कहानी", "दिन 1 से सेना तक"], ["X पर रेड", "हथियार उठाने की पुकार"], ["नंबर 10", "अंग्रेज़ी में नैरेशन"], ["चार्ट पर नज़र", "ट्रेडर देख रहा है"]], "army_kick": "सेना", "army_h": "साथ में ज़्यादा मज़बूत", "army_lead": "एक ग्रुप में 2 सैनिकों से शुरू हुआ। सब मुफ्त में काम करते हैं, हेलमेट पहनते हैं और एक नंबर रखते हैं। आपका नंबर इंतज़ार कर रहा है।", "r_general": "जनरल", "r_opened": "X ग्रुप खोला", "r_core": "कोर पाँच", "r_loyal": "पहले दिन से वफादार", "your_number": "आपका नंबर", "join_on_x": "X पर सेना में शामिल हों", "bank_kick": "कम्युनिटी बैंक", "bank_h": "100% पारदर्शी", "bank_lead": "Mabs अपने वॉलेट से इसे फंड करते हैं। यह नए ट्रेडर्स को जोड़ता है, असली सैनिकों को इनाम देता है और इकोसिस्टम बढ़ाता है। हर आने-जाने वाला टोकन ऑन-चेन है।", "st1": "पहले दिन से Mabs द्वारा बैंक में भेजे गए $Trader (लगभग)", "st2": "अब तक दिए गए $Trader: पहले दिन के होल्डर को 1.4M, वफादार सैनिकों को 2 × 1.5M", "st3": "इस रविवार टॉप 3 रेडर्स के लिए दांव पर $Trader", "copy_bank": "बैंक वॉलेट कॉपी करें", "l_bank": "Solscan पर बैंक", "l_token": "Solscan पर टोकन", "verify_kick": "भरोसा नहीं, जाँच", "tools_kick": "Trader टूल्स", "tools_h": "रग के खिलाफ मुफ्त टूल्स", "tools_lead": "सेना ने हर ट्रेडर के लिए बनाए, किसी भी Solana कॉइन पर। मुफ्त, वॉलेट कनेक्ट नहीं, कुछ साइन नहीं।", "scan_h": "Trader Scan", "scan_p": "कोई भी Solana कॉन्ट्रैक्ट एड्रेस पेस्ट करें। सेकंडों में एंटी-रग स्कोर: mint और freeze, लिक्विडिटी, टॉप होल्डर्स, डेव वॉलेट, बंडल्स और बहुत कुछ।", "scan_btn": "Trader Scan खोलें", "radar_h": "Trader Radar", "radar_p": "एंटी-रग चेकलिस्ट पास करने वाले नए Solana कॉइन, अपने आप दिखते हैं। सिर्फ सबसे अच्छे स्कोर वाले।", "radar_btn": "Trader Radar खोलें", "radar_soon": "जल्द आ रहा है", "final_h": "सेना में शामिल हों", "final_lead": "ट्रेडर्स की दुनिया बदलें। हेलमेट पहनें, नंबर लें।", "join_group": "X पर ग्रुप जॉइन करें", "follow": "@traderinaworld को फॉलो करें", "f_socials": "सोशल", "f_war": "जंग", "f_group": "X पर सेना का ग्रुप", "f_main": "मुख्य साइट", "disc": "$Trader एक कम्युनिटी मीमकॉइन है। यहाँ कुछ भी वित्तीय सलाह नहीं है और यहाँ कोई आपको कभी खरीदने के लिए नहीं कहेगा। क्रिप्टो जोखिम भरा है: सिर्फ उतना पैसा लगाएँ जितना खो सकते हैं। 18+। DYOR · NFA", "verify_h": "सब कुछ खुद जाँचें 🔎", "verify_sub": "इस पेज का हर दावा कुछ क्लिक में चेक किया जा सकता है। कहाँ देखना है और क्या देखना है, यहाँ है।", "v_rug": "सिक्योरिटी रिपोर्ट: mint और freeze बंद, मेटाडेटा लॉक, बिना अनलॉक तारीख के लिक्विडिटी लॉक, क्रिएटर बैलेंस “SOLD”।", "v_dex": "लाइव चार्ट, लिक्विडिटी, वॉल्यूम, और Top Traders / Holders टैब, यह देखने के लिए कि कौन खरीद रहा है, बेच रहा है और होल्ड कर रहा है।", "v_pump": "होल्डर्स की संख्या, टॉप होल्डर्स, बनने की तारीख (16 नवंबर), डेव के पास 0%, और होल्डर रिवॉर्ड्स का वितरण।", "v_solt": "कुल सप्लाई (60M बर्न के बाद 939.9M) और टोकन का पूरा ऑन-चेन इतिहास।", "v_bank": "कम्युनिटी बैंक में आने-जाने वाला हर SOL और $Trader, रियल टाइम में।", "v_join_h": "सेना में शामिल हों", "v_join": "X पर कम्युनिटी ग्रुप। कुछ भी पूछें, सब कुछ चेक करें।", "open": "खोलें", "join": "शामिल हों", "story_film": "$Trader की कहानी", "music": "संगीत"}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='en',D=T.en;
 
-es:{nav_story:"Historia",nav_bank:"Banco",nav_verify:"Verificar",nav_scan:"Escanear",
-tag:"Day 6 · Coin comunitario · 3 KOLs orgánicos",
-sub:"La historia del dev de $Trader, por qué ahora es un coin COMUNITARIO, y el cofre de guerra del ejército de Traders. Todo aquí es verificable on-chain. No confíes en nosotros, verifica. 👇",
-ca_lbl:"Contrato de $Trader (CA)",copy:"Copiar",copied:"Copiado",
-story_h:"La historia",
-d1_date:"DAY 1 · 16 NOV",d1_h:"El dev lanzó y se fue 🚪",
-d1_p:"El dev lanzó «Trader in a world of KOLs» en Pump.fun. Luego se fue.",
-d1_l:["✅ Vendió todos sus coins: saldo del creador = 0 (RugCheck: «SOLD»)","✅ 60M de tokens quemados 🔥 Supply: 939,9M en lugar de 1.000M","✅ Los primeros KOLs también vendieron. El coin debería haber muerto."],
-left_d:"LO QUE DEJÓ",left_h:"Un producto limpio 🎁",
-left_l:["🔒 Liquidez bloqueada para siempre: sin fecha de desbloqueo. Los LP tokens se quemaron en la migración. El dev nunca podrá volver a llevarse la liquidez. Nadie podrá.","🚫 Mint y freeze desactivados: sin nuevos coins, sin wallets congeladas","🔏 Metadatos bloqueados: el nombre y el logo nunca podrán cambiar","🧾 Comisiones: 1,25% en compras, 1,25% en ventas. 💰 0,30% se paga a los holders en SOL, ⚙️ 0,95% va a Pump.fun y a los proveedores de liquidez"],
-take_d:"LA TOMA",take_h:"La comunidad tomó el control 🪖",take_p:"Un ejército de traders comunes lo recogió:",
-take_l:["🐱 Cascos puestos, un número por soldado","⚔️ Raids diarios en X","🫡 3 KOLs orgánicos se unieron sin pedir nada","🏦 Un banco comunitario, 100% público on-chain","👀 Incluso la wallet verificada con @blknoiz06 compró el Day 1"],
-today_d:"HOY",today_h:"Sin dev. Sin equipo. Sin VC.",today_p:"$Trader pertenece a su comunidad. 🌍 Seguimos buscando al dev, para agradecerle algún día. 🙏",quote:"Es la criptomoneda del pueblo.",
-bank_h:"Banco comunitario",
-bank_sub:"El cofre de guerra del ejército de Traders. Cada SOL y cada $Trader que entra se usa para hacer crecer la comunidad: reclutar traders reales, recompensar a los KOLs comprometidos y construir el ecosistema alrededor del coin. 100% público, 100% transparente.",
-wallet_lbl:"Wallet oficial del banco (Solana)",wallet_pending:"Dirección oficial muy pronto. Confía solo en la dirección publicada aquí y en @Mabsvegas.",scan:"Ver en Solscan",
-money_h:"A dónde va el dinero",
-c1_h:"Reclutar Traders",c1_p:"Ofrecemos coins $Trader a los nuevos soldados que se unen, eligen un número de casco y luchan por el proyecto en X.",
-c2_h:"KOLs reales y marketing",c2_p:"Recompensamos a los KOLs comprometidos que holdean con nosotros y corren la voz. KOLs orgánicos para un proyecto orgánico.",
-c3_h:"Ecosistema",c3_p:"Financiamos el desarrollo de herramientas y productos alrededor del coin $Trader.",
-how_h:"Cómo funciona",
-how_l:["Cualquiera puede enviar SOL o $Trader a la wallet oficial del banco. No hace falta conectar ninguna wallet en esta página.","Los SOL recibidos se convierten en $Trader para apoyar el chart.","Cada pago que sale del banco (recluta, KOL, dev) aparece abajo con su transacción on-chain.","Cualquiera puede revisar la wallet en Solscan en cualquier momento."],
-ledger_h:"Registro del banco",th_date:"Fecha",th_type:"Tipo",th_tofrom:"A / De",th_amount:"Monto",th_tx:"Transacción",ledger_empty:"Primeras entradas muy pronto.",
-verify_h:"Verifícalo todo tú mismo 🔎",verify_sub:"Cada dato de esta página se puede comprobar en pocos clics. Aquí tienes dónde, y qué mirar.",
-v_rug:"Informe de seguridad: mint y freeze desactivados, metadatos bloqueados, liquidez bloqueada sin fecha de desbloqueo, saldo del creador «SOLD».",
-v_dex:"Chart en vivo, liquidez, volumen, y las pestañas Top Traders / Holders para ver quién compra, vende y holdea.",
-v_pump:"Número de holders, top holders, fecha de creación (16 nov), dev al 0%, y la distribución de recompensas a los holders.",
-v_solt:"Supply total (939,9M tras la quema de 60M) y todo el historial on-chain del token.",
-v_bank:"Cada SOL y cada $Trader que entra o sale del banco comunitario, en tiempo real.",
-v_join_h:"Únete al ejército",v_join:"El grupo de la comunidad en X. Pregunta lo que quieras, verifícalo todo.",open:"Abrir",join:"Unirme",
-safe_h:"Mantente seguro",safe_strong:"El banco nunca te va a:",
-safe_l:["pedir que conectes tu wallet o que firmes algo,","enviar por DM otra dirección para mandar fondos,","pedir tu seed phrase o tu clave privada."],
-copycat:"⚠️ Existen coins falsos. El único CA real de $Trader es:",
-foot1:"Mantente conectado y sigue a {MABS}. Es como seguir a todos los traders del mundo 🌍",
-foot2:"Memecoin: sin promesa de ganancias. Las contribuciones son donaciones voluntarias. DYOR · NFA"},
+// nav
+const nav=$('nav');const onS=()=>nav.classList.toggle('s',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+$('mb').addEventListener('click',()=>$('nl').classList.toggle('o'));
+$('nl').addEventListener('click',e=>{if(e.target.closest('a'))$('nl').classList.remove('o')});
 
-fr:{nav_story:"Histoire",nav_bank:"Banque",nav_verify:"Vérifier",nav_scan:"Scanner",
-tag:"Day 6 · Coin communautaire · 3 KOLs organiques",
-sub:"L'histoire du dev de $Trader, pourquoi c'est désormais un coin COMMUNAUTAIRE, et la caisse commune de l'armée des Traders. Tout ici est vérifiable on-chain. Ne nous croyez pas, vérifiez. 👇",
-ca_lbl:"Contrat $Trader (CA)",copy:"Copier",copied:"Copié",
-story_h:"L'histoire",
-d1_date:"DAY 1 · 16 NOV.",d1_h:"Le dev lance, puis il part 🚪",
-d1_p:"Le dev a lancé « Trader in a world of KOLs » sur Pump.fun. Puis il est parti.",
-d1_l:["✅ Il a vendu tous ses coins : solde du créateur = 0 (RugCheck : « SOLD »)","✅ 60 M de tokens brûlés 🔥 Supply : 939,9 M au lieu de 1 Md","✅ Les premiers KOLs ont vendu aussi. Le coin aurait dû mourir."],
-left_d:"CE QU'IL A LAISSÉ",left_h:"Un produit propre 🎁",
-left_l:["🔒 Liquidité verrouillée pour toujours : aucune date de déblocage. Les LP tokens ont été brûlés à la migration. Le dev ne pourra jamais revenir prendre la liquidité. Personne ne le pourra.","🚫 Mint et freeze désactivés : pas de nouveaux coins, pas de wallets gelés","🔏 Métadonnées verrouillées : le nom et le logo ne pourront jamais changer","🧾 Frais : 1,25 % à l'achat, 1,25 % à la vente. 💰 0,30 % reversé aux holders en SOL, ⚙️ 0,95 % pour Pump.fun et les fournisseurs de liquidité"],
-take_d:"LA REPRISE",take_h:"La communauté a pris le relais 🪖",take_p:"Une armée de traders ordinaires l'a repris :",
-take_l:["🐱 Casques sur la tête, un numéro par soldat","⚔️ Raids quotidiens sur X","🫡 3 KOLs organiques nous ont rejoints sans rien demander","🏦 Une caisse commune, 100 % publique on-chain","👀 Même le wallet vérifié avec @blknoiz06 a acheté au Day 1"],
-today_d:"AUJOURD'HUI",today_h:"Pas de dev. Pas d'équipe. Pas de VC.",today_p:"$Trader appartient à sa communauté. 🌍 On cherche toujours le dev, pour le remercier un jour. 🙏",quote:"C'est la crypto du peuple.",
-bank_h:"La banque communautaire",
-bank_sub:"La caisse commune de l'armée des Traders. Chaque SOL et chaque $Trader qui entre sert à faire grandir la communauté : recruter de vrais traders, récompenser les KOLs engagés et construire l'écosystème autour du coin. 100 % public, 100 % transparent.",
-wallet_lbl:"Wallet officiel de la banque (Solana)",wallet_pending:"Adresse officielle bientôt disponible. Ne faites confiance qu'à l'adresse publiée ici et sur @Mabsvegas.",scan:"Voir sur Solscan",
-money_h:"Où va l'argent",
-c1_h:"Recruter des Traders",c1_p:"On offre des $Trader aux nouveaux soldats qui rejoignent l'armée, choisissent un numéro de casque et se battent pour le projet sur X.",
-c2_h:"Vrais KOLs &amp; marketing",c2_p:"On récompense les KOLs engagés qui holdent avec nous et font passer le message. Des KOLs organiques pour un projet organique.",
-c3_h:"Écosystème",c3_p:"On finance le développement d'outils et de produits autour du coin $Trader.",
-how_h:"Comment ça marche",
-how_l:["Tout le monde peut envoyer des SOL ou des $Trader au wallet officiel de la banque. Aucune connexion de wallet n'est nécessaire sur cette page.","Les SOL reçus sont convertis en $Trader pour soutenir le chart.","Chaque paiement sortant de la banque (recrue, KOL, dev) est listé ci-dessous avec sa transaction on-chain.","Tout le monde peut vérifier le wallet sur Solscan à tout moment."],
-ledger_h:"Registre de la banque",th_date:"Date",th_type:"Type",th_tofrom:"À / De",th_amount:"Montant",th_tx:"Transaction",ledger_empty:"Premières entrées bientôt.",
-verify_h:"Vérifiez tout vous-mêmes 🔎",verify_sub:"Chaque affirmation de cette page se vérifie en quelques clics. Voici où, et quoi regarder.",
-v_rug:"Rapport de sécurité : mint et freeze désactivés, métadonnées verrouillées, liquidité verrouillée sans date de déblocage, solde du créateur « SOLD ».",
-v_dex:"Chart en direct, liquidité, volume, et les onglets Top Traders / Holders pour voir qui achète, vend et hold.",
-v_pump:"Nombre de holders, top holders, date de création (16 nov.), dev à 0 %, et la distribution des rewards aux holders.",
-v_solt:"Supply totale (939,9 M après le burn de 60 M) et tout l'historique on-chain du token.",
-v_bank:"Chaque SOL et chaque $Trader qui entre ou sort de la banque communautaire, en temps réel.",
-v_join_h:"Rejoins l'armée",v_join:"Le groupe de la communauté sur X. Posez vos questions, vérifiez tout.",open:"Ouvrir",join:"Rejoindre",
-safe_h:"Restez prudents",safe_strong:"La banque ne vous demandera jamais :",
-safe_l:["de connecter votre wallet ou de signer quoi que ce soit,","d'envoyer des fonds à une autre adresse reçue en DM,","votre seed phrase ou votre clé privée."],
-copycat:"⚠️ Des faux coins existent. Le seul vrai CA de $Trader est :",
-foot1:"Restez connectés et suivez {MABS}. C'est comme suivre tous les traders du monde 🌍",
-foot2:"Memecoin : aucune promesse de profit. Les contributions sont des dons volontaires. DYOR · NFA"},
+// highlight the tab of the section on screen
+const tabs=[...document.querySelectorAll('#nl a[href^="#"]')];
+const so=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;tabs.forEach(t=>{const on=t.getAttribute('href')==='#'+x.target.id;t.classList.toggle('cur',on);if(on&&innerWidth<=1180)t.scrollIntoView({block:'nearest',inline:'center'})})}),{rootMargin:'-45% 0px -50% 0px'});
+['story','raid','tv','army','bank','verify','tools'].forEach(id=>{const e=document.getElementById(id);e&&so.observe(e)});
+// hero video toggle
+const hv=$('hv');let hvb=null;
+if(matchMedia('(max-width:640px)').matches){hvb=document.createElement('video');hvb.className='hvb';hvb.muted=true;hvb.loop=true;hvb.autoplay=true;hvb.playsInline=true;hvb.setAttribute('playsinline','');hvb.setAttribute('muted','');hvb.setAttribute('aria-hidden','true');hvb.src='media/hero-loop.mp4';hv.before(hvb);hvb.play().catch(()=>{})}
+const snd=$('snd'),setSnd=on=>{hv.muted=!on;snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',on);$('sndIc').textContent=on?'🔊':'🔇';if(on&&hv.paused){hv.play().catch(()=>{});hvb&&hvb.play().catch(()=>{});$('pv').textContent='❚❚'}};
+let userOff=false;try{userOff=localStorage.getItem('trader-music')==='off'}catch(e){}
+snd.addEventListener('click',()=>{const on=hv.muted;setSnd(on);try{localStorage.setItem('trader-music',on?'on':'off')}catch(e){}});
+// music starts by itself when the browser allows it; otherwise on the visitor's first tap, click or key
+const GE=['click','touchend','keydown'];
+const unlock=e=>{GE.forEach(t=>removeEventListener(t,unlock,true));if(e&&e.target.closest&&e.target.closest('#snd'))return;setSnd(true)};
+if(!userOff){hv.muted=false;hv.play().then(()=>setSnd(true)).catch(()=>{hv.muted=true;hv.play().catch(()=>{});setSnd(false);GE.forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}))})}
 
-ar:{nav_story:"القصة",nav_bank:"البنك",nav_verify:"تحقّق",nav_scan:"فحص",
-tag:"اليوم 6 · عملة مجتمعية · 3 KOLs حقيقيين",
-sub:"قصة مطوّر ‎$Trader‎، ولماذا أصبحت الآن عملة مجتمعية، وصندوق حرب جيش المتداولين. كل ما هنا يمكن التحقق منه على البلوكتشين. لا تثق بنا، تحقّق بنفسك. 👇",
-ca_lbl:"عقد ‎$Trader‎ (CA)",copy:"نسخ",copied:"تم النسخ",
-story_h:"القصة",
-d1_date:"اليوم 1 · 16 نوفمبر",d1_h:"المطوّر أطلق العملة ثم غادر 🚪",
-d1_p:"أطلق المطوّر «Trader in a world of KOLs» على Pump.fun. ثم غادر.",
-d1_l:["✅ باع كل عملاته: رصيد المنشئ = 0 (RugCheck: «SOLD»)","✅ تم حرق 60 مليون توكن 🔥 المعروض: 939.9 مليون بدلاً من مليار","✅ أول المؤثرين (KOLs) باعوا أيضاً. كان من المفترض أن تموت العملة."],
-left_d:"ما تركه خلفه",left_h:"منتج نظيف 🎁",
-left_l:["🔒 السيولة مقفلة إلى الأبد: لا يوجد تاريخ فتح. تم حرق توكنات LP عند الانتقال. لن يستطيع المطوّر العودة لأخذ السيولة أبداً، ولا أي أحد آخر.","🚫 خاصيتا Mint وFreeze معطّلتان: لا عملات جديدة، ولا محافظ مجمّدة","🔏 البيانات الوصفية مقفلة: الاسم والشعار لا يمكن تغييرهما أبداً","🧾 الرسوم: 1.25% عند الشراء، 1.25% عند البيع. 💰 0.30% تُدفع للحاملين بعملة SOL، ⚙️ 0.95% لـ Pump.fun ومزوّدي السيولة"],
-take_d:"الاستلام",take_h:"المجتمع تولّى القيادة 🪖",take_p:"جيش من المتداولين العاديين حمل الراية:",
-take_l:["🐱 الخوذات على الرؤوس، رقم لكل جندي","⚔️ غارات يومية على X","🫡 انضم 3 مؤثرين حقيقيين دون أن يطلبوا أي شيء","🏦 بنك مجتمعي، علني 100% على البلوكتشين","👀 حتى المحفظة الموثّقة مع ‎@blknoiz06‎ اشترت في اليوم الأول"],
-today_d:"اليوم",today_h:"لا مطوّر. لا فريق. لا مستثمرين (VC).",today_p:"‎$Trader‎ ملك لمجتمعه. 🌍 ما زلنا نبحث عن المطوّر لنشكره يوماً ما. 🙏",quote:"إنها عملة الشعب.",
-bank_h:"البنك المجتمعي",
-bank_sub:"صندوق حرب جيش المتداولين. كل SOL وكل ‎$Trader‎ يدخل يُستخدم لتنمية المجتمع: تجنيد متداولين حقيقيين، ومكافأة المؤثرين الملتزمين، وبناء المنظومة حول العملة. علني 100%، شفاف 100%.",
-wallet_lbl:"المحفظة الرسمية للبنك (Solana)",wallet_pending:"العنوان الرسمي قريباً. لا تثق إلا بالعنوان المنشور هنا وعلى ‎@Mabsvegas‎.",scan:"عرض على Solscan",
-money_h:"أين تذهب الأموال",
-c1_h:"تجنيد المتداولين",c1_p:"نقدّم عملات ‎$Trader‎ للجنود الجدد الذين ينضمون، ويختارون رقم خوذة، ويقاتلون من أجل المشروع على X.",
-c2_h:"مؤثرون حقيقيون وتسويق",c2_p:"نكافئ المؤثرين الملتزمين الذين يحتفظون معنا وينشرون الكلمة. مؤثرون حقيقيون لمشروع حقيقي.",
-c3_h:"المنظومة",c3_p:"نموّل تطوير أدوات ومنتجات حول عملة ‎$Trader‎.",
-how_h:"كيف يعمل",
-how_l:["يمكن لأي شخص إرسال SOL أو ‎$Trader‎ إلى محفظة البنك الرسمية. لا حاجة لربط أي محفظة في هذه الصفحة.","يتم تحويل SOL المستلمة إلى ‎$Trader‎ لدعم الرسم البياني.","كل دفعة تخرج من البنك (مجنّد، مؤثر، مطوّر) مدرجة أدناه مع معاملتها على البلوكتشين.","يمكن لأي شخص التحقق من المحفظة على Solscan في أي وقت."],
-ledger_h:"سجل البنك",th_date:"التاريخ",th_type:"النوع",th_tofrom:"إلى / من",th_amount:"المبلغ",th_tx:"المعاملة",ledger_empty:"أولى العمليات قريباً.",
-verify_h:"تحقّق من كل شيء بنفسك 🔎",verify_sub:"كل معلومة في هذه الصفحة يمكن التحقق منها ببضع نقرات. إليك أين، وما الذي يجب النظر إليه.",
-v_rug:"تقرير الأمان: Mint وFreeze معطّلتان، البيانات الوصفية مقفلة، السيولة مقفلة دون تاريخ فتح، رصيد المنشئ «SOLD».",
-v_dex:"الرسم البياني المباشر، السيولة، حجم التداول، وتبويبا Top Traders / Holders لمعرفة من يشتري ومن يبيع ومن يحتفظ.",
-v_pump:"عدد الحاملين، أكبر الحاملين، تاريخ الإنشاء (16 نوفمبر)، حصة المطوّر 0%، وتوزيع المكافآت على الحاملين.",
-v_solt:"إجمالي المعروض (939.9 مليون بعد حرق 60 مليون) والتاريخ الكامل للتوكن على البلوكتشين.",
-v_bank:"كل SOL وكل ‎$Trader‎ يدخل أو يخرج من البنك المجتمعي، في الوقت الفعلي.",
-v_join_h:"انضم إلى الجيش",v_join:"مجموعة المجتمع على X. اسأل عن أي شيء، وتحقّق من كل شيء.",open:"فتح",join:"انضمام",
-safe_h:"ابقَ آمناً",safe_strong:"البنك لن يطلب منك أبداً:",
-safe_l:["ربط محفظتك أو توقيع أي شيء،","إرسال أموال إلى عنوان مختلف يصلك في رسالة خاصة،","عبارة الاسترداد (seed phrase) أو مفتاحك الخاص."],
-copycat:"⚠️ توجد عملات مقلّدة. عنوان العقد الحقيقي الوحيد لـ ‎$Trader‎ هو:",
-foot1:"ابقَ على اتصال وتابع {MABS}. كأنك تتابع كل متداولي العالم 🌍",
-foot2:"عملة ميم: لا وعد بأي ربح. المساهمات تبرعات طوعية. DYOR · NFA"},
-zh:{nav_story:"故事",nav_bank:"银行",nav_verify:"验证",nav_scan:"扫描",
-tag:"DAY 6 · 社区币 · 3 位自然 KOL",
-sub:"$Trader 开发者的故事，为什么它现在是一个社区币，以及 Traders 军团的战备金库。这里的一切都可以链上验证。别相信我们，自己验证。👇",
-ca_lbl:"$Trader 合约地址 (CA)",copy:"复制",copied:"已复制",
-story_h:"故事",
-d1_date:"DAY 1 · 11月16日",d1_h:"开发者发币后离开了 🚪",
-d1_p:"开发者在 Pump.fun 上发布了 “Trader in a world of KOLs”，然后就离开了。",
-d1_l:["✅ 他卖掉了所有代币：创建者余额 = 0（RugCheck：“SOLD”）","✅ 销毁了 6000 万枚代币 🔥 总供应量：9.399 亿，而不是 10 亿","✅ 第一批 KOL 也砸盘了。这个币本该死掉。"],
-left_d:"他留下了什么",left_h:"一个干净的产品 🎁",
-left_l:["🔒 流动性永久锁定：没有解锁日期。LP 代币在迁移时已被销毁。开发者永远无法回来拿走流动性，任何人都不能。","🚫 增发和冻结权限已关闭：不会有新币，钱包不会被冻结","🔏 元数据已锁定：名称和 logo 永远不能更改","🧾 手续费：买入 1.25%，卖出 1.25%。💰 0.30% 以 SOL 分给持有者，⚙️ 0.95% 归 Pump.fun 和流动性提供者"],
-take_d:"接管",take_h:"社区接管了 🪖",take_p:"一支由普通交易者组成的军队接过了它：",
-take_l:["🐱 戴上头盔，每位士兵一个编号","⚔️ 每天在 X 上发起 raid","🫡 3 位自然 KOL 主动加入，不求回报","🏦 社区银行，100% 链上公开","👀 甚至与 @blknoiz06 认证关联的钱包也在第 1 天买入了"],
-today_d:"今天",today_h:"没有开发者。没有团队。没有 VC。",today_p:"$Trader 属于它的社区。🌍 我们仍在寻找那位开发者，希望有一天能感谢他。🙏",quote:"这是人民的加密货币。",
-bank_h:"社区银行",
-bank_sub:"Traders 军团的战备金库。每一枚流入的 SOL 和 $Trader 都用于壮大社区：招募真正的交易者、奖励投入的 KOL、围绕这个币建设生态。100% 公开，100% 透明。",
-wallet_lbl:"银行官方钱包（Solana）",wallet_pending:"官方地址即将公布。只信任此处和 @Mabsvegas 发布的地址。",scan:"在 Solscan 查看",
-money_h:"资金去向",
-c1_h:"招募交易者",c1_p:"我们向新加入、选择头盔编号并在 X 上为项目而战的士兵赠送 $Trader。",
-c2_h:"真正的 KOL 和营销",c2_p:"我们奖励和我们一起持有并积极宣传的 KOL。自然的 KOL，服务自然的项目。",
-c3_h:"生态",c3_p:"我们资助围绕 $Trader 的工具和产品开发。",
-how_h:"运作方式",
-how_l:["任何人都可以向银行官方钱包发送 SOL 或 $Trader。本页面无需连接钱包。","收到的 SOL 会兑换成 $Trader，以支撑走势。","银行的每一笔支出（招募、KOL、开发）都会在下方列出，并附上链上交易。","任何人都可以随时在 Solscan 上查看该钱包。"],
-ledger_h:"银行账本",th_date:"日期",th_type:"类型",th_tofrom:"收款方 / 付款方",th_amount:"金额",th_tx:"交易",ledger_empty:"首批记录即将公布。",
-verify_h:"一切都自己验证 🔎",verify_sub:"本页面的每一项说法都能在几次点击内核实。以下是去哪里查、看什么。",
-v_rug:"安全报告：增发和冻结已关闭、元数据已锁定、流动性锁定且无解锁日期、创建者余额显示 “SOLD”。",
-v_dex:"实时走势、流动性、交易量，以及 Top Traders / Holders 标签，查看谁在买、谁在卖、谁在持有。",
-v_pump:"持有人数、前排持有者、创建日期（11月16日）、开发者持仓 0%，以及持有者奖励分配。",
-v_solt:"总供应量（销毁 6000 万后为 9.399 亿）以及代币完整的链上历史。",
-v_bank:"社区银行每一笔 SOL 和 $Trader 的流入流出，实时可查。",
-v_join_h:"加入军团",v_join:"X 上的社区群组。有问必答，一切可查。",open:"打开",join:"加入",
-safe_h:"注意安全",safe_strong:"银行永远不会：",
-safe_l:["要求你连接钱包或签署任何东西，","私信给你另一个转账地址，","索要你的助记词或私钥。"],
-copycat:"⚠️ 存在仿冒币。$Trader 唯一真实的 CA 是：",
-foot1:"保持关注 {MABS}。就像关注全世界所有的交易者 🌍",
-foot2:"Memecoin：不承诺任何收益。所有捐助均为自愿捐赠。DYOR · NFA"},
+$('pv').addEventListener('click',()=>{if(hv.paused){hv.play().catch(()=>{});hvb&&hvb.play().catch(()=>{});$('pv').textContent='❚❚'}else{hv.pause();hvb&&hvb.pause();$('pv').textContent='▶'}});
 
-hi:{nav_story:"कहानी",nav_bank:"बैंक",nav_verify:"जाँचें",nav_scan:"स्कैन",
-tag:"Day 6 · कम्युनिटी कॉइन · 3 ऑर्गेनिक KOLs",
-sub:"$Trader के डेव की कहानी, यह अब एक कम्युनिटी कॉइन क्यों है, और Traders की सेना का वॉर चेस्ट। यहाँ सब कुछ ऑन-चेन वेरिफ़ाई किया जा सकता है। हम पर भरोसा मत करो, खुद जाँचो। 👇",
-ca_lbl:"$Trader कॉन्ट्रैक्ट (CA)",copy:"कॉपी करें",copied:"कॉपी हो गया",
-story_h:"कहानी",
-d1_date:"DAY 1 · 16 नवंबर",d1_h:"डेव ने लॉन्च किया, फिर चला गया 🚪",
-d1_p:"डेव ने Pump.fun पर “Trader in a world of KOLs” लॉन्च किया। फिर वह चला गया।",
-d1_l:["✅ उसने अपने सारे कॉइन बेच दिए: क्रिएटर बैलेंस = 0 (RugCheck: “SOLD”)","✅ 60M टोकन बर्न किए गए 🔥 सप्लाई: 1B की जगह 939.9M","✅ पहले KOLs ने भी बेच दिया। कॉइन को मर जाना चाहिए था।"],
-left_d:"वह क्या छोड़ गया",left_h:"एक साफ़-सुथरा प्रोडक्ट 🎁",
-left_l:["🔒 लिक्विडिटी हमेशा के लिए लॉक: कोई अनलॉक तारीख नहीं। माइग्रेशन के समय LP टोकन बर्न कर दिए गए। डेव कभी वापस आकर लिक्विडिटी नहीं ले सकता। कोई नहीं ले सकता।","🚫 Mint और freeze बंद: कोई नया कॉइन नहीं, कोई वॉलेट फ़्रीज़ नहीं","🔏 मेटाडेटा लॉक: नाम और लोगो कभी नहीं बदल सकते","🧾 फ़ीस: खरीद पर 1.25%, बिक्री पर 1.25%। 💰 0.30% होल्डर्स को SOL में मिलता है, ⚙️ 0.95% Pump.fun और लिक्विडिटी प्रोवाइडर्स को जाता है"],
-take_d:"टेकओवर",take_h:"कम्युनिटी ने कमान संभाली 🪖",take_p:"आम ट्रेडर्स की एक सेना ने इसे उठाया:",
-take_l:["🐱 हेलमेट पहने, हर सैनिक का एक नंबर","⚔️ X पर रोज़ रेड","🫡 3 ऑर्गेनिक KOLs बिना कुछ माँगे जुड़े","🏦 एक कम्युनिटी बैंक, 100% ऑन-चेन पब्लिक","👀 यहाँ तक कि @blknoiz06 से वेरिफ़ाइड वॉलेट ने भी Day 1 पर खरीदा"],
-today_d:"आज",today_h:"कोई डेव नहीं। कोई टीम नहीं। कोई VC नहीं।",today_p:"$Trader अपनी कम्युनिटी का है। 🌍 हम अब भी डेव को ढूँढ रहे हैं, ताकि एक दिन उसका शुक्रिया कर सकें। 🙏",quote:"यह जनता की क्रिप्टोकरेंसी है।",
-bank_h:"कम्युनिटी बैंक",
-bank_sub:"Traders की सेना का वॉर चेस्ट। आने वाला हर SOL और हर $Trader कम्युनिटी को बढ़ाने में लगता है: असली ट्रेडर्स की भर्ती, जुड़े हुए KOLs को इनाम, और कॉइन के आसपास इकोसिस्टम बनाना। 100% पब्लिक, 100% पारदर्शी।",
-wallet_lbl:"बैंक का आधिकारिक वॉलेट (Solana)",wallet_pending:"आधिकारिक पता जल्द आएगा। सिर्फ़ यहाँ और @Mabsvegas पर पब्लिश किए गए पते पर भरोसा करें।",scan:"Solscan पर देखें",
-money_h:"पैसा कहाँ जाता है",
-c1_h:"ट्रेडर्स की भर्ती",c1_p:"हम उन नए सैनिकों को $Trader कॉइन देते हैं जो जुड़ते हैं, हेलमेट नंबर चुनते हैं और X पर प्रोजेक्ट के लिए लड़ते हैं।",
-c2_h:"असली KOLs और मार्केटिंग",c2_p:"हम उन KOLs को इनाम देते हैं जो हमारे साथ होल्ड करते हैं और बात फैलाते हैं। ऑर्गेनिक प्रोजेक्ट के लिए ऑर्गेनिक KOLs।",
-c3_h:"इकोसिस्टम",c3_p:"हम $Trader कॉइन के आसपास टूल्स और प्रोडक्ट्स के डेवलपमेंट को फ़ंड करते हैं।",
-how_h:"यह कैसे काम करता है",
-how_l:["कोई भी बैंक के आधिकारिक वॉलेट में SOL या $Trader भेज सकता है। इस पेज पर वॉलेट कनेक्ट करने की ज़रूरत नहीं है।","मिले हुए SOL को चार्ट को सपोर्ट करने के लिए $Trader में बदला जाता है।","बैंक से होने वाला हर भुगतान (भर्ती, KOL, डेव) नीचे उसके ऑन-चेन ट्रांज़ैक्शन के साथ लिस्ट होता है।","कोई भी कभी भी Solscan पर वॉलेट चेक कर सकता है।"],
-ledger_h:"बैंक लेजर",th_date:"तारीख",th_type:"प्रकार",th_tofrom:"किसे / किससे",th_amount:"राशि",th_tx:"ट्रांज़ैक्शन",ledger_empty:"पहली एंट्री जल्द आएँगी।",
-verify_h:"सब कुछ खुद जाँचें 🔎",verify_sub:"इस पेज का हर दावा कुछ क्लिक में चेक किया जा सकता है। कहाँ देखना है और क्या देखना है, यहाँ है।",
-v_rug:"सिक्योरिटी रिपोर्ट: mint और freeze बंद, मेटाडेटा लॉक, बिना अनलॉक तारीख के लिक्विडिटी लॉक, क्रिएटर बैलेंस “SOLD”।",
-v_dex:"लाइव चार्ट, लिक्विडिटी, वॉल्यूम, और Top Traders / Holders टैब, यह देखने के लिए कि कौन खरीद रहा है, बेच रहा है और होल्ड कर रहा है।",
-v_pump:"होल्डर्स की संख्या, टॉप होल्डर्स, बनने की तारीख (16 नवंबर), डेव के पास 0%, और होल्डर रिवॉर्ड्स का वितरण।",
-v_solt:"कुल सप्लाई (60M बर्न के बाद 939.9M) और टोकन का पूरा ऑन-चेन इतिहास।",
-v_bank:"कम्युनिटी बैंक में आने-जाने वाला हर SOL और $Trader, रियल टाइम में।",
-v_join_h:"सेना में शामिल हों",v_join:"X पर कम्युनिटी ग्रुप। कुछ भी पूछें, सब कुछ चेक करें।",open:"खोलें",join:"शामिल हों",
-safe_h:"सुरक्षित रहें",safe_strong:"बैंक कभी भी:",
-safe_l:["आपसे वॉलेट कनेक्ट करने या कुछ भी साइन करने को नहीं कहेगा,","DM में फ़ंड भेजने के लिए कोई दूसरा पता नहीं भेजेगा,","आपका seed phrase या प्राइवेट की नहीं माँगेगा।"],
-copycat:"⚠️ नकली कॉइन मौजूद हैं। $Trader का एकमात्र असली CA है:",
-foot1:"जुड़े रहें और {MABS} को फ़ॉलो करें। यह दुनिया के सभी ट्रेडर्स को फ़ॉलो करने जैसा है 🌍",
-foot2:"Memecoin: मुनाफ़े का कोई वादा नहीं। योगदान स्वैच्छिक दान हैं। DYOR · NFA"}
-};
-var cur="en";
-function setLang(l){if(!T[l])l="en";cur=l;var d=T[l];
-  document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"ltr";
-  document.querySelectorAll("[data-i]").forEach(function(e){var k=e.getAttribute("data-i");
-    if(e.id==="wallet"&&WALLET)return;
-    if(d[k]!==undefined)e.innerHTML=d[k].replace("{MABS}",MABS);});
-  document.querySelectorAll("[data-l]").forEach(function(e){var a=d[e.getAttribute("data-l")]||[];
-    e.innerHTML=a.map(function(x){return"<li>"+x+"</li>"}).join("");});
-  document.querySelectorAll(".lang button").forEach(function(b){b.className=b.getAttribute("data-lang")===l?"on":""});
-  try{localStorage.setItem("trader-lang",l)}catch(e){}}
-document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-lang"))}});
-function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){b.textContent=T[cur].copied;setTimeout(function(){b.textContent=T[cur].copy},1500)}).catch(function(){})}catch(e){}}
-document.getElementById("copyCA").onclick=function(){copy(document.getElementById("ca").textContent,this)};
-if(WALLET){var w=document.getElementById("wallet");w.textContent=WALLET;w.className="";var b=document.getElementById("copyW");b.disabled=false;b.onclick=function(){copy(WALLET,this)};var sc=document.getElementById("scan");sc.href="https://solscan.io/account/"+WALLET;sc.style.display="inline-flex";}
-var saved="en";try{saved=new URLSearchParams(location.search).get("lang")||localStorage.getItem("trader-lang")||(navigator.language||"en").slice(0,2).toLowerCase()}catch(e){}
-setLang(saved);
+// story film
+const sv=$('sv');$('svp').addEventListener('click',()=>{$('svp').remove();sv.play().catch(()=>{})});
+sv.addEventListener('play',()=>{const b=$('svp');if(b)b.remove();setSnd(false);hv.pause();hvb&&hvb.pause();$('pv').textContent='▶'});
+
+// countdown
+const s0=new Date(RAID_START),s1=new Date(RAID_END),pad=n=>String(n).padStart(2,'0');
+const cd=()=>{const now=Date.now();let t=s0-now,l=D.raid_starts;if(t<=0){t=s1-now;l=D.raid_live}
+ if(t<=0){$('cdl').textContent=D.raid_over;$('cd').style.display='none';return}
+ $('cdl').textContent=l;$('d').textContent=Math.floor(t/864e5);$('h').textContent=pad(Math.floor(t/36e5)%24);$('m').textContent=pad(Math.floor(t/6e4)%60);$('s').textContent=pad(Math.floor(t/1e3)%60)};
+
+// videos (Trader TV)
+const VF=[['media/story.mp4','img/poster-story.jpg','0:34'],['media/raid-on-x.mp4','img/poster-raid.jpg','0:18'],['media/the-number-10.mp4','img/poster-10.jpg','0:29'],['media/trader-eyes.mp4','img/poster-eyes.jpg','0:14']];
+let curV=1;const fv=$('fv');fv.addEventListener('play',()=>setSnd(false));
+const rvg=()=>{$('vg').innerHTML=VF.map((v,i)=>i===curV?'':`<button class="vc" data-i="${i}"><div class="th"><img src="${v[1]}" alt=""><div class="pl"><i></i></div><span class="du">${v[2]}</span></div><div class="tx"><b>${esc(D.vids[i][0])}</b><small>${esc(D.vids[i][1])}</small></div></button>`).join('')};
+$('vg').addEventListener('click',e=>{const b=e.target.closest('.vc');if(!b)return;curV=+b.dataset.i;const v=VF[curV];fv.poster=v[1];fv.src=v[0];fv.play().catch(()=>{});rvg();$('tv').scrollIntoView({behavior:'smooth'})});
+
+// army
+const A=[['10','Mabsvegas','r_general'],['7','SentralBenker','r_opened'],['00','_____ChaZ_____','r_core'],['21','TalencyAhmad','r_core'],['?','xxxxmarshxxxx','r_core'],['★','Crypto_Msu','r_loyal'],['★','laurentcas_LB1','r_loyal']];
+
+// radar state
+const radar=()=>{const c=$('radarCard'),bd=$('radarBadge'),rn=$('radarNav');
+ if(RADAR_LIVE){c.classList.remove('soonc');bd.className='badge live';bd.textContent='LIVE';rn.href='radar.html?lang='+L;rn.querySelector('sup').style.display='none';$('radarBtn').href='radar.html?lang='+L}
+ else{c.classList.add('soonc');$('radarBtn').removeAttribute('href');$('radarBtn').setAttribute('aria-disabled','true')}};
+
+function render(){
+ document.querySelectorAll('[data-i]').forEach(e=>{const k=e.getAttribute('data-i');if(typeof D[k]==='string'&&!(k==='radar_soon'&&RADAR_LIVE))e.innerHTML=D[k]});
+ $('tk').innerHTML=[...D.ticker,...D.ticker,...D.ticker,...D.ticker].map(w=>`<span>${esc(w)}</span><i>★</i>`).join('');
+ $('chs').innerHTML=D.ch.map(([d,h,p],i)=>`<article class="ch rv in"><div class="pic"><img src="img/ch${[1,2,3,4,5,6,8][i]}.jpg" alt="${esc(h)}"><span class="day">${esc(d)}</span></div><div class="txt"><div class="n">${pad(i+1)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></article>`).join('');
+ $('steps').innerHTML=D.steps.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+ $('tpl').innerHTML=D.tweets.map((t,i)=>`<article class="tw"><div class="hd"><img src="img/logo.png" alt=""><div>${esc(D.soldier)} #${['10','7','21'][i]}<small>${esc(D.ammo)} ${i+1}</small></div></div><pre>${esc(t)}</pre><button class="cpb cp" data-copy="${esc(t)}">${esc(D.copy_tweet)}</button></article>`).join('');
+ $('ag').innerHTML=A.map(([n,h,r])=>`<a class="sd" href="https://x.com/${encodeURIComponent(h)}" target="_blank" rel="noopener"><div class="av"><img src="img/kitten.jpg" alt=""><span>${n}</span></div><b>@${esc(h)}</b><small>${esc(D[r])}</small></a>`).join('')
+  +`<a class="sd you" href="https://x.com/i/chat/group_join/g2122770946905755914/xbahRY0Ljf" target="_blank" rel="noopener"><div class="av"><img src="img/kitten.jpg" alt="" style="filter:grayscale(1) brightness(.7)"><span>?</span></div><b>${esc(D.your_number)}</b><small>${esc(D.join_on_x)}</small></a>`;
+ rvg();cd();radar();
+ document.querySelectorAll('.scanlink').forEach(a=>a.href='scan.html?lang='+L);
+ $('mb').setAttribute('aria-label',D.menu);
+}
+function setLang(l){if(!T[l])l='en';L=l;D=T[l];
+ document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+ $('lang').value=l;render();
+ try{localStorage.setItem('trader-lang',l)}catch(e){}
+ try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}}
+$('lang').addEventListener('change',e=>setLang(e.target.value));
+const LN={en:'English',es:'Español',fr:'Français',ar:'العربية',zh:'中文',hi:'हिन्दी'},mq=matchMedia('(max-width:560px)');
+const lab=()=>[...$('lang').options].forEach(o=>o.textContent=o.value.toUpperCase()+(mq.matches?'':' · '+LN[o.value]));lab();mq.addEventListener('change',lab);
+let saved='en';try{saved=new URLSearchParams(location.search).get('lang')||localStorage.getItem('trader-lang')||(navigator.language||'en').slice(0,2).toLowerCase()}catch(e){}
+setLang(saved);setInterval(cd,1000);
+
+// copy
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const t=b.dataset.copy,o=b.textContent;
+ try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(__){}a.remove()}
+ b.textContent=D.copied;b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1600)});
+
+// counters + reveal
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const count=(el,to)=>{const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/2000);el.textContent=fmt(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');const b=x.target.querySelector('b[data-to]');if(b)count(b,+b.dataset.to);io.unobserve(x.target)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// parallax on the army image
+const aimg=$('aimg');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm){const px=()=>{const r=aimg.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){aimg.style.transform=`translateY(${(r.top/innerHeight)*-60}px) scale(1.05)`}};addEventListener('scroll',px,{passive:true});px()}
+}
 </script>
-</body></html>
+</body>
+</html>
