@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>$Trader · Trader in a world of KOLs</title>
@@ -60,14 +61,14 @@ p{margin:0 0 1em}a{color:var(--gold)}
 /* tablet + mobile: tabs always visible as a scrollable row under the logo */
 @media(max-width:1180px){html{scroll-padding-top:124px}.nav{background:rgba(12,10,7,.9);backdrop-filter:blur(14px);border-color:var(--line)}.nav .wrap{flex-wrap:wrap;row-gap:8px;padding-bottom:10px}.nl{order:5;flex:1 0 100%;margin:0;overflow-x:auto;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 88%,transparent)}.nl::-webkit-scrollbar{display:none}.nl a{flex:none;padding:8px 14px;font-size:14px;border:1px solid #ffffff22;background:#ffffff0a;opacity:1}.nl a.cur{background:var(--gold);color:#1A1205;border-color:var(--gold)}.lg{margin-inline-start:auto}.mb{display:none!important}}
 html[dir=rtl] .nl{mask-image:linear-gradient(270deg,#000 88%,transparent)}
-@media(max-width:560px){.lg select{width:66px;padding:0 20px 0 12px;font-size:13px}.lg::after{inset-inline-end:9px}}
+@media(max-width:560px){.lg select{width:auto;max-width:112px;padding:0 24px 0 12px;font-size:13px}.lg::after{inset-inline-end:9px}}
 @media(max-width:480px){.logo{gap:8px}.nav .wrap{gap:8px}}
 </style>
 <nav class="nav" id="nav"><div class="wrap">
 <a class="logo" href="#top"><img src="img/logo.png" alt="The Trader, an orange kitten in a helmet"><span>$Trader in a world of KOLs</span></a>
 <div class="nl" id="nl"><a href="#story" data-i="nav_story"></a><a href="#raid" data-i="nav_raid"></a><a href="#tv" data-i="nav_tv"></a><a href="#army" data-i="nav_army"></a><a href="#bank" data-i="nav_bank"></a><a href="#verify" data-i="nav_verify"></a><a class="scanlink" href="scan.html" data-i="nav_scan"></a><a id="radarNav" href="#tools"><span data-i="nav_radar"></span><sup data-i="soon"></sup></a></div>
 <label class="lg"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</span><select id="lang" aria-label="Language">
-<option value="en">EN · English</option><option value="es">ES · Español</option><option value="fr">FR · Français</option><option value="ar">AR · العربية</option><option value="zh">ZH · 中文</option><option value="hi">HI · हिन्दी</option></select></label>
+<option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option></select></label>
 <button class="mb" id="mb" aria-label="Menu">☰</button>
 <a class="btn" href="https://x.com/traderinaworld" target="_blank" rel="noopener" data-i="join_army"></a>
 </div></nav>
@@ -488,10 +489,10 @@ if(matchMedia('(max-width:640px)').matches){hvb=document.createElement('video');
 const snd=$('snd'),setSnd=on=>{hv.muted=!on;snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',on);$('sndIc').textContent=on?'🔊':'🔇';if(on&&hv.paused){hv.play().catch(()=>{});hvb&&hvb.play().catch(()=>{});$('pv').textContent='❚❚'}};
 let userOff=false;try{userOff=localStorage.getItem('trader-music')==='off'}catch(e){}
 snd.addEventListener('click',()=>{const on=hv.muted;setSnd(on);try{localStorage.setItem('trader-music',on?'on':'off')}catch(e){}});
-// music starts by itself when the browser allows it; otherwise on the visitor's first tap, click or key
 const GE=['click','touchend','keydown'];
 const unlock=e=>{GE.forEach(t=>removeEventListener(t,unlock,true));if(e&&e.target.closest&&e.target.closest('#snd'))return;setSnd(true)};
-if(!userOff){hv.muted=false;hv.play().then(()=>setSnd(true)).catch(()=>{hv.muted=true;hv.play().catch(()=>{});setSnd(false);GE.forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}))})}
+// music never starts by itself: the video plays muted and the visitor taps "Music" if they want sound
+hv.muted=true;hv.play().catch(()=>{});setSnd(false);
 
 $('pv').addEventListener('click',()=>{if(hv.paused){hv.play().catch(()=>{});hvb&&hvb.play().catch(()=>{});$('pv').textContent='❚❚'}else{hv.pause();hvb&&hvb.pause();$('pv').textContent='▶'}});
 
@@ -538,7 +539,7 @@ function setLang(l){if(!T[l])l='en';L=l;D=T[l];
  try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}}
 $('lang').addEventListener('change',e=>setLang(e.target.value));
 const LN={en:'English',es:'Español',fr:'Français',ar:'العربية',zh:'中文',hi:'हिन्दी'},mq=matchMedia('(max-width:560px)');
-const lab=()=>[...$('lang').options].forEach(o=>o.textContent=o.value.toUpperCase()+(mq.matches?'':' · '+LN[o.value]));lab();mq.addEventListener('change',lab);
+const lab=()=>[...$('lang').options].forEach(o=>o.textContent=LN[o.value]);lab();mq.addEventListener('change',lab);
 let saved='en';try{saved=new URLSearchParams(location.search).get('lang')||localStorage.getItem('trader-lang')||(navigator.language||'en').slice(0,2).toLowerCase()}catch(e){}
 setLang(saved);setInterval(cd,1000);
 
