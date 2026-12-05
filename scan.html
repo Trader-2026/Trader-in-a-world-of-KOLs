@@ -460,8 +460,12 @@ async function sellSim(ca,rc,pair,key,trades){
     let sim=null;for(const u of urls){try{sim=await rpc(u,'simulateTransaction',[sw.swapTransaction,{encoding:'base64',sigVerify:false,replaceRecentBlockhash:true,commitment:'confirmed'}]);break;}catch(e){}}
     if(!sim)continue;
     const v=sim.value||{},txt=(v.logs||[]).join('\n')+' '+JSON.stringify(v.err??'');
-    const got=(+q.outAmount)/1e9,exp=amt/Math.pow(10,dec)*pn,loss=exp>0?Math.max(0,(1-got/exp)*100):null;
-    if(!v.err)return {status:'ok',owner:h.owner,loss,who:h.who};
+    if(!v.err){let loss=null;
+      /* Real cost = tax + pool fees: round trip of 0.05 SOL quoted at the same moment (no stale price, negligible slippage) */
+      try{const JQ='https://lite-api.jup.ag/swap/v1/quote?slippageBps=5000',X=5e7;
+        const bq=await get(JQ+'&inputMint='+SOLM+'&outputMint='+ca+'&amount='+X),T=Math.floor(+bq?.outAmount||0);
+        if(T>0){const sq=await get(JQ+'&inputMint='+ca+'&outputMint='+SOLM+'&amount='+T),Y=+sq?.outAmount||0;if(Y>0)loss=Math.max(0,(1-Math.sqrt(Y/X))*100);}}catch(e){}
+      return {status:'ok',owner:h.owner,loss,who:h.who};}
     if(/insufficient (funds|lamports)|InsufficientFunds|AccountNotFound|slippage|0x1771|0x1788|BlockhashNotFound/i.test(txt))continue;
     const why=/frozen/i.test(txt)?'frozen':/transfer.?hook/i.test(txt)?'hook':/paused/i.test(txt)?'paused':/non.?transferable/i.test(txt)?'nt':null;
     if(why)return {status:'fail',owner:h.owner,why,who:h.who};
@@ -667,6 +671,8 @@ es:["{0} del supply bloqueado hasta el {1} en Streamflow (no cancelable): exclui
 ar:["{0} من المعروض مقفل حتى {1} على Streamflow (غير قابل للإلغاء): مستبعد من الحائزين","{0} مقفل على Streamflow حتى {1}، لكن القفل قابل للإلغاء أو ينتهي قريبًا: ما زال يُحتسب قابلًا للبيع","{0} مقفل حتى {1}"],
 zh:["{0} 的供应量在 Streamflow 锁定至 {1}（不可取消）：不计入持有者","{0} 在 Streamflow 锁定至 {1}，但锁仓可取消或即将到期：仍按可卖出计算","{0} 锁定至 {1}"],
 hi:["सप्लाई का {0} Streamflow पर {1} तक लॉक (रद्द नहीं हो सकता): होल्डर्स से बाहर","{0} Streamflow पर {1} तक लॉक, पर लॉक रद्द हो सकता है या जल्द खत्म होगा: अब भी बेचने योग्य गिना गया","{0} {1} तक लॉक"]}))Object.assign(D[l],{sfLock:v[0],sfWeak:v[1],f_lock:v[2]});
+for(const [l,v] of Object.entries({"en": {"sameAmt": "{0} wallets hold almost the same number of tokens (~{1} each) = {2} of supply. They are often controlled by one person who can sell everything at once", "f_sameAmt": "{0} wallets with the same amount", "pumpBots": "Coin pushed artificially: {0} buys of ~{1} on average ({2}). Volume and holder count are inflated by bots", "f_pumpBots": "Artificially pushed coin", "devExit": "The creator no longer holds any tokens (coin launched {0} ago): they may already be out", "smallPool": "Small pool: above ~{0}, you lose more than 5% when you sell", "w_m5": "last 5 min", "w_h1": "last hour"}, "fr": {"sameAmt": "{0} wallets ont presque le même nombre de jetons (~{1} chacun) = {2} de la supply. Ils sont souvent contrôlés par une seule personne qui peut tout vendre d'un coup", "f_sameAmt": "{0} wallets au même montant", "pumpBots": "Coin poussé artificiellement : {0} achats de ~{1} en moyenne ({2}). Le volume et le nombre de holders sont gonflés par des bots", "f_pumpBots": "Coin poussé artificiellement", "devExit": "Le créateur ne détient plus aucun jeton (coin lancé il y a {0}) : il est peut-être déjà sorti", "smallPool": "Petit pool : au-delà de ~{0}, tu perds plus de 5 % en revendant", "w_m5": "5 dernières minutes", "w_h1": "dernière heure"}, "es": {"sameAmt": "{0} wallets tienen casi la misma cantidad de tokens (~{1} cada una) = {2} del supply. Suelen estar controladas por una sola persona que puede venderlo todo de golpe", "f_sameAmt": "{0} wallets con la misma cantidad", "pumpBots": "Moneda inflada artificialmente: {0} compras de ~{1} de media ({2}). El volumen y el número de holders están inflados por bots", "f_pumpBots": "Moneda inflada artificialmente", "devExit": "El creador ya no tiene ningún token (moneda lanzada hace {0}): puede que ya haya salido", "smallPool": "Pool pequeño: por encima de ~{0}, pierdes más del 5 % al vender", "w_m5": "últimos 5 min", "w_h1": "última hora"}, "ar": {"sameAmt": "{0} محافظ تملك تقريبًا العدد نفسه من الرموز (~{1} لكل منها) = {2} من المعروض. غالبًا ما يتحكم بها شخص واحد يمكنه بيع كل شيء دفعة واحدة", "f_sameAmt": "{0} محافظ بالكمية نفسها", "pumpBots": "عملة مدفوعة بشكل مصطنع: {0} عملية شراء بمتوسط ~{1} ({2}). الحجم وعدد الحائزين مضخّمان بواسطة الروبوتات", "f_pumpBots": "عملة مدفوعة بشكل مصطنع", "devExit": "لم يعد المنشئ يملك أي رمز (أُطلقت العملة منذ {0}): ربما خرج بالفعل", "smallPool": "مجمّع صغير: فوق ~{0} تخسر أكثر من 5% عند البيع", "w_m5": "آخر 5 دقائق", "w_h1": "آخر ساعة"}, "zh": {"sameAmt": "{0} 个钱包持有几乎相同数量的代币（每个约 {1}）= 占供应量 {2}。它们常由同一人控制，可一次性全部卖出", "f_sameAmt": "{0} 个钱包数量相同", "pumpBots": "人为拉盘：{0} 笔买入，平均每笔约 {1}（{2}）。成交量和持有者数量被机器人刷高", "f_pumpBots": "人为拉盘", "devExit": "创建者已不再持有任何代币（币上线 {0}）：可能已经离场", "smallPool": "池子较小：卖出超过约 {0}，损失将超过 5%", "w_m5": "最近 5 分钟", "w_h1": "最近 1 小时"}, "hi": {"sameAmt": "{0} वॉलेट के पास लगभग बराबर टोकन हैं (हर एक ~{1}) = सप्लाई का {2}। अक्सर इन्हें एक ही व्यक्ति कंट्रोल करता है जो सब एक साथ बेच सकता है", "f_sameAmt": "{0} वॉलेट में बराबर मात्रा", "pumpBots": "कृत्रिम रूप से पंप किया गया कॉइन: {0} खरीद, औसतन ~{1} ({2})। वॉल्यूम और होल्डर संख्या बॉट्स ने बढ़ाई है", "f_pumpBots": "कृत्रिम रूप से पंप किया गया कॉइन", "devExit": "क्रिएटर के पास अब कोई टोकन नहीं है (कॉइन {0} पहले लॉन्च हुआ): शायद वह पहले ही निकल चुका है", "smallPool": "छोटा पूल: ~{0} से ज़्यादा बेचने पर आप 5% से ज़्यादा खोते हैं", "w_m5": "पिछले 5 मिनट", "w_h1": "पिछला घंटा"}}))Object.assign(D[l],v);
+const fmtTok=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(Math.round(n));
 function crashStats(rows,now){
  const valid=(rows||[]).filter(r=>Array.isArray(r)&&Number(r[0])>=now-86400&&Number(r[0])<=now&&Number(r[2])>0&&Number(r[4])>0).sort((a,b)=>b[0]-a[0]);
  if(!valid.length)return null;
@@ -729,8 +735,23 @@ function analyze(ca,rc,pair,orders,trades,pump,hx,now){
  investigation.push('⚪ '+t('crashCauseUnknown'));
  }
  const major=alerts.filter(a=>a.major);r.score=score;r.scam=alerts.filter(a=>a.cap===1||a.key==='rcFailed').map(a=>a.msg);r.potentialScam=alerts.some(a=>a.key==='rcFailed'||a.key==='crash'&&a.cap===1)&&!alerts.some(a=>a.cap===1&&a.key!=='crash');
+ /* V2.1: same-amount wallets (red, -2) · artificially pushed coin (red, -2) · creator out (info) · small pool (info) */
+ let extraPen=0;
+ {const pl=new Set((rc?.markets||[]).flatMap(m=>[m.pubkey,m.lp?.baseVault,m.lp?.quoteVault]).filter(Boolean)),ka=rc?.knownAccounts||{},bad=a=>['AMM','LOCKER'].includes(ka[a]?.type);
+  const dec=+(rc?.token?.decimals??6),supR=+(rc?.token?.supply)||0;
+  const hl=(rc?.topHolders||[]).filter(h=>h.owner&&!pl.has(h.owner)&&!pl.has(h.address)&&!bad(h.owner)&&!bad(h.address)&&h.owner!==rc?.creator)
+    .map(h=>({amt:+h.amount>0?+h.amount:null,pct:+h.pct||0})).filter(h=>h.pct>0);
+  const val=h=>h.amt??h.pct;hl.sort((a,b)=>val(b)-val(a));
+  let g=[];for(let i=0;i<hl.length;i++){const grp=hl.slice(i).filter(h=>val(hl[i])/val(h)<=1.005);if(grp.length>g.length)g=grp;}
+  if(g.length>=5){const tot=g.reduce((a,h)=>a+h.pct,0),one=g[0].amt!=null?g[0].amt/Math.pow(10,dec):supR?g[0].pct/100*supR/Math.pow(10,dec):null;
+    r.S[2].items.unshift('🔴 '+t('sameAmt',g.length,one!=null?fmtTok(one):pct(g[0].pct),pct(tot)));r.red.push(t('f_sameAmt',g.length));extraPen++;}}
+ if(pair){let hit=null;for(const w of ['m5','h1']){const b=+pair.txns?.[w]?.buys||0,n=b+(+pair.txns?.[w]?.sells||0),v=+pair.volume?.[w]||0;if(b>=200&&v>0&&v/n<10){hit={b,avg:v/n,w};break;}}
+  if(hit){r.S[2].items.unshift('🔴 '+t('pumpBots',hit.b.toLocaleString('en'),'$'+hit.avg.toFixed(2),t('w_'+hit.w)));r.red.push(t('f_pumpBots'));extraPen++;}}
+ {const born=pump?.created_timestamp?pump.created_timestamp/1000:pair?.pairCreatedAt?pair.pairCreatedAt/1000:null;
+  if(rc?.creator&&rc.creatorBalance!=null&&+rc.creatorBalance===0&&born&&now-born<7200)r.S[4].items.splice(1,0,'ℹ️ '+t('devExit',ago(now-born)));}
+ {const lq=+(pair?.liquidity?.usd)||0;if(!onCurve&&lq>0){const x=lq/2*0.05/0.95;if(x<5000)r.S[1].items.push('ℹ️ '+t('smallPool',usd(x)));}}
  r.red=[...new Set([...r.red,...major.filter(a=>!a.key.startsWith('base:')).map(a=>a.msg)])];
- {const nRed=r.red.length;if(r.score!=null&&nRed)r.score=Math.max(0,Math.round((r.score-nRed)*10)/10);r.redAlert=nRed>=2;if(r.redAlert){r.scam=[t('sc_many',nRed),...r.scam];r.potentialScam=false;}}
+ {const nRed=r.red.length;if(r.score!=null&&nRed)r.score=Math.max(0,Math.round((r.score-nRed-extraPen)*10)/10);r.redAlert=nRed>=2;if(r.redAlert){r.scam=[t('sc_many',nRed),...r.scam];r.potentialScam=false;}}
  if(feePct(rc)>10){r.score=0;r.redAlert=true;}
  const fmt=a=>(a.major?'🔴 ':'🟡 ')+esc(a.msg)+(a.cap<10?' — '+t('auditCap')+' '+a.cap+'/10':'')+(a.pen?' — '+t('auditPenalty')+' −'+a.pen:'');
  const extra=[...new Set(r.S.flatMap(x=>x.items.filter(i=>/^[🔴🟡]/u.test(i))))];
