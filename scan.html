@@ -115,16 +115,17 @@ body{padding-top:76px}
  .tn-l{order:5;flex:1 0 100%;margin:0;overflow-x:auto;gap:6px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 88%,transparent)}.tn-l::-webkit-scrollbar{display:none}
  .tn-l a{flex:none;padding:8px 14px;border:1px solid #ffffff22;background:#ffffff0a;opacity:1}.tn-lg{margin-inline-start:auto}}
 html[dir=rtl] .tn-l{mask-image:linear-gradient(270deg,#000 88%,transparent)}
-@media(max-width:560px){.tn-lg select{width:66px;padding:0 20px 0 12px;font-size:13px}.tn-lg::after{inset-inline-end:9px}.tn button.tn-snd{padding:0 12px}.tn-snd .tx{display:none}}
+@media(max-width:560px){.tn-lg select{width:auto;max-width:112px;padding:0 24px 0 12px;font-size:13px}.tn-lg::after{inset-inline-end:9px}.tn button.tn-snd{padding:0 12px}.tn-snd .tx{display:none}}
 @media(max-width:480px){.tn-logo{gap:8px}.tn-w{gap:8px}.tn-logo span{font-size:15px;white-space:normal;line-height:1.05;max-width:150px;overflow:visible}.tn-logo img{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.tn-snd.on .eq i{animation:none}}
+@media(max-width:400px){.tn-logo span{font-size:14px;max-width:128px}.tn-lg select{max-width:96px;padding:0 20px 0 10px}.tn button.tn-snd{width:44px;padding:0;justify-content:center}.tn-snd .eq{display:none}}
 </style>
 </head>
 <body>
 <nav class="tn" id="tnav"><div class="tn-w">
 <a class="tn-logo" href="index.html"><img src="img/logo.png" alt="The Trader, an orange kitten in a helmet"><span>$Trader in a world of KOLs</span></a>
 <div class="tn-l" id="tnl"><a data-n="nav_story" data-h="story"></a><a data-n="nav_raid" data-h="raid"></a><a data-n="nav_tv" data-h="tv"></a><a data-n="nav_army" data-h="army"></a><a data-n="nav_bank" data-h="bank"></a><a data-n="nav_verify" data-h="verify"></a><a class="cur" data-n="nav_scan" href="scan.html" aria-current="page"></a><a data-h="tools"><span data-n="nav_radar"></span><sup data-n="soon"></sup></a></div>
-<label class="tn-lg"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</span><select id="tlang" aria-label="Language"><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="ar">AR</option><option value="zh">ZH</option><option value="hi">HI</option></select></label>
+<label class="tn-lg"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</span><select id="tlang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option></select></label>
 <button type="button" class="tn-snd" id="tsnd" aria-pressed="false"><span id="tsndIc">🔇</span><span class="tx" data-n="music"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </div></nav>
 <audio id="tmusic" src="media/trader-music.mp3" loop preload="auto"></audio>
@@ -962,12 +963,13 @@ window.__analyze=analyze;window.__setLang=l=>{LANG=l};
 const N={"en": {"nav_story": "Story", "nav_raid": "Sunday Raid", "nav_tv": "Trader TV", "nav_army": "Army", "nav_bank": "Bank", "nav_verify": "Verify", "nav_scan": "Scan", "nav_radar": "Radar", "soon": "soon", "music": "Music"}, "fr": {"nav_story": "Histoire", "nav_raid": "Raid du dimanche", "nav_tv": "Trader TV", "nav_army": "Armée", "nav_bank": "Banque", "nav_verify": "Vérifier", "nav_scan": "Scanner", "nav_radar": "Radar", "soon": "bientôt", "music": "Musique"}, "es": {"nav_story": "Historia", "nav_raid": "Raid del domingo", "nav_tv": "Trader TV", "nav_army": "Ejército", "nav_bank": "Banco", "nav_verify": "Verificar", "nav_scan": "Escanear", "nav_radar": "Radar", "soon": "pronto", "music": "Música"}, "ar": {"nav_story": "القصة", "nav_raid": "غارة الأحد", "nav_tv": "Trader TV", "nav_army": "الجيش", "nav_bank": "البنك", "nav_verify": "تحقّق", "nav_scan": "فحص", "nav_radar": "الرادار", "soon": "قريبًا", "music": "الموسيقى"}, "zh": {"nav_story": "故事", "nav_raid": "周日突袭", "nav_tv": "Trader TV", "nav_army": "军团", "nav_bank": "银行", "nav_verify": "验证", "nav_scan": "扫描", "nav_radar": "雷达", "soon": "即将", "music": "音乐"}, "hi": {"nav_story": "कहानी", "nav_raid": "संडे रेड", "nav_tv": "Trader TV", "nav_army": "सेना", "nav_bank": "बैंक", "nav_verify": "जाँचें", "nav_scan": "स्कैन", "nav_radar": "रडार", "soon": "जल्द", "music": "संगीत"}};
 const $=id=>document.getElementById(id),sel=$('tlang'),au=$('tmusic'),sb=$('tsnd');
 const LN={en:'English',es:'Español',fr:'Français',ar:'العربية',zh:'中文',hi:'हिन्दी'},mq=matchMedia('(max-width:560px)');
-const lab=()=>[...sel.options].forEach(o=>o.textContent=o.value.toUpperCase()+(mq.matches?'':' · '+LN[o.value]));lab();mq.addEventListener('change',lab);
+const lab=()=>[...sel.options].forEach(o=>o.textContent=LN[o.value]);lab();mq.addEventListener('change',lab);
 const paint=()=>{const l=N[document.documentElement.lang]?document.documentElement.lang:'en',d=N[l];
  document.querySelectorAll('#tnav [data-n]').forEach(e=>e.textContent=d[e.dataset.n]);
  document.querySelectorAll('#tnl a[data-h]').forEach(a=>a.href='index.html?lang='+l+'#'+a.dataset.h);
  document.querySelector('.tn-logo').href='index.html?lang='+l;sel.value=l};
 new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint();
+const pad=()=>{document.body.style.paddingTop=$('tnav').offsetHeight+12+'px'};pad();addEventListener('resize',pad);addEventListener('load',pad);
 const cen=()=>{const l=$('tnl'),c=l.querySelector('a.cur');if(l.scrollWidth>l.clientWidth&&c){const r=c.getBoundingClientRect(),lr=l.getBoundingClientRect();l.scrollLeft+=(r.left+r.width/2)-(lr.left+lr.width/2)}};cen();addEventListener('load',cen);new MutationObserver(cen).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 sel.addEventListener('change',()=>{const b=document.querySelector('.lang button[data-lang="'+sel.value+'"]');if(b)b.click();try{const u=new URL(location.href);u.searchParams.set('lang',sel.value);history.replaceState(null,'',u)}catch(e){}});
 // music: same track as the home page, same on/off choice
@@ -975,7 +977,8 @@ const set=on=>{sb.classList.toggle('on',on);sb.setAttribute('aria-pressed',on);$
 sb.addEventListener('click',()=>{const on=au.paused;set(on);try{localStorage.setItem('trader-music',on?'on':'off')}catch(e){}});
 let off=false;try{off=localStorage.getItem('trader-music')==='off'}catch(e){}
 const GE=['click','touchend','keydown'],unlock=e=>{GE.forEach(t=>removeEventListener(t,unlock,true));if(e&&e.target.closest&&e.target.closest('#tsnd'))return;set(true)};
-if(!off){au.play().then(()=>set(true)).catch(()=>{set(false);GE.forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}))})}
+// music never starts by itself, same as the home page: the visitor taps "Music"
+set(false);
 }
 </script>
 </body>
