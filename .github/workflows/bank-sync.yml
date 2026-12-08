@@ -1,0 +1,36 @@
+name: Community Bank sync
+
+# Every day at 00:00 UTC, and on demand from the Actions tab ("Run workflow")
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+# Only allowed to update bank-data.json in this repository. Read-only on the blockchain.
+permissions:
+  contents: write
+
+concurrency:
+  group: bank-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Read the bank from the Solana blockchain
+        run: node bank-sync.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+
+      - name: Publish bank-data.json
+        run: |
+          git config user.name "trader-bank-bot"
+          git config
