@@ -33,4 +33,9 @@ jobs:
       - name: Publish bank-data.json
         run: |
           git config user.name "trader-bank-bot"
-          git config
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bank-data.json
+          if git diff --staged --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Community Bank sync $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase
+          git push
