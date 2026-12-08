@@ -2,48 +2,27 @@
  "bank": "5V9axtVv34idU3kYgigZzDUpDGMUcWjpRyNvgX29Nx8B",
  "traderMint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
  "since": 1794787200,
- "lastSync": "2026-12-08T10:56:48.944Z",
+ "lastSync": "2026-12-08T12:50:55.087Z",
  "balance": {
   "trader": 1144142.050018,
   "sol": 0.107717994,
-  "traderUsd": 8.086796009527223,
-  "solUsd": 6.46307964
+  "traderUsd": 8.135994117677997,
+  "solUsd": 6.502399451052632
  },
  "prices": {
-  "traderUsd": 0.000007068,
-  "solUsd": 60
+  "traderUsd": 0.000007111,
+  "solUsd": 60.365025466893044
  },
  "totals": {
-  "traderInFromMabs": 0,
-  "traderIn": 2459403.7050630003,
+  "traderInFromMabs": 7160157.154303,
+  "traderIn": 9794149.050018001,
   "traderOut": 8650007,
+  "traderBought": 2362736.214893,
   "solIn": 1.0421822139999999,
   "solOut": 1.9120233020000001,
-  "count": 45
+  "count": 49
  },
  "transactions": [
-  {
-   "id": "5JUtrUipamBLvsZRQ7MN7NQD3xna3MjAgFg6nC15KYgX4Dbyxem87XUot4EMEwZ6GReQM7nZgKa3w8y96mWq78x2:n0",
-   "sig": "5JUtrUipamBLvsZRQ7MN7NQD3xna3MjAgFg6nC15KYgX4Dbyxem87XUot4EMEwZ6GReQM7nZgKa3w8y96mWq78x2",
-   "time": 1796679011,
-   "dir": "in",
-   "wallet": "4thJd9pkKifqdcGpsNCZpZWunCTprxkWzfidwijSHUPX",
-   "amount": 0.000001,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "AyrqTb75uS61xaVfzNdfiQ7iBKtuNJNWL2P5GjSZq9dqNLsyXNU9wdKvXisMPUwLmFUnH5vHpbvWKotFGsDUYCx:t0",
-   "sig": "AyrqTb75uS61xaVfzNdfiQ7iBKtuNJNWL2P5GjSZq9dqNLsyXNU9wdKvXisMPUwLmFUnH5vHpbvWKotFGsDUYCx",
-   "time": 1796679004,
-   "dir": "in",
-   "wallet": "4thJd9pkKifqdcGpsNCZpZWunCTprxkWzfidwijSHUPX",
-   "amount": 0.0001,
-   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-   "token": "USDC",
-   "name": null
-  },
   {
    "id": "3ZPErpd7SCb8ncRZEcFZn79QMaRCwFjt2NnZHbjALgmfmuq4Utmbhi9GHTSZCakRTd88AkrChVmwuRcRPYQwFmAY:t0",
    "sig": "3ZPErpd7SCb8ncRZEcFZn79QMaRCwFjt2NnZHbjALgmfmuq4Utmbhi9GHTSZCakRTd88AkrChVmwuRcRPYQwFmAY",
@@ -78,26 +57,15 @@
    "name": null
   },
   {
-   "id": "27qUc7fR762YQWrn7aRFbDPAC9s4pqQsSoNK66GN2gNhDWHw4Md2cdbbjmoJysi1zvwrudv7uyfJ69JQg3KXHK4z:n0",
-   "sig": "27qUc7fR762YQWrn7aRFbDPAC9s4pqQsSoNK66GN2gNhDWHw4Md2cdbbjmoJysi1zvwrudv7uyfJ69JQg3KXHK4z",
-   "time": 1796674841,
+   "id": "46gwTRLYsNtnxQDBopXAfyF7eAAqWuP4tjWCk3s4uyhjHuuDxFFAVCoMgNcWTBHfZ9DqbYDtE9b2iZARbRvPL6bk:t0",
+   "sig": "46gwTRLYsNtnxQDBopXAfyF7eAAqWuP4tjWCk3s4uyhjHuuDxFFAVCoMgNcWTBHfZ9DqbYDtE9b2iZARbRvPL6bk",
+   "time": 1796674210,
    "dir": "in",
-   "wallet": "DagHXHvKJ7t5meaJkxgL4Wn4RYJHDkP3bJCarthV49YR",
-   "amount": 0.000001,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "4bgBBfjCLy2NtuocgLUqL3h5gJGMUSek1FLkXkkfvN2ZeeT6Gjrq7KPav1ivYa98QmFCBQK6Bz4BsCJaq5miS9qH:t0",
-   "sig": "4bgBBfjCLy2NtuocgLUqL3h5gJGMUSek1FLkXkkfvN2ZeeT6Gjrq7KPav1ivYa98QmFCBQK6Bz4BsCJaq5miS9qH",
-   "time": 1796674835,
-   "dir": "in",
-   "wallet": "DagHXHvKJ7t5meaJkxgL4Wn4RYJHDkP3bJCarthV49YR",
-   "amount": 0.0001,
-   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-   "token": "USDC",
-   "name": null
+   "wallet": "DagH6wxNhoPnX6RyoSpp1nb4B9W1MFmxokwvJY5we9YR",
+   "amount": 2013267.209821,
+   "mint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
+   "token": "TRADER",
+   "name": "@Mabsvegas"
   },
   {
    "id": "3i2az4AV2EGR8Mr6QZyGEKhjkB1TLVmnKNpJBvaA8yGvVxcWSHWFRdFWdcpPosaJbp23S7mJT2ZbAEE7Qxbz776L:t0",
@@ -111,37 +79,15 @@
    "name": null
   },
   {
-   "id": "rXe9DR8KFWYeEm8Vomdwvu4JKUvCf1WRR4RLzVoqsy2pBT9VC5XHe7R29hTtsjQpAErjMNAXRfB8hxPJ2tAUG7d:n6",
-   "sig": "rXe9DR8KFWYeEm8Vomdwvu4JKUvCf1WRR4RLzVoqsy2pBT9VC5XHe7R29hTtsjQpAErjMNAXRfB8hxPJ2tAUG7d",
-   "time": 1796658249,
+   "id": "bZogKz4b3uGMD6D1jabMnmXGwsprwYXUjCmci9qXddq65pDAQ1HXczd91PTpMJ4qcs6p84mEYNvorW3aEHsU66R:t0",
+   "sig": "bZogKz4b3uGMD6D1jabMnmXGwsprwYXUjCmci9qXddq65pDAQ1HXczd91PTpMJ4qcs6p84mEYNvorW3aEHsU66R",
+   "time": 1796403417,
    "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.002552583,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "5oE7o9dcdvFPnKC1k3TasW5BfnS3qGr9vfCyC2SasNpQKtijZ7FYUBiGukK9aKGPk9FWTy9HCgD4V3YrswPeZ7MU:n0",
-   "sig": "5oE7o9dcdvFPnKC1k3TasW5BfnS3qGr9vfCyC2SasNpQKtijZ7FYUBiGukK9aKGPk9FWTy9HCgD4V3YrswPeZ7MU",
-   "time": 1796403732,
-   "dir": "in",
-   "wallet": "DagHXHvKJ7t5meaJkxgL4Wn4RYJHDkP3bJCarthV49YR",
-   "amount": 0.000001,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "AXmnMmYPibyAnscJfN4VNfa855W8WZPCLS3FX5k23xdyk5bLBxpa6wJ9JRKoYnJLD3bJ6iGVpnZuPhS5nEpBJyE:t0",
-   "sig": "AXmnMmYPibyAnscJfN4VNfa855W8WZPCLS3FX5k23xdyk5bLBxpa6wJ9JRKoYnJLD3bJ6iGVpnZuPhS5nEpBJyE",
-   "time": 1796403726,
-   "dir": "in",
-   "wallet": "DagHXHvKJ7t5meaJkxgL4Wn4RYJHDkP3bJCarthV49YR",
-   "amount": 0.0001,
-   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-   "token": "USDC",
-   "name": null
+   "wallet": "DagH6wxNhoPnX6RyoSpp1nb4B9W1MFmxokwvJY5we9YR",
+   "amount": 3063865.302276,
+   "mint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
+   "token": "TRADER",
+   "name": "@Mabsvegas"
   },
   {
    "id": "4ntViL2MQptH4wEx24bixiGXEzi8xXFgzUBsq13YZ1XtUL5LeUj8bMSMv37MR9cP6f2pjhUH3pHu9dK5Jt1JzwdH:t0",
@@ -166,6 +112,17 @@
    "name": null
   },
   {
+   "id": "A6WEU8DJwV5TDmWssK5uB9HxZwLxt9geVWTxue5mrYjgF3oJUAgwz2eTbZqz98JGHw82qrZ9kFD1xtTvPT84nC8:t0",
+   "sig": "A6WEU8DJwV5TDmWssK5uB9HxZwLxt9geVWTxue5mrYjgF3oJUAgwz2eTbZqz98JGHw82qrZ9kFD1xtTvPT84nC8",
+   "time": 1795809043,
+   "dir": "in",
+   "wallet": "DagH6wxNhoPnX6RyoSpp1nb4B9W1MFmxokwvJY5we9YR",
+   "amount": 2083024.642206,
+   "mint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
+   "token": "TRADER",
+   "name": "@Mabsvegas"
+  },
+  {
    "id": "dMRCRT7FoaKDrEZaFyLPbhnt2hjJQkQt2tekAa6g2grpjsa1JcW9H2pwpC81gfzykFQxqVqgiKVKs8KPsY8WZp3:t0",
    "sig": "dMRCRT7FoaKDrEZaFyLPbhnt2hjJQkQt2tekAa6g2grpjsa1JcW9H2pwpC81gfzykFQxqVqgiKVKs8KPsY8WZp3",
    "time": 1795463330,
@@ -177,323 +134,17 @@
    "name": null
   },
   {
-   "id": "5wSSTp5huUrXaHvrGQXAWUdKJKY1pyxAdg4iQMJtawgTqL3dEDnVej5Z17zTxM5KThb4d51QdKKjuzG7gWLAjYub:n2",
-   "sig": "5wSSTp5huUrXaHvrGQXAWUdKJKY1pyxAdg4iQMJtawgTqL3dEDnVej5Z17zTxM5KThb4d51QdKKjuzG7gWLAjYub",
-   "time": 1795456284,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001146439,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "3JT4hPwjLEoEtsvhW93etTSHyStpeSQ9XZB7RrokBVR713EGZmmCBTguY4u1UN8NGmFZeG87ouvVWP6NH3HT24iF:n5",
-   "sig": "3JT4hPwjLEoEtsvhW93etTSHyStpeSQ9XZB7RrokBVR713EGZmmCBTguY4u1UN8NGmFZeG87ouvVWP6NH3HT24iF",
-   "time": 1795410196,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001123511,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "5GT1pdsfr3nDpnRskhtZo4DjL5psdkeaNyN47oQucWPw7Y7i5ChXe6D8JLcb9MVwyGj3jyEsb466bvGsVDRcHdKm:n6",
-   "sig": "5GT1pdsfr3nDpnRskhtZo4DjL5psdkeaNyN47oQucWPw7Y7i5ChXe6D8JLcb9MVwyGj3jyEsb466bvGsVDRcHdKm",
-   "time": 1795362296,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001097981,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "5AGvqneG45LUai1Uz5DksUVBJnJRPAhFw35Rab7MktabHTYEwS3jify1Uias46Zx3Yri111mpRKNfoGdVxh6UUJM:t0",
-   "sig": "5AGvqneG45LUai1Uz5DksUVBJnJRPAhFw35Rab7MktabHTYEwS3jify1Uias46Zx3Yri111mpRKNfoGdVxh6UUJM",
-   "time": 1795317505,
-   "dir": "out",
-   "wallet": "4Run1Fz3tPJ9kbPeWZyUETvJV2XJeWa6ZXmX9CuyovbL",
-   "amount": 250000,
-   "mint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
-   "token": "TRADER",
-   "name": null
-  },
-  {
-   "id": "4CQku5PojFBbSJQ4DtB7Uce5JDzbMbTfdRDMJAesAdGZPTbSv9uiHq8gkSTkcZyctM188UNtMuaytDTdsuQRJmL2:t0",
-   "sig": "4CQku5PojFBbSJQ4DtB7Uce5JDzbMbTfdRDMJAesAdGZPTbSv9uiHq8gkSTkcZyctM188UNtMuaytDTdsuQRJmL2",
-   "time": 1795317392,
-   "dir": "out",
-   "wallet": "4Run1Fz3tPJ9kbPeWZyUETvJV2XJeWa6ZXmX9CuyovbL",
-   "amount": 7,
-   "mint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
-   "token": "TRADER",
-   "name": null
-  },
-  {
-   "id": "49gdziM16GthtCZRTAQsRFdTWHDuhnJSeEchF75T9CfGnZKijQZ6QpBC2TmkRmLgyekqwvD6RvBpBNMQjD9frdXi:n9",
-   "sig": "49gdziM16GthtCZRTAQsRFdTWHDuhnJSeEchF75T9CfGnZKijQZ6QpBC2TmkRmLgyekqwvD6RvBpBNMQjD9frdXi",
-   "time": 1795316219,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001215621,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "2f5GehV4WNzpYvsgwYeevZs7ACtVRjYcCY95cBk7tMD6ydsxB6mQ5uWjPMYD53yfH2SEn9aAJ9eWEGASPPcg8Sxi:n12",
-   "sig": "2f5GehV4WNzpYvsgwYeevZs7ACtVRjYcCY95cBk7tMD6ydsxB6mQ5uWjPMYD53yfH2SEn9aAJ9eWEGASPPcg8Sxi",
-   "time": 1795280603,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001212469,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "4G7etSi6aGC9efgWiybQagMA3fWrYhLunKW9ag6Whb1VudvBPmezDkR8pjD57DkmBasfdZacJp3XuNyUBEUqE3jU:n15",
-   "sig": "4G7etSi6aGC9efgWiybQagMA3fWrYhLunKW9ag6Whb1VudvBPmezDkR8pjD57DkmBasfdZacJp3XuNyUBEUqE3jU",
-   "time": 1795274360,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001196789,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "dYhnxZWobiUoXhsY1uLtxJ5uHjKDzpXwjRfAPqhZGC3LqxUBdUA7zxUJDfZViEnDVzUjxcmycnMaqywds8PxcUY:n15",
-   "sig": "dYhnxZWobiUoXhsY1uLtxJ5uHjKDzpXwjRfAPqhZGC3LqxUBdUA7zxUJDfZViEnDVzUjxcmycnMaqywds8PxcUY",
-   "time": 1795268963,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001189703,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "yK1QDm4ovNVoAKrpYVAzJ6Cw9w1JMMq6T5Zau6zfPGzUDphs916XS6VR2GhGch8h99r1ZGrdn6s45R7MRykkZhP:n14",
-   "sig": "yK1QDm4ovNVoAKrpYVAzJ6Cw9w1JMMq6T5Zau6zfPGzUDphs916XS6VR2GhGch8h99r1ZGrdn6s45R7MRykkZhP",
-   "time": 1795252101,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001202161,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "21Yg1Mk9f8jXsdZzem5HxfT9NVNiyxsaG6oDQxjUhb5LYHhyTXitWTjPfgbJGzaXfEmuZwghMfUuCg8Pj6PxnvAR:n13",
-   "sig": "21Yg1Mk9f8jXsdZzem5HxfT9NVNiyxsaG6oDQxjUhb5LYHhyTXitWTjPfgbJGzaXfEmuZwghMfUuCg8Pj6PxnvAR",
-   "time": 1795243711,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001283888,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "ZEK56ZTxvW6J6ia1kAUf7oxmcgVWraVyfmka37bvLKqUhrjfc6bW8sWwfA7zjeLXMjhy2F5tW3faoMNXQ8xmgPb:n16",
-   "sig": "ZEK56ZTxvW6J6ia1kAUf7oxmcgVWraVyfmka37bvLKqUhrjfc6bW8sWwfA7zjeLXMjhy2F5tW3faoMNXQ8xmgPb",
-   "time": 1795231983,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.00123869,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "62PYmD17eXrTHqWPSBEY9DG3e4fRC7LZJSDm2PjunvuGaFb3VDaL6eQoKvUTwBEJ7j9GL93BaJ4Huar5apJokyfG:n0",
-   "sig": "62PYmD17eXrTHqWPSBEY9DG3e4fRC7LZJSDm2PjunvuGaFb3VDaL6eQoKvUTwBEJ7j9GL93BaJ4Huar5apJokyfG",
-   "time": 1795231013,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001182767,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "3KkrSgq264FWZiNPa4f2huoesvKPEiuZ3TmtRkCbgycJyRAQyRkEfcXowy17QRJxtK9mxaWuQhj2H84U8NeBQJer:n16",
-   "sig": "3KkrSgq264FWZiNPa4f2huoesvKPEiuZ3TmtRkCbgycJyRAQyRkEfcXowy17QRJxtK9mxaWuQhj2H84U8NeBQJer",
-   "time": 1795227608,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001332923,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "65zf32asNgGFqs9qSjNutVVepQ2qTAzZ3pA4naqLBLhNPoCvmqu4bgSfua7eGe83LWxtrUQU3hA4m1ECENAhEkvQ:n13",
-   "sig": "65zf32asNgGFqs9qSjNutVVepQ2qTAzZ3pA4naqLBLhNPoCvmqu4bgSfua7eGe83LWxtrUQU3hA4m1ECENAhEkvQ",
-   "time": 1795220718,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.014825794,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "2k2KBVRzHgK5Ph7iDnEagZ5apiSTvhXmPTJXQxh5YoNgjFsrhh2LeoXGj9XVqkZLxSRHoaqcxfTWCyNxgeVx4VJN:n14",
-   "sig": "2k2KBVRzHgK5Ph7iDnEagZ5apiSTvhXmPTJXQxh5YoNgjFsrhh2LeoXGj9XVqkZLxSRHoaqcxfTWCyNxgeVx4VJN",
-   "time": 1795217205,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001255881,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "2XRzHVEbvDrDfPrS1ZTroyBbpUbrAxfLHvvfY79CEDWwJp6R2oMsfcctzVvg7dENWqzRdjZhHD4u8EXJ3btFyGNe:n13",
-   "sig": "2XRzHVEbvDrDfPrS1ZTroyBbpUbrAxfLHvvfY79CEDWwJp6R2oMsfcctzVvg7dENWqzRdjZhHD4u8EXJ3btFyGNe",
-   "time": 1795212081,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.0011899,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "NJ9X1t153vYFN63BVw61ZpKjJZTmKhRYy17jQmF5kPpxUTqmLqmjQTiyWqVSrsuzLNJVdzCNyJLWCqc3fja2pwq:n15",
-   "sig": "NJ9X1t153vYFN63BVw61ZpKjJZTmKhRYy17jQmF5kPpxUTqmLqmjQTiyWqVSrsuzLNJVdzCNyJLWCqc3fja2pwq",
-   "time": 1795209612,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.00124876,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "45nrWZ2Gfi2TzhVJxtGTjqRXTKpfgkLnpWfoRiPEC21RGCMSsY7AMh4zmnYB5sHGHMwR9nvtRc7NEb1GJ74bEooc:n2",
-   "sig": "45nrWZ2Gfi2TzhVJxtGTjqRXTKpfgkLnpWfoRiPEC21RGCMSsY7AMh4zmnYB5sHGHMwR9nvtRc7NEb1GJ74bEooc",
-   "time": 1795208964,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.0011514,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "5kQJ26XxwaUDcVc4LDHRyZ5HMD9HNUFE9tFPb5HTp4utoaXjEqbkCRNY2Me34sRBKnQxWs5a5BmNNjeY3k178nVc:n12",
-   "sig": "5kQJ26XxwaUDcVc4LDHRyZ5HMD9HNUFE9tFPb5HTp4utoaXjEqbkCRNY2Me34sRBKnQxWs5a5BmNNjeY3k178nVc",
-   "time": 1795208254,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001511887,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "kCMEQAor81Hp1ho8ZhZvqLcprmqhS2CYPRd4hHxpYgvKJY34yDWttsN3w4wvz9G7uVHz7Uvsa9fh2dgxHJHoyg3:n8",
-   "sig": "kCMEQAor81Hp1ho8ZhZvqLcprmqhS2CYPRd4hHxpYgvKJY34yDWttsN3w4wvz9G7uVHz7Uvsa9fh2dgxHJHoyg3",
-   "time": 1795186133,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001310623,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "KmegHaz9qE7Az8XqLj8DgTHnXmbyidEJYMeQ9oqki3TTY1mdQNNHvhovN5NKKqgTEkZzjGtVqgLZLhxLUrofFwf:n9",
-   "sig": "KmegHaz9qE7Az8XqLj8DgTHnXmbyidEJYMeQ9oqki3TTY1mdQNNHvhovN5NKKqgTEkZzjGtVqgLZLhxLUrofFwf",
-   "time": 1795151960,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001239751,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "4Aa6VyCW6h7LsuUUFqysnqNYHyyNPGvJXpbRhY4eie39APoFd4mNPxmUX2pn96ZqG16SMkDYYHZgfvX8Y4pLdbDX:n15",
-   "sig": "4Aa6VyCW6h7LsuUUFqysnqNYHyyNPGvJXpbRhY4eie39APoFd4mNPxmUX2pn96ZqG16SMkDYYHZgfvX8Y4pLdbDX",
-   "time": 1795134017,
-   "dir": "in",
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "amount": 0.001469692,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "41cccDVrEr9UTyVqhuzeLLmQukwgpHaKWNqy5c3nqZnSV8r9MexJEog6iWkDEQAHdGUnCwNRCoV8EmhQAcfEyHhb:n7",
-   "sig": "41cccDVrEr9UTyVqhuzeLLmQukwgpHaKWNqy5c3nqZnSV8r9MexJEog6iWkDEQAHdGUnCwNRCoV8EmhQAcfEyHhb",
-   "time": 1795127513,
-   "dir": "in",
-   "wallet": "7Jyatp23FPTF5uv3RvjY7dTs3zRrnNjBCnSt92JxCPVo",
-   "amount": 1e-9,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB:n0",
+   "id": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB:buy",
    "sig": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB",
    "time": 1795127494,
-   "dir": "out",
-   "wallet": "Fod7DuJo4iZ8BURjzsj7P78bkU29Ei3P2Xs1s4ZK7Ec7",
-   "amount": 0.952653858,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB:n1",
-   "sig": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB",
-   "time": 1795127494,
-   "dir": "out",
-   "wallet": "Gzm9sVa1bKeLfa3Qz8E1GXS8TeakPRT37nL8w9pSqQvd",
-   "amount": 0.006715586,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB:t0",
-   "sig": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB",
-   "time": 1795127494,
-   "dir": "out",
-   "wallet": "AAzZ8nV8k5Vs9pNRJoKF7y5jJtHhdEDNUHhx4jcRyXLL",
-   "amount": 0.948278707,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB:t1",
-   "sig": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB",
-   "time": 1795127494,
-   "dir": "out",
-   "wallet": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
-   "amount": 0.004375151,
-   "mint": "So11111111111111111111111111111111111111112",
-   "token": "SOL",
-   "name": null
-  },
-  {
-   "id": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB:t2",
-   "sig": "5oBbm7pkTHL438N73ftCQRm9ijL7foVCNpoaiVsDUotFiBH8M7wKG5c62drK5TRbeVY6U7J3XeQE6qM2XikK7NqB",
-   "time": 1795127494,
-   "dir": "in",
+   "dir": "buy",
    "wallet": "AAzZ8nV8k5Vs9pNRJoKF7y5jJtHhdEDNUHhx4jcRyXLL",
    "amount": 2362736.214893,
    "mint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
    "token": "TRADER",
-   "name": null
+   "name": null,
+   "paid": 0.952653858,
+   "paidToken": "SOL"
   },
   {
    "id": "3QHF6MVE7bartDHvFAxoLvHsmcTmnXD8iYg16rno6uqnoXiKALmiScaBrLuk1bYR36Qz5nwgdf6tpWqyg1KQ3GQq:n0",
@@ -505,98 +156,19 @@
    "mint": "So11111111111111111111111111111111111111112",
    "token": "SOL",
    "name": null
-  },
-  {
-   "id": "56eX2THx44fHB9LxN5y3uYAu3bAg6b8dnYcbLVNFJ9omMDpgD7aeL6d9Hf2fBcZJfQmfWydkUxXzLRycR14oFF9:t5",
-   "sig": "56eX2THx44fHB9LxN5y3uYAu3bAg6b8dnYcbLVNFJ9omMDpgD7aeL6d9Hf2fBcZJfQmfWydkUxXzLRycR14oFF9",
-   "time": 1795127208,
-   "dir": "in",
-   "wallet": "F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe",
-   "amount": 96667.49017,
-   "mint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
-   "token": "TRADER",
-   "name": null
   }
  ],
  "contributors": [
   {
-   "wallet": "AAzZ8nV8k5Vs9pNRJoKF7y5jJtHhdEDNUHhx4jcRyXLL",
-   "name": null,
-   "contributions": 1,
+   "wallet": "DagH6wxNhoPnX6RyoSpp1nb4B9W1MFmxokwvJY5we9YR",
+   "name": "@Mabsvegas",
+   "contributions": 3,
    "tokens": {
-    "TRADER": 2362736.214893
+    "TRADER": 7160157.154303
    },
-   "usd": 16.7,
-   "first": 1795127494,
-   "last": 1795127494
-  },
-  {
-   "wallet": "F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe",
-   "name": null,
-   "contributions": 1,
-   "tokens": {
-    "TRADER": 96667.49017
-   },
-   "usd": 0.68,
-   "first": 1795127208,
-   "last": 1795127208
-  },
-  {
-   "wallet": "39ZGUDtWs6qpWRdRVjLVZWDayY2SBYngDEJfGqyMK9mL",
-   "name": null,
-   "contributions": 1,
-   "tokens": {
-    "SOL": 1
-   },
-   "usd": 60,
-   "first": 1795127442,
-   "last": 1795127442
-  },
-  {
-   "wallet": "7mm7xgEebnsnXWgMFhXUiLaBtVk4TcpXRpbiJiC2geZi",
-   "name": null,
-   "contributions": 22,
-   "tokens": {
-    "SOL": 0.042179213
-   },
-   "usd": 2.53,
-   "first": 1795134017,
-   "last": 1796658249
-  },
-  {
-   "wallet": "DagHXHvKJ7t5meaJkxgL4Wn4RYJHDkP3bJCarthV49YR",
-   "name": null,
-   "contributions": 4,
-   "tokens": {
-    "SOL": 0.000002,
-    "USDC": 0.0002
-   },
-   "usd": 0,
-   "first": 1796403726,
-   "last": 1796674841
-  },
-  {
-   "wallet": "4thJd9pkKifqdcGpsNCZpZWunCTprxkWzfidwijSHUPX",
-   "name": null,
-   "contributions": 2,
-   "tokens": {
-    "SOL": 0.000001,
-    "USDC": 0.0001
-   },
-   "usd": 0,
-   "first": 1796679004,
-   "last": 1796679011
-  },
-  {
-   "wallet": "7Jyatp23FPTF5uv3RvjY7dTs3zRrnNjBCnSt92JxCPVo",
-   "name": null,
-   "contributions": 1,
-   "tokens": {
-    "SOL": 1e-9
-   },
-   "usd": 0,
-   "first": 1795127513,
-   "last": 1795127513
+   "usd": 50.92,
+   "first": 1795809043,
+   "last": 1796674210
   }
  ]
 }
