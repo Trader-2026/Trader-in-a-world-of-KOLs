@@ -167,9 +167,9 @@ async function main() {
     return m.amount >= min;
   })].sort((x, y) => y.time - x.time || x.id.localeCompare(y.id));
 
-  // Contributor ranking: wallets that sent something to the bank (purchases made by the bank excluded)
+  // Contributor ranking ($TRADER only): wallets that sent $TRADER to the bank (purchases made by the bank excluded)
   const C = new Map();
-  for (const m of shown.filter(m => m.dir === 'in')) {
+  for (const m of shown.filter(m => m.dir === 'in' && m.mint === TRADER_MINT)) {
     const c = C.get(m.wallet) || { wallet: m.wallet, name: m.name, sigs: new Set(), tokens: {}, usd: 0, priced: false, first: m.time, last: m.time };
     c.sigs.add(m.sig);
     const k = m.token || m.mint; c.tokens[k] = (c.tokens[k] || 0) + m.amount;
