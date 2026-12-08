@@ -11,7 +11,10 @@ const TRADER_MINT = '7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump';
 const SOL_MINT = 'So11111111111111111111111111111111111111112';
 const START = Date.UTC(2026, 10, 16) / 1000;           // 16 Nov 2026 00:00 UTC
 // Known wallets shown with a name. Prefix match, so the label works with the full address.
-const NAMES = [['DagH6wxNhoPnX6RyoSpp1nb4B9W1MFmxokwvJY5we9Y', '@Mabsvegas']];
+const NAMES = [['DagH6wxNhoPnX6RyoSpp1nb4B9W1MFmxokwvJY5we9YR', '@Mabsvegas']];
+// Shown in the history and the ranking only from these amounts (small transfers and look-alike dust stay out).
+// Bank totals and balance always count everything.
+const MIN_SHOWN = { TRADER: 500000, SOL: 0.1 };
 // SOL moved only to open a token account (rent) is a network cost, not a contribution or a payment.
 const RENT_MAX_SOL = 0.0025;
 const OUT = process.env.BANK_OUT || 'bank-data.json';
@@ -46,10 +49,13 @@ const rpc = async (method, params) => {
 };
 
 // 1) Full history since 16 Nov 2026, page by page (100 per page)
-async function history() {
+// A plain $TRADER transfer often touches only the bank's token account, not the bank wallet itself,
+// so the history of the bank's $TRADER token account(s) is read too and merged (no duplicates).
+let BANK_TOKEN_ACCOUNTS = new Set();
+async function pages(addr) {
   const all = []; let before = '';
   for (let page = 0; page < 500; page++) {
-    const url = `${API}/v0/addresses/${BANK}/transactions?api-key=${encodeURIComponent(KEY)}&limit=100${before ? '&before=' + before : ''}`;
+    const url = `${API}/v0/addresses/${addr}/transactions?api-key=${encodeURIComponent(KEY)}&limit=100${before ? '&before=' + before : ''}`;
     const txs = await req(url);
     if (!Array.isArray(txs) || !txs.length) break;
     all.push(...txs);
@@ -57,7 +63,14 @@ async function history() {
     if (txs[txs.length - 1].timestamp < START || txs.length < 100) break;
     await sleep(250);
   }
-  return all.filter(t => t.timestamp >= START);
+  return all;
+}
+async function history() {
+  const accs = await rpc('getTokenAccountsByOwner', [BANK, { mint: TRADER_MINT }, { encoding: 'jsonParsed', commitment: 'confirmed' }]);
+  BANK_TOKEN_ACCOUNTS = new Set((accs?.value || []).map(a => a.pubkey).filter(Boolean));
+  const bySig = new Map();
+  for (const addr of [BANK, ...BANK_TOKEN_ACCOUNTS]) for (const t of await pages(addr)) bySig.set(t.signature, t);
+  return [...bySig.values()].filter(t => t.timestamp >= START);
 }
 
 // 2) Turn transactions into bank movements (in / out), one line per transfer
@@ -66,13 +79,15 @@ function movements(txs) {
   for (const tx of txs) {
     if (tx.transactionError) continue;                   // failed transactions moved nothing
     const sig = tx.signature, time = tx.timestamp;
-    const hasToken = (tx.tokenTransfers || []).some(x => x.fromUserAccount === BANK || x.toUserAccount === BANK);
+    const isTo = x => x.toUserAccount === BANK || BANK_TOKEN_ACCOUNTS.has(x.toTokenAccount);
+    const isFrom = x => x.fromUserAccount === BANK || BANK_TOKEN_ACCOUNTS.has(x.fromTokenAccount);
+    const hasToken = (tx.tokenTransfers || []).some(x => isTo(x) || isFrom(x));
     (tx.tokenTransfers || []).forEach((x, i) => {
-      const inn = x.toUserAccount === BANK, outt = x.fromUserAccount === BANK;
+      const inn = isTo(x), outt = isFrom(x);
       if (inn === outt) return;                           // not the bank, or bank to itself
       const amount = +x.tokenAmount;
       if (!(amount > 0)) return;
-      out.push({ id: `${sig}:t${i}`, sig, time, dir: inn ? 'in' : 'out', wallet: inn ? x.fromUserAccount : x.toUserAccount, amount, mint: x.mint });
+      out.push({ id: `${sig}:t${i}`, sig, time, dir: inn ? 'in' : 'out', wallet: (inn ? x.fromUserAccount : x.toUserAccount) || (inn ? x.fromTokenAccount : x.toTokenAccount), amount, mint: x.mint });
     });
     (tx.nativeTransfers || []).forEach((x, i) => {
       const inn = x.toUserAccount === BANK, outt = x.fromUserAccount === BANK;
@@ -136,9 +151,25 @@ async function main() {
   const sum = (f) => transactions.filter(f).reduce((a, m) => a + m.amount, 0);
   const isMabs = m => nameOf(m.wallet) === '@Mabsvegas';
 
-  // Contributor ranking: every wallet that sent something to the bank
+  // A transaction where the bank pays SOL and receives $TRADER is a purchase made by the bank (swap), not a gift
+  const swapSigs = new Set(transactions.filter(m => m.dir === 'in' && m.mint === TRADER_MINT).map(m => m.sig)
+    .filter(sig => transactions.some(o => o.sig === sig && o.dir === 'out' && o.mint === SOL_MINT)));
+  // Each purchase is shown as ONE line: "Purchase · +X $TRADER for Y SOL", always shown whatever the amount
+  const buys = [...swapSigs].map(sig => {
+    const legs = transactions.filter(o => o.sig === sig);
+    const got = legs.filter(o => o.dir === 'in' && o.mint === TRADER_MINT);
+    const paid = legs.filter(o => o.dir === 'out' && o.mint === SOL_MINT).reduce((x, o) => Math.max(x, o.amount), 0);
+    return { id: `${sig}:buy`, sig, time: got[0].time, dir: 'buy', wallet: got[0].wallet, amount: got.reduce((x, o) => x + o.amount, 0), mint: TRADER_MINT, token: 'TRADER', name: null, paid, paidToken: 'SOL' };
+  });
+  const shown = [...buys, ...transactions.filter(m => {
+    if (swapSigs.has(m.sig)) return false;
+    const min = m.mint === TRADER_MINT ? MIN_SHOWN.TRADER : m.mint === SOL_MINT ? MIN_SHOWN.SOL : Infinity;
+    return m.amount >= min;
+  })].sort((x, y) => y.time - x.time || x.id.localeCompare(y.id));
+
+  // Contributor ranking: wallets that sent something to the bank (purchases made by the bank excluded)
   const C = new Map();
-  for (const m of transactions.filter(m => m.dir === 'in')) {
+  for (const m of shown.filter(m => m.dir === 'in')) {
     const c = C.get(m.wallet) || { wallet: m.wallet, name: m.name, sigs: new Set(), tokens: {}, usd: 0, priced: false, first: m.time, last: m.time };
     c.sigs.add(m.sig);
     const k = m.token || m.mint; c.tokens[k] = (c.tokens[k] || 0) + m.amount;
@@ -158,16 +189,17 @@ async function main() {
       traderInFromMabs: sum(m => m.dir === 'in' && m.mint === TRADER_MINT && isMabs(m)),
       traderIn: sum(m => m.dir === 'in' && m.mint === TRADER_MINT),
       traderOut: sum(m => m.dir === 'out' && m.mint === TRADER_MINT),
+      traderBought: buys.reduce((x, m) => x + m.amount, 0),
       solIn: sum(m => m.dir === 'in' && m.mint === SOL_MINT),
       solOut: sum(m => m.dir === 'out' && m.mint === SOL_MINT),
       count: transactions.length
     },
-    transactions, contributors
+    transactions: shown, contributors
   };
   if (!Number.isFinite(data.balance.trader) || !Number.isFinite(data.balance.sol)) throw new Error('balance unreadable');
   await writeFile(OUT + '.tmp', JSON.stringify(data, null, 1));
   await rename(OUT + '.tmp', OUT);                       // replaced only when everything succeeded
-  console.log(`OK · ${transactions.length} movements · ${contributors.length} contributors · ${bal.trader} TRADER · ${bal.sol} SOL`);
+  console.log(`OK · ${transactions.length} movements (${shown.length} shown) · ${contributors.length} contributors · ${bal.trader} TRADER · ${bal.sol} SOL`);
 }
 
 main().catch(e => { console.error('Bank sync failed, previous bank-data.json kept:', e.message); process.exit(1); });
