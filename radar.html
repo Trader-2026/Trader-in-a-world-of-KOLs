@@ -69,17 +69,6 @@ label.tg{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var
 .gone h2{font:700 15px Inter,sans-serif;color:var(--mute);margin:0 0 6px}
 .gone li{font-size:14px;margin:4px 0;color:var(--mute)}.gone li b{color:var(--ink)}
 a{color:var(--gold)}
-.nav{position:sticky;top:0;z-index:50;background:rgba(12,10,7,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:10px max(4vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
-.logo img{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);flex:none;object-fit:cover;background:#1E1A13}
-.logo span{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.02em;white-space:nowrap;direction:ltr;overflow:hidden;text-overflow:ellipsis}
-.tabs{display:flex;gap:6px;margin-inline-start:auto}
-.tabs a{color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff0a;white-space:nowrap}
-.tabs a.cur{background:var(--gold);color:#1A1205;border-color:var(--gold)}
-.lg select{appearance:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff33;background:#00000066;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
-.lg option{background:#15120D;color:var(--ink)}
-@media(max-width:620px){.nav .in{flex-wrap:nowrap}.logo span{display:none}.tabs{margin-inline-start:auto}.tabs a{padding:8px 12px}.lg select{width:auto;max-width:112px;padding:0 12px;font-size:13px}}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;margin:8px 0 22px;padding:clamp(26px,5vw,52px) clamp(20px,4vw,40px);border:1px solid #f2b54544;box-shadow:0 30px 90px #000;background:#15120D}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0c0a0788 0%,#0c0a07cc 60%,#0C0A07 100%),radial-gradient(ellipse at 15% 100%,#0c0a07ee,transparent 60%)}
@@ -88,34 +77,69 @@ a{color:var(--gold)}
 .hero .kick{display:block;color:var(--gold);font-weight:800;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
 .hero .sub{color:var(--ink);opacity:.85;max-width:62ch;margin:0}
 html:is([lang=ar],[lang=zh],[lang=hi]) h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
-.side{display:none}
-/* Wide screens only: the two soldier videos stand guard left and right of the radar */
-@media(min-width:1300px){
-.side{display:block;position:fixed;top:calc(50% + 34px);transform:translateY(-50%);z-index:1;width:min(300px,calc((100vw - 860px)/2 - 48px));aspect-ratio:9/16;max-height:calc(100vh - 110px);border-radius:26px;overflow:hidden;border:1px solid #f2b54566;box-shadow:0 30px 90px #000,0 0 0 8px #f2b5440f;background:#15120D center/cover no-repeat}
-.side.l{left:max(24px,calc((100vw - 860px)/4 - 150px));background-image:url(img/radar-left.jpg)}
-.side.r{right:max(24px,calc((100vw - 860px)/4 - 150px));background-image:url(img/radar-right.jpg)}
-.side video{width:100%;height:100%;object-fit:cover;display:block}
-.side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#0c0a07cc);pointer-events:none}
-}
+/* side cats, same layout as Trader Scan */
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,860px) minmax(0,1fr);grid-template-areas:"l m r";gap:clamp(16px,2vw,32px);max-width:1520px;margin:0 auto;padding:0 max(2vw,12px)}
+.shell>.wrap{grid-area:m;width:100%;padding-inline:0}
+.cat{position:sticky;top:90px;align-self:start;margin-top:clamp(20px,4vw,48px);width:min(280px,100%);aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:1px solid #f2b54544;box-shadow:0 40px 100px #000,0 0 0 6px #f2b5440d;background:#000}
+.cat.l{grid-area:l;justify-self:end;transform:rotate(-2deg)}.cat.r{grid-area:r;justify-self:start;transform:rotate(2deg)}
+.cat video{width:100%;height:100%;object-fit:cover;display:block}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 70%,#0C0A07cc);pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -10%,#f2b5441f,transparent 55%),radial-gradient(ellipse at 0% 100%,#e8873a12,transparent 50%)}
+@media(max-width:1180px){.shell{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"l r" "m m";padding:0 max(4vw,16px)}
+ .cat{position:relative;top:0;width:100%;max-width:300px;aspect-ratio:4/5;border-radius:20px}.cat.l,.cat.r{transform:none}
+ .cat video{object-position:center 30%}}
+@media(max-width:600px){.cat{aspect-ratio:1/1;border-radius:16px;margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.cat.l,.cat.r{transform:none}}
+h1{text-shadow:0 10px 40px #000}.sub{margin:0 0 24px}
 footer{margin-top:28px;font-size:13px;color:var(--mute);line-height:1.7}
+/* ---- site nav (same as home page) ---- */
+body{padding-top:76px}
+.top{display:none!important}
+.tn{position:fixed;inset:0 0 auto;z-index:60;background:rgba(12,10,7,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font-family:Inter,system-ui,sans-serif}
+.tn-w{display:flex;align-items:center;gap:14px;padding:12px max(4vw,14px);max-width:1400px;margin:0 auto}
+.tn-logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;min-width:0;flex:0 1 auto}
+.tn-logo img{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);flex:none}
+.tn-logo span{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.02em;white-space:nowrap;direction:ltr;unicode-bidi:isolate;overflow:hidden;text-overflow:ellipsis}
+.tn-l{display:flex;gap:2px;margin-inline-start:auto}
+.tn-l a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 10px;border-radius:999px;opacity:.85;white-space:nowrap}
+.tn-l a:hover{opacity:1;background:#ffffff12}
+.tn-l a.cur{background:var(--gold);color:#1A1205;opacity:1}
+.tn-l sup{font-size:10px;color:var(--gold);margin-inline-start:3px;text-transform:uppercase}
+.tn-l a.cur sup{color:#1A1205}
+.tn-lg{position:relative}
+.tn-lg select{appearance:none;min-height:44px;padding:0 30px 0 14px;border-radius:999px;border:1px solid #ffffff33;background:#00000066;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.tn-lg::after{content:"▾";position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:12px;color:var(--mute)}
+.tn-lg option{background:#15120D;color:var(--ink)}
+.tn button.tn-snd{min-height:44px;height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;border:1px solid #f2b54599;background:#0c0a07b3;color:var(--ink);font:800 14px Inter,sans-serif;cursor:pointer;flex:none;box-shadow:none;transform:none}
+.tn button.tn-snd.on{background:var(--gold);color:#1A1205;border-color:var(--gold)}
+.tn-snd .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.tn-snd .eq i{width:3px;height:4px;background:currentColor;border-radius:1px}
+.tn-snd.on .eq i{animation:tneq .9s ease-in-out infinite}.tn-snd.on .eq i:nth-child(2){animation-delay:.2s}.tn-snd.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes tneq{50%{height:14px}}
+@media(max-width:1500px){.tn-logo span{font-size:19px}.tn-l a{padding:10px 8px}}
+@media(max-width:1180px){body{padding-top:124px}.tn-w{flex-wrap:wrap;row-gap:8px;padding-bottom:10px}
+ .tn-l{order:5;flex:1 0 100%;margin:0;overflow-x:auto;gap:6px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 88%,transparent)}.tn-l::-webkit-scrollbar{display:none}
+ .tn-l a{flex:none;padding:8px 14px;border:1px solid #ffffff22;background:#ffffff0a;opacity:1}.tn-lg{margin-inline-start:auto}}
+html[dir=rtl] .tn-l{mask-image:linear-gradient(270deg,#000 88%,transparent)}
+@media(max-width:560px){.tn-lg select{width:auto;max-width:112px;padding:0 24px 0 12px;font-size:13px}.tn-lg::after{inset-inline-end:9px}.tn button.tn-snd{padding:0 12px}.tn-snd .tx{display:none}}
+@media(max-width:480px){.tn-logo{gap:8px}.tn-w{gap:8px}.tn-logo span{font-size:15px;white-space:normal;line-height:1.05;max-width:150px;overflow:visible}.tn-logo img{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.tn-snd.on .eq i{animation:none}}
+@media(max-width:400px){.tn-logo span{font-size:14px;max-width:128px}.tn-lg select{max-width:96px;padding:0 20px 0 10px}.tn button.tn-snd{width:44px;padding:0;justify-content:center}.tn-snd .eq{display:none}}
+.tn-l a:not([href]){cursor:default}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="in">
-  <a class="logo" href="./"><img src="img/logo.png" alt="" onerror="this.style.visibility='hidden'"><span>$Trader in a world of KOLs</span></a>
-  <div class="tabs"><a href="scan.html" id="toScanTab">Scan</a><a class="cur" href="radar.html" aria-current="page">Radar</a></div>
-  <label class="lg"><select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option></select></label>
+<nav class="tn" id="tnav"><div class="tn-w">
+<a class="tn-logo" href="index.html"><img src="img/logo.png" alt="The Trader, an orange kitten in a helmet"><span>$Trader in a world of KOLs</span></a>
+<div class="tn-l" id="tnl"><a data-n="nav_story" data-h="story"></a><a data-n="nav_tv" data-h="tv"></a><a data-n="nav_army" data-h="army"></a><a data-n="nav_bank" data-h="bank"></a><a data-n="nav_verify" data-h="verify"></a><a data-n="nav_scan" href="scan.html" id="toScanTab"></a><a class="cur" data-n="nav_radar" href="radar.html" aria-current="page"></a></div>
+<label class="tn-lg"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option></select></label>
+<button type="button" class="tn-snd" id="tsnd" aria-pressed="false"><span id="tsndIc">🔇</span><span class="tx" data-n="music"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </div></nav>
-<aside class="side l" aria-hidden="true" data-src="media/radar-left.mp4"></aside>
-<aside class="side r" aria-hidden="true" data-src="media/radar-right.mp4"></aside>
+<audio id="tmusic" src="media/trader-music.mp3" loop preload="auto"></audio>
+<div class="shell">
+<div class="cat l" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="radar-left.jpg"><source src="radar-left.mp4" type="video/mp4"></video></div>
 <div class="wrap">
-  <header class="hero">
-    <img class="bg" src="img/army.jpg" alt="" onerror="this.remove()">
-    <img class="cat" src="img/logo.png" alt="" onerror="this.remove()">
-    <span class="kick" dir="ltr">📡 $Trader · Solana</span>
-    <h1 dir="ltr">Trader <span>Radar</span></h1>
-    <p class="sub" data-t="sub"></p>
-  </header>
+  <h1 dir="ltr">Trader <span>Radar</span></h1>
+  <p class="sub" data-t="sub"></p>
 
   <div class="bar" role="group" id="ages">
     <span class="lbl" data-t="age"></span>
@@ -139,6 +163,8 @@ footer{margin-top:28px;font-size:13px;color:var(--mute);line-height:1.7}
     <span data-t="foot2"></span> · <a href="scan.html" data-t="toScan"></a> · <a href="https://x.com/traderinaworld" dir="ltr">@traderinaworld</a><br>
     <strong>DYOR · NFA</strong>
   </footer>
+</div>
+<div class="cat r" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="radar-right.jpg"><source src="radar-right.mp4" type="video/mp4"></video></div>
 </div>
 <script>
 const D={
@@ -482,13 +508,32 @@ setLang(P.get('lang')||store.get('trader-lang')||devLang);
 setMax([10,60,120,180,240].includes(+P.get('age'))?+P.get('age'):[10,60,120,180,240].includes(MAX)?MAX:60);
 {const sv=store.get('radar-compact');setCompact(sv?sv==='1':matchMedia('(max-width:600px)').matches);}
 $('#cmp').onclick=()=>setCompact(!COMPACT);
-/* Side videos: loaded only on wide screens (no download on phones), muted, looping, paused if the visitor prefers less motion */
-{const mq=matchMedia('(min-width:1300px)'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const load=()=>{if(!mq.matches||still)return;document.querySelectorAll('.side[data-src]').forEach(a=>{if(a.querySelector('video'))return;const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=a.dataset.src;a.appendChild(v);v.play&&v.play().catch(()=>{});});};
- load();mq.addEventListener&&mq.addEventListener('change',load);}
 run();
 setInterval(()=>{if(!document.hidden)recheck()},180000);
 setInterval(()=>{if(!document.hidden&&!busy)run(true)},900000);
+</script>
+<script>
+{
+const N={"en": {"nav_story": "Story", "nav_raid": "Sunday Raid", "nav_tv": "Trader TV", "nav_army": "Army", "nav_bank": "Bank", "nav_verify": "Verify", "nav_scan": "Scan", "nav_radar": "Radar", "soon": "soon", "music": "Music"}, "fr": {"nav_story": "Histoire", "nav_raid": "Raid du dimanche", "nav_tv": "Trader TV", "nav_army": "Armée", "nav_bank": "Banque", "nav_verify": "Vérifier", "nav_scan": "Scanner", "nav_radar": "Radar", "soon": "bientôt", "music": "Musique"}, "es": {"nav_story": "Historia", "nav_raid": "Raid del domingo", "nav_tv": "Trader TV", "nav_army": "Ejército", "nav_bank": "Banco", "nav_verify": "Verificar", "nav_scan": "Escanear", "nav_radar": "Radar", "soon": "pronto", "music": "Música"}, "ar": {"nav_story": "القصة", "nav_raid": "غارة الأحد", "nav_tv": "Trader TV", "nav_army": "الجيش", "nav_bank": "البنك", "nav_verify": "تحقّق", "nav_scan": "فحص", "nav_radar": "الرادار", "soon": "قريبًا", "music": "الموسيقى"}, "zh": {"nav_story": "故事", "nav_raid": "周日突袭", "nav_tv": "Trader TV", "nav_army": "军团", "nav_bank": "银行", "nav_verify": "验证", "nav_scan": "扫描", "nav_radar": "雷达", "soon": "即将", "music": "音乐"}, "hi": {"nav_story": "कहानी", "nav_raid": "संडे रेड", "nav_tv": "Trader TV", "nav_army": "सेना", "nav_bank": "बैंक", "nav_verify": "जाँचें", "nav_scan": "स्कैन", "nav_radar": "रडार", "soon": "जल्द", "music": "संगीत"}};
+const $=id=>document.getElementById(id),sel=$('lang'),au=$('tmusic'),sb=$('tsnd');
+const LN={en:'English',es:'Español',fr:'Français',ar:'العربية',zh:'中文',hi:'हिन्दी'},mq=matchMedia('(max-width:560px)');
+const lab=()=>[...sel.options].forEach(o=>o.textContent=LN[o.value]);lab();mq.addEventListener('change',lab);
+const paint=()=>{const l=N[document.documentElement.lang]?document.documentElement.lang:'en',d=N[l];
+ document.querySelectorAll('#tnav [data-n]').forEach(e=>e.textContent=d[e.dataset.n]);
+ document.querySelectorAll('#tnl a[data-h]').forEach(a=>a.href='index.html?lang='+l+'#'+a.dataset.h);
+ document.querySelector('.tn-logo').href='index.html?lang='+l;$('toScanTab').href='scan.html?lang='+l;sel.value=l};
+new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint();
+const pad=()=>{document.body.style.paddingTop=$('tnav').offsetHeight+12+'px'};pad();addEventListener('resize',pad);addEventListener('load',pad);
+const cen=()=>{const l=$('tnl'),c=l.querySelector('a.cur');if(l.scrollWidth>l.clientWidth&&c){const r=c.getBoundingClientRect(),lr=l.getBoundingClientRect();l.scrollLeft+=(r.left+r.width/2)-(lr.left+lr.width/2)}};cen();addEventListener('load',cen);new MutationObserver(cen).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+sel.addEventListener('change',()=>{try{const u=new URL(location.href);u.searchParams.set('lang',sel.value);history.replaceState(null,'',u)}catch(e){}});
+// music: same track as the home page, same on/off choice
+const set=on=>{sb.classList.toggle('on',on);sb.setAttribute('aria-pressed',on);$('tsndIc').textContent=on?'🔊':'🔇';if(on)au.play().catch(()=>{});else au.pause()};
+sb.addEventListener('click',()=>{const on=au.paused;set(on);try{localStorage.setItem('trader-music',on?'on':'off')}catch(e){}});
+let off=false;try{off=localStorage.getItem('trader-music')==='off'}catch(e){}
+const GE=['click','touchend','keydown'],unlock=e=>{GE.forEach(t=>removeEventListener(t,unlock,true));if(e&&e.target.closest&&e.target.closest('#tsnd'))return;set(true)};
+// music never starts by itself, same as the home page: the visitor taps "Music"
+set(false);
+}
 </script>
 </body>
 </html>
