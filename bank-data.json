@@ -2,27 +2,38 @@
  "bank": "5V9axtVv34idU3kYgigZzDUpDGMUcWjpRyNvgX29Nx8B",
  "traderMint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
  "since": 1794787200,
- "lastSync": "2026-12-09T01:05:47.909Z",
+ "lastSync": "2026-12-10T01:22:05.341Z",
  "balance": {
-  "trader": 1144142.050018,
-  "sol": 0.107717994,
-  "traderUsd": 7.9506431055750815,
-  "solUsd": 6.430690208814433
+  "trader": 144142.050018,
+  "sol": 0.090438016,
+  "traderUsd": 1.2644140627578961,
+  "solUsd": 5.5283782324181185
  },
  "prices": {
-  "traderUsd": 0.000006949,
-  "solUsd": 59.69931271477663
+  "traderUsd": 0.000008772,
+  "solUsd": 61.12891986062718
  },
  "totals": {
   "traderInFromMabs": 7160157.154303,
   "traderIn": 9794149.050018001,
-  "traderOut": 8650007,
+  "traderOut": 9650007,
   "traderBought": 2362736.214893,
   "solIn": 1.0421822139999999,
-  "solOut": 1.9120233020000001,
-  "count": 50
+  "solOut": 1.928523302,
+  "count": 52
  },
  "transactions": [
+  {
+   "id": "4Qek9hdnSKgJ4vwq3rGW8JW7Fr2G2ympfML6R5zHHVFeGftvvBzGvfUQipmTg4WAfPqPpCEYiFEy2pCRRyMNbPWz:t0",
+   "sig": "4Qek9hdnSKgJ4vwq3rGW8JW7Fr2G2ympfML6R5zHHVFeGftvvBzGvfUQipmTg4WAfPqPpCEYiFEy2pCRRyMNbPWz",
+   "time": 1796850317,
+   "dir": "out",
+   "wallet": "CuGNHZ1L5qjUFpVYcPMmiVdN4ARmnX6vAsjZGfXSpoMb",
+   "amount": 1000000,
+   "mint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
+   "token": "TRADER",
+   "name": null
+  },
   {
    "id": "3ZPErpd7SCb8ncRZEcFZn79QMaRCwFjt2NnZHbjALgmfmuq4Utmbhi9GHTSZCakRTd88AkrChVmwuRcRPYQwFmAY:t0",
    "sig": "3ZPErpd7SCb8ncRZEcFZn79QMaRCwFjt2NnZHbjALgmfmuq4Utmbhi9GHTSZCakRTd88AkrChVmwuRcRPYQwFmAY",
@@ -166,7 +177,7 @@
    "tokens": {
     "TRADER": 7160157.154303
    },
-   "usd": 49.76,
+   "usd": 62.81,
    "first": 1795809043,
    "last": 1796674210
   }
