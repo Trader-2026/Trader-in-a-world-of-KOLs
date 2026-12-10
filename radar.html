@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no" class="notranslate">
+<head><meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trader Radar — new Solana coins, pre-scanned</title>
+<meta name="description" content="Trader Radar by the $Trader community: new Solana coins sorted by age, with a quick anti-rug check and a link to the full Trader Scan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0C0A07;--panel:#15120D;--line:#2C261C;--ink:#F3E9D2;--mute:#B9AE97;--green:#F2B544;--gold:#F2B544;--ok:#7EE29A;--amber:#E8873A;--red:#E0634F;--x:#3FA9F5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:'Noto Sans Arabic',Inter,sans-serif}
+html[lang=hi] body{font-family:'Noto Sans Devanagari',Inter,sans-serif;line-height:1.75}
+html[lang=zh] body{font-family:Inter,'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.lang{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{min-height:38px;min-width:44px;padding:0 12px;background:transparent;color:var(--mute);border:0;font:700 14px Inter,sans-serif;cursor:pointer}
+.lang button.on{background:var(--green);color:#1A1205}
+h1,.num{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400}
+h1{font-size:clamp(44px,8vw,84px);line-height:.95;margin:0 0 12px;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 8px 30px #000}
+h1 span{color:var(--green)}
+.sub{color:var(--mute);margin:0 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.bar .lbl{font-size:13px;color:var(--mute);margin-inline-end:4px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff0a;color:var(--ink);font:800 14px Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--green);border-color:var(--green);color:#1A1205}
+select,.btn{min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px Inter,sans-serif;padding:0 12px;cursor:pointer}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#1A1205;font-weight:800}
+.btn.main:hover{box-shadow:0 10px 30px #f2b54455}
+label.tg{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);cursor:pointer}
+.status{font-size:14px;color:var(--mute);min-height:22px;margin:8px 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;display:grid;grid-template-columns:64px 1fr;gap:14px}
+.card.alert{border-color:var(--red)}
+.badge{width:64px;height:64px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 26px Anton,Impact,sans-serif;border:2px solid var(--line)}
+.badge small{font:600 10px Inter,sans-serif;color:var(--mute);text-align:center;line-height:1.1}
+.b-g{border-color:var(--ok);color:var(--ok)}.b-a{border-color:var(--amber);color:var(--amber)}.b-r{border-color:var(--red);color:var(--red)}.b-n{color:var(--mute)}
+.coin{width:40px;height:40px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-inline-end:10px;border:1px solid var(--line);background:#0c0e0a;flex:none}
+.name{display:flex;align-items:center;font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.name .sym{color:var(--green)}
+.meta{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.meta b{color:var(--ink);font-weight:600}
+.flags{list-style:none;padding:0;margin:0 0 10px;font-size:14px}
+.flags li{margin:2px 0}
+.scam{background:var(--red);color:#1A1205;font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;display:inline-block;margin:0 0 6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts a,.acts button{min-height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.acts a.go{background:var(--gold);border-color:var(--gold);color:#1A1205;font-weight:800}
+.ca{font:12px ui-monospace,Menlo,monospace;color:var(--mute);overflow-wrap:anywhere}
+.det{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}.det summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--green);min-height:32px;display:flex;align-items:center}.dh{margin:10px 0 2px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+.cc{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:0 0 8px}
+.cc>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:60px;cursor:pointer;list-style:none}
+.cc>summary::-webkit-details-marker{display:none}
+.cc .nm{font-weight:700;overflow-wrap:anywhere;line-height:1.25}.cc .nm small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.mini{margin-inline-start:auto;flex:none;min-width:54px;text-align:center;font:400 18px Anton,Impact,sans-serif;padding:4px 8px;border-radius:8px;border:2px solid var(--line)}
+.mini.b-g{border-color:var(--ok)}.mini.b-a{border-color:var(--amber)}.mini.b-r{border-color:var(--red)}
+.chip.on{background:var(--gold)!important;border-color:var(--gold)!important;color:#1A1205!important;opacity:1}
+.mini small{font:600 10px Inter,sans-serif;color:var(--mute)}
+.cc .in{padding:0 12px 12px}
+.cc[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.btn[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.gone{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.gone h2{font:700 15px Inter,sans-serif;color:var(--mute);margin:0 0 6px}
+.gone li{font-size:14px;margin:4px 0;color:var(--mute)}.gone li b{color:var(--ink)}
+a{color:var(--gold)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(12,10,7,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:10px max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
+.logo img{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);flex:none;object-fit:cover;background:#1E1A13}
+.logo span{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.02em;white-space:nowrap;direction:ltr;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:6px;margin-inline-start:auto}
+.tabs a{color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff0a;white-space:nowrap}
+.tabs a.cur{background:var(--gold);color:#1A1205;border-color:var(--gold)}
+.lg select{appearance:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff33;background:#00000066;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.lg option{background:#15120D;color:var(--ink)}
+@media(max-width:620px){.nav .in{flex-wrap:nowrap}.logo span{display:none}.tabs{margin-inline-start:auto}.tabs a{padding:8px 12px}.lg select{width:auto;max-width:112px;padding:0 12px;font-size:13px}}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;margin:8px 0 22px;padding:clamp(26px,5vw,52px) clamp(20px,4vw,40px);border:1px solid #f2b54544;box-shadow:0 30px 90px #000;background:#15120D}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0c0a0788 0%,#0c0a07cc 60%,#0C0A07 100%),radial-gradient(ellipse at 15% 100%,#0c0a07ee,transparent 60%)}
+.hero .cat{width:clamp(72px,12vw,104px);height:clamp(72px,12vw,104px);border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 10px #f2b5441f;object-fit:cover;display:block;margin-bottom:16px;background:#1E1A13}
+.hero h1 span{color:var(--gold)}
+.hero .kick{display:block;color:var(--gold);font-weight:800;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.hero .sub{color:var(--ink);opacity:.85;max-width:62ch;margin:0}
+html:is([lang=ar],[lang=zh],[lang=hi]) h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
+.side{display:none}
+/* Wide screens only: the two soldier videos stand guard left and right of the radar */
+@media(min-width:1300px){
+.side{display:block;position:fixed;top:calc(50% + 34px);transform:translateY(-50%);z-index:1;width:min(300px,calc((100vw - 860px)/2 - 48px));aspect-ratio:9/16;max-height:calc(100vh - 110px);border-radius:26px;overflow:hidden;border:1px solid #f2b54566;box-shadow:0 30px 90px #000,0 0 0 8px #f2b5440f;background:#15120D center/cover no-repeat}
+.side.l{left:max(24px,calc((100vw - 860px)/4 - 150px));background-image:url(img/radar-left.jpg)}
+.side.r{right:max(24px,calc((100vw - 860px)/4 - 150px));background-image:url(img/radar-right.jpg)}
+.side video{width:100%;height:100%;object-fit:cover;display:block}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#0c0a07cc);pointer-events:none}
+}
+footer{margin-top:28px;font-size:13px;color:var(--mute);line-height:1.7}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <a class="logo" href="./"><img src="img/logo.png" alt="" onerror="this.style.visibility='hidden'"><span>$Trader in a world of KOLs</span></a>
+  <div class="tabs"><a href="scan.html" id="toScanTab">Scan</a><a class="cur" href="radar.html" aria-current="page">Radar</a></div>
+  <label class="lg"><select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option></select></label>
+</div></nav>
+<aside class="side l" aria-hidden="true" data-src="media/radar-left.mp4"></aside>
+<aside class="side r" aria-hidden="true" data-src="media/radar-right.mp4"></aside>
+<div class="wrap">
+  <header class="hero">
+    <img class="bg" src="img/army.jpg" alt="" onerror="this.remove()">
+    <img class="cat" src="img/logo.png" alt="" onerror="this.remove()">
+    <span class="kick" dir="ltr">📡 $Trader · Solana</span>
+    <h1 dir="ltr">Trader <span>Radar</span></h1>
+    <p class="sub" data-t="sub"></p>
+  </header>
+
+  <div class="bar" role="group" id="ages">
+    <span class="lbl" data-t="age"></span>
+    <button class="chip" data-max="10">10 min</button>
+    <button class="chip" data-max="60">1 h</button>
+    <button class="chip" data-max="120">2 h</button>
+    <button class="chip" data-max="180">3 h</button>
+    <button class="chip" data-max="240">4 h</button>
+  </div>
+  <div class="bar">
+    <span class="lbl" data-t="sort"></span>
+    <select id="sort"><option value="score" data-t="sScore"></option><option value="new" data-t="sNew"></option><option value="vol" data-t="sVol"></option><option value="mc" data-t="sMc"></option></select>
+    <button class="btn main" id="ref" data-t="refresh"></button>
+    <button class="btn" id="cmp" type="button" aria-pressed="false"></button>
+  </div>
+  <div class="status" id="st" role="status"></div>
+  <div id="out"></div>
+
+  <footer>
+    <span data-t="foot1"></span><br>
+    <span data-t="foot2"></span> · <a href="scan.html" data-t="toScan"></a> · <a href="https://x.com/traderinaworld" dir="ltr">@traderinaworld</a><br>
+    <strong>DYOR · NFA</strong>
+  </footer>
+</div>
+<script>
+const D={
+en:{netT:"Linked wallets",top10T:"Top 10 holders",noTrap:"No tax, no transfer hook",keyTitle:"Anti-rug checklist",rewards:"Pump.fun Holder Rewards (rate and recipient): full scan",noLinks:"No website or social link",links:"Links: {0}",bots:"Bots and wash trading: full scan",priceL:"Price: {0} in 1 h · {1} in 6 h",priceT:"Price holding after the first pump",seeFull:"open the full scan",devSell:"Dev sales",helius:"Clusters, snipers, dev-funded wallets: full scan (Helius key)",bondOk:"Bonding curve took {0}",netL:"Linked wallets (RugCheck): {0}",devHold:"Dev holds {0}",biggest:"Biggest holder: {0}",top10L:"Top 10: {0}",holdersN:"{0} holders",liqL:"Liquidity {0} · {1} of MC",unlock:"LP unlocks on {0}",lpL:"LP locked {0}",lpWait:"LP lock: not possible while the coin is on the bonding curve (after migration)",hpOk:"Selling works ({0} sells in 24 h)",metaMut:"Metadata can be changed",metaLock:"Metadata locked",hookOn:"Transfer hook active",hookOff:"No transfer hook",tax:"Tax {0}",tax0:"No tax",frzOn:"Freeze active: the dev can block your wallet",frzOff:"Freeze revoked",mintOn:"Mint active: the dev can create tokens",mintOff:"Mint revoked",rcNa:"RugCheck data unavailable",rcCheck:"RugCheck: {0}/{1}…",notYet:"not possible before {0} (token age) — {1} to go",d8:"8. Pump.fun Holder Rewards",d7:"7. Socials",d6:"6. Trading",d5:"5. Dev",d4:"4. Linked wallets",d3:"3. Holders",d2:"2. Liquidity",d1:"1. Contract",dTitle:"Full scan details",p_bundleNa:"Launch bundle: too many trades to check here, see the full scan",y_holders:"Only {0} holders",y_net:"Linked wallets hold {0}",f_net:"Linked wallets hold {0}",f_dev:"Dev holds {0}",g_top10:"Top 10 holders own {0}",y_top10:"Top 10 holders own {0}",f_top10:"Top 10 holders own {0}",y_lp:"LP locked {0}",p_devNow:"Dev sales and dev-funded wallets: open the full scan now (Helius key)",p_dev:"Dev sales and dev-funded wallets: wait {0}, then open the full scan",p_holdNa:"Holder spread: RugCheck did not answer, open the full scan",p_hold:"Holder spread (top 10, dev, linked wallets): wait {0} to verify",p_lp:"LP lock and liquidity: to verify after the bonding curve migrates",p_bundle:"Launch bundle: being checked",holdCheck:"Checking holders: {0}/{1}…",minOnly:"Only coins that meet the minimum",sub:"Only the best new Solana coins: no red flag on the checks that matter for a rug or a scam. Checks that need more time show how long to wait. Open the full scan before you touch anything.",age:"Launched less than",sort:"Sort by",sScore:"Best note",sNew:"Newest",sVol:"Volume 1 h",sMc:"Market cap",hide:"Hide scam alerts",refresh:"Refresh",
+ loading:"Scanning the trenches…",checking:"Checking launch bundles: {0}/{1}…",done:"{0} coins · updated {1} UTC",none:"No coin meets the minimum for this age right now. Try another filter or Refresh in a few minutes.",fail:"Data sources did not answer. Try Refresh in a minute.",
+ tooEarly:"Too early",radar:"radar",min:"min",h:"h",ageV:"{0} ago",liq:"Liq",vol:"Vol 1 h",
+ scamTag:"SCAM ALERT · {0} red flags",full:"Full scan",copy:"Copy CA",copied:"Copied",
+ f_rc:"RugCheck: {0}",f_lp:"LP locked only {0}",f_ratio:"Liquidity only {0} of MC",f_honey:"Honeypot? {0} buys, 0 sells",f_crash:"Crashed {0} in 1 h",f_bundle:"Launch bundle: {0} wallets took {1}",f_bond:"Bonding curve done in {0} s",
+ y_ratio:"Liquidity {0} of MC",y_bundle:"{0} wallets in the first block ({1})",y_drop:"Down {0} in 1 h",y_curve:"Still on the bonding curve",
+ g_lp:"LP locked {0}",g_ratio:"Liquidity {0} of MC",g_clean:"No RugCheck risk",g_nobundle:"No launch bundle",
+ n_bundle:"Bundle not checked yet",early:"Under 15 min: no note yet, only alerts",
+ foot1:"Data: DexScreener, GeckoTerminal, RugCheck, read live from your browser. The radar note is a quick filter, it can miss things.",foot2:"Built by the $Trader community",toScan:"Trader Scan"},
+fr:{netT:"Wallets liés",top10T:"Top 10 holders",noTrap:"Aucune taxe, pas de transfer hook",keyTitle:"Checklist anti-rug",rewards:"Holder Rewards Pump.fun (taux et destinataire) : scan complet",noLinks:"Aucun site ni réseau social",links:"Liens : {0}",bots:"Bots et wash trading : scan complet",priceL:"Prix : {0} en 1 h · {1} en 6 h",priceT:"Tenue du prix après le premier pic",seeFull:"ouvre le scan complet",devSell:"Ventes du dev",helius:"Clusters, snipers, wallets financés par le dev : scan complet (clé Helius)",bondOk:"Bonding curve terminée en {0}",netL:"Wallets liés (RugCheck) : {0}",devHold:"Le dev détient {0}",biggest:"Plus gros holder : {0}",top10L:"Top 10 : {0}",holdersN:"{0} holders",liqL:"Liquidité {0} · {1} du MC",unlock:"Déblocage de la LP le {0}",lpL:"LP verrouillée à {0}",lpWait:"LP verrouillée : pas possible tant que le coin est sur la bonding curve (après la migration)",hpOk:"Vente possible ({0} ventes en 24 h)",metaMut:"Metadata modifiables",metaLock:"Metadata verrouillées",hookOn:"Transfer hook actif",hookOff:"Pas de transfer hook",tax:"Taxe de {0}",tax0:"Aucune taxe",frzOn:"Freeze actif : le dev peut bloquer ton wallet",frzOff:"Freeze révoqué",mintOn:"Mint actif : le dev peut créer des tokens",mintOff:"Mint révoqué",rcNa:"Données RugCheck indisponibles",rcCheck:"RugCheck : {0}/{1}…",notYet:"pas possible avant {0} d'âge du token — encore {1}",d8:"8. Holder Rewards Pump.fun",d7:"7. Réseaux sociaux",d6:"6. Trading",d5:"5. Dev",d4:"4. Wallets liés",d3:"3. Holders",d2:"2. Liquidité",d1:"1. Contrat",dTitle:"Détails complets du scan",p_bundleNa:"Bundle au lancement : trop de transactions pour le vérifier ici, voir le scan complet",y_holders:"Seulement {0} holders",y_net:"Les wallets liés détiennent {0}",f_net:"Les wallets liés détiennent {0}",f_dev:"Le dev détient {0}",g_top10:"Le top 10 détient {0}",y_top10:"Le top 10 détient {0}",f_top10:"Le top 10 détient {0}",y_lp:"LP verrouillée à {0}",p_devNow:"Ventes du dev et wallets financés par le dev : ouvre le scan complet maintenant (clé Helius)",p_dev:"Ventes du dev et wallets financés par le dev : attendre {0}, puis ouvrir le scan complet",p_holdNa:"Répartition des holders : RugCheck n'a pas répondu, ouvre le scan complet",p_hold:"Répartition des holders (top 10, dev, wallets liés) : attendre {0} pour vérifier",p_lp:"LP verrouillée et liquidité : à vérifier après la migration de la bonding curve",p_bundle:"Bundle au lancement : vérification en cours",holdCheck:"Vérification des holders : {0}/{1}…",minOnly:"Seulement les coins qui respectent le minimum",sub:"Seulement les meilleurs nouveaux coins Solana : aucun red flag sur les points qui comptent pour un rug ou une arnaque. Les vérifications qui demandent plus de temps indiquent combien attendre. Ouvre le scan complet avant de toucher à quoi que ce soit.",age:"Lancés il y a moins de",sort:"Trier par",sScore:"Meilleure note",sNew:"Plus récents",sVol:"Volume 1 h",sMc:"Market cap",hide:"Masquer les alertes scam",refresh:"Actualiser",
+ loading:"Scan des tranchées en cours…",checking:"Vérification des bundles au lancement : {0}/{1}…",done:"{0} coins · mis à jour à {1} UTC",none:"Aucun coin ne respecte le minimum pour cet âge en ce moment. Essaie un autre filtre ou Actualiser dans quelques minutes.",fail:"Les sources de données n'ont pas répondu. Réessaie Actualiser dans une minute.",
+ tooEarly:"Trop tôt",radar:"radar",min:"min",h:"h",ageV:"il y a {0}",liq:"Liq",vol:"Vol 1 h",
+ scamTag:"ALERTE SCAM · {0} red flags",full:"Scan complet",copy:"Copier le CA",copied:"Copié",
+ f_rc:"RugCheck : {0}",f_lp:"LP verrouillée à seulement {0}",f_ratio:"Liquidité à seulement {0} du MC",f_honey:"Honeypot ? {0} achats, 0 vente",f_crash:"Chute de {0} en 1 h",f_bundle:"Bundle au lancement : {0} wallets ont pris {1}",f_bond:"Bonding curve terminée en {0} s",
+ y_ratio:"Liquidité à {0} du MC",y_bundle:"{0} wallets dans le premier bloc ({1})",y_drop:"Baisse de {0} en 1 h",y_curve:"Encore sur la bonding curve",
+ g_lp:"LP verrouillée à {0}",g_ratio:"Liquidité à {0} du MC",g_clean:"Aucun risque RugCheck",g_nobundle:"Pas de bundle au lancement",
+ n_bundle:"Bundle pas encore vérifié",early:"Moins de 15 min : pas encore de note, seulement les alertes",
+ foot1:"Données : DexScreener, GeckoTerminal, RugCheck, lues en direct depuis ton navigateur. La note radar est un filtre rapide, elle peut rater des choses.",foot2:"Créé par la communauté $Trader",toScan:"Trader Scan"},
+es:{netT:"Wallets ligadas",top10T:"Top 10 holders",noTrap:"Sin impuesto ni transfer hook",keyTitle:"Checklist anti-rug",rewards:"Holder Rewards de Pump.fun (tasa y destinatario): escaneo completo",noLinks:"Sin web ni redes",links:"Enlaces: {0}",bots:"Bots y wash trading: escaneo completo",priceL:"Precio: {0} en 1 h · {1} en 6 h",priceT:"Precio tras el primer pump",seeFull:"abre el escaneo completo",devSell:"Ventas del dev",helius:"Clusters, snipers, wallets financiadas por el dev: escaneo completo (clave Helius)",bondOk:"Bonding curve completada en {0}",netL:"Wallets ligadas (RugCheck): {0}",devHold:"El dev tiene {0}",biggest:"Mayor holder: {0}",top10L:"Top 10: {0}",holdersN:"{0} holders",liqL:"Liquidez {0} · {1} del MC",unlock:"La LP se desbloquea el {0}",lpL:"LP bloqueada {0}",lpWait:"LP bloqueada: no es posible mientras esté en la bonding curve (tras la migración)",hpOk:"Se puede vender ({0} ventas en 24 h)",metaMut:"Metadata modificable",metaLock:"Metadata bloqueada",hookOn:"Transfer hook activo",hookOff:"Sin transfer hook",tax:"Impuesto {0}",tax0:"Sin impuesto",frzOn:"Freeze activo: el dev puede bloquear tu wallet",frzOff:"Freeze revocado",mintOn:"Mint activo: el dev puede crear tokens",mintOff:"Mint revocado",rcNa:"Datos de RugCheck no disponibles",rcCheck:"RugCheck: {0}/{1}…",notYet:"no es posible antes de {0} de edad del token — faltan {1}",d8:"8. Holder Rewards de Pump.fun",d7:"7. Redes sociales",d6:"6. Trading",d5:"5. Dev",d4:"4. Wallets ligadas",d3:"3. Holders",d2:"2. Liquidez",d1:"1. Contrato",dTitle:"Detalles completos del escaneo",p_bundleNa:"Bundle de lanzamiento: demasiadas operaciones para revisarlo aquí, ver escaneo completo",y_holders:"Solo {0} holders",y_net:"Wallets ligadas tienen {0}",f_net:"Wallets ligadas tienen {0}",f_dev:"El dev tiene {0}",g_top10:"El top 10 tiene {0}",y_top10:"El top 10 tiene {0}",f_top10:"El top 10 tiene {0}",y_lp:"LP bloqueada {0}",p_devNow:"Ventas del dev y wallets financiadas: abre ya el escaneo completo (clave Helius)",p_dev:"Ventas del dev y wallets financiadas por el dev: esperar {0} y abrir el escaneo completo",p_holdNa:"Reparto de holders: RugCheck no respondió, abre el escaneo completo",p_hold:"Reparto de holders (top 10, dev, wallets ligadas): esperar {0} para verificar",p_lp:"LP bloqueada y liquidez: verificar tras la migración de la bonding curve",p_bundle:"Bundle de lanzamiento: en revisión",holdCheck:"Revisando holders: {0}/{1}…",minOnly:"Solo monedas que cumplen el mínimo",sub:"Solo las mejores monedas nuevas de Solana: ningún red flag en lo que importa para un rug o una estafa. Las comprobaciones que necesitan tiempo indican cuánto esperar. Abre el escaneo completo antes de comprar.",age:"Lanzadas hace menos de",sort:"Ordenar por",sScore:"Mejor nota",sNew:"Más recientes",sVol:"Volumen 1 h",sMc:"Market cap",hide:"Ocultar alertas de estafa",refresh:"Actualizar",
+ loading:"Escaneando las trincheras…",checking:"Revisando bundles de lanzamiento: {0}/{1}…",done:"{0} monedas · actualizado {1} UTC",none:"Ninguna moneda cumple el mínimo para esta edad ahora. Prueba otro filtro o Actualizar en unos minutos.",fail:"Las fuentes no respondieron. Pulsa Actualizar en un minuto.",
+ tooEarly:"Muy pronto",radar:"radar",min:"min",h:"h",ageV:"hace {0}",liq:"Liq",vol:"Vol 1 h",
+ scamTag:"ALERTA DE ESTAFA · {0} red flags",full:"Escaneo completo",copy:"Copiar CA",copied:"Copiado",
+ f_rc:"RugCheck: {0}",f_lp:"LP bloqueada solo {0}",f_ratio:"Liquidez solo {0} del MC",f_honey:"¿Honeypot? {0} compras, 0 ventas",f_crash:"Caída de {0} en 1 h",f_bundle:"Bundle de lanzamiento: {0} wallets tomaron {1}",f_bond:"Bonding curve completada en {0} s",
+ y_ratio:"Liquidez {0} del MC",y_bundle:"{0} wallets en el primer bloque ({1})",y_drop:"Baja de {0} en 1 h",y_curve:"Aún en la bonding curve",
+ g_lp:"LP bloqueada {0}",g_ratio:"Liquidez {0} del MC",g_clean:"Sin riesgo en RugCheck",g_nobundle:"Sin bundle de lanzamiento",
+ n_bundle:"Bundle aún no revisado",early:"Menos de 15 min: sin nota todavía, solo alertas",
+ foot1:"Datos: DexScreener, GeckoTerminal, RugCheck, leídos en directo desde tu navegador. La nota del radar es un filtro rápido y puede fallar.",foot2:"Creado por la comunidad $Trader",toScan:"Trader Scan"},
+ar:{netT:"المحافظ المرتبطة",top10T:"أكبر 10 حاملين",noTrap:"لا ضريبة ولا transfer hook",keyTitle:"قائمة فحص ضد الاحتيال",rewards:"مكافآت الحاملين Pump.fun (النسبة والمستفيد): الفحص الكامل",noLinks:"لا موقع ولا شبكات اجتماعية",links:"روابط: {0}",bots:"البوتات والتداول الوهمي: الفحص الكامل",priceL:"السعر: {0} خلال ساعة · {1} خلال 6 س",priceT:"ثبات السعر بعد أول صعود",seeFull:"افتح الفحص الكامل",devSell:"مبيعات المطوّر",helius:"التجمعات والقناصون والمحافظ الممولة: الفحص الكامل (مفتاح Helius)",bondOk:"اكتمل منحنى الربط في {0}",netL:"المحافظ المرتبطة (RugCheck): {0}",devHold:"المطوّر يملك {0}",biggest:"أكبر حامل: {0}",top10L:"أكبر 10: {0}",holdersN:"{0} حامل",liqL:"السيولة {0} · {1} من القيمة السوقية",unlock:"فك قفل LP في {0}",lpL:"LP مقفلة {0}",lpWait:"قفل LP: غير ممكن ما دامت العملة على منحنى الربط (بعد الانتقال)",hpOk:"البيع ممكن ({0} بيع خلال 24 س)",metaMut:"البيانات الوصفية قابلة للتغيير",metaLock:"البيانات الوصفية مقفلة",hookOn:"transfer hook مفعّل",hookOff:"لا يوجد transfer hook",tax:"ضريبة {0}",tax0:"لا ضريبة",frzOn:"التجميد مفعّل: يمكن للمطوّر حظر محفظتك",frzOff:"التجميد ملغى",mintOn:"السكّ مفعّل: يمكن للمطوّر إنشاء توكنات",mintOff:"صلاحية السكّ ملغاة",rcNa:"بيانات RugCheck غير متاحة",rcCheck:"RugCheck: {0}/{1}…",notYet:"غير ممكن قبل أن يبلغ عمر التوكن {0} — بقي {1}",d8:"8. مكافآت الحاملين Pump.fun",d7:"7. الشبكات الاجتماعية",d6:"6. التداول",d5:"5. المطوّر",d4:"4. المحافظ المرتبطة",d3:"3. الحاملون",d2:"2. السيولة",d1:"1. العقد",dTitle:"تفاصيل الفحص الكاملة",p_bundleNa:"حزمة الإطلاق: صفقات كثيرة جدًا لفحصها هنا، راجع الفحص الكامل",y_holders:"فقط {0} حاملين",y_net:"المحافظ المرتبطة تملك {0}",f_net:"المحافظ المرتبطة تملك {0}",f_dev:"المطوّر يملك {0}",g_top10:"أكبر 10 يملكون {0}",y_top10:"أكبر 10 يملكون {0}",f_top10:"أكبر 10 يملكون {0}",y_lp:"LP مقفلة {0}",p_devNow:"مبيعات المطوّر والمحافظ الممولة: افتح الفحص الكامل الآن (مفتاح Helius)",p_dev:"مبيعات المطوّر والمحافظ الممولة منه: انتظر {0} ثم افتح الفحص الكامل",p_holdNa:"توزيع الحاملين: لم يستجب RugCheck، افتح الفحص الكامل",p_hold:"توزيع الحاملين (أكبر 10، المطوّر، المحافظ المرتبطة): انتظر {0} للتحقق",p_lp:"قفل LP والسيولة: للتحقق بعد انتقال منحنى الربط",p_bundle:"حزمة الإطلاق: قيد الفحص",holdCheck:"فحص الحاملين: {0}/{1}…",minOnly:"فقط العملات التي تستوفي الحد الأدنى",sub:"أفضل عملات سولانا الجديدة فقط: لا علامة حمراء في النقاط المهمة للاحتيال. الفحوص التي تحتاج وقتًا تبيّن مدة الانتظار. افتح الفحص الكامل قبل أي شراء.",age:"أُطلقت منذ أقل من",sort:"ترتيب حسب",sScore:"أفضل علامة",sNew:"الأحدث",sVol:"حجم ساعة",sMc:"القيمة السوقية",hide:"إخفاء تنبيهات الاحتيال",refresh:"تحديث",
+ loading:"جارٍ فحص الخنادق…",checking:"فحص حزم الإطلاق: {0}/{1}…",done:"{0} عملة · تحديث {1} UTC",none:"لا توجد عملة تستوفي الحد الأدنى لهذا العمر الآن. جرّب فلترًا آخر أو حدّث بعد دقائق.",fail:"لم تستجب مصادر البيانات. أعد التحديث بعد دقيقة.",
+ tooEarly:"مبكر جدًا",radar:"رادار",min:"د",h:"س",ageV:"منذ {0}",liq:"سيولة",vol:"حجم ساعة",
+ scamTag:"تنبيه احتيال · {0} علامات حمراء",full:"الفحص الكامل",copy:"نسخ CA",copied:"تم النسخ",
+ f_rc:"RugCheck: {0}",f_lp:"LP مقفلة فقط {0}",f_ratio:"السيولة فقط {0} من القيمة السوقية",f_honey:"Honeypot؟ {0} شراء، 0 بيع",f_crash:"هبوط {0} خلال ساعة",f_bundle:"حزمة إطلاق: {0} محافظ أخذت {1}",f_bond:"اكتمل منحنى الربط في {0} ث",
+ y_ratio:"السيولة {0} من القيمة السوقية",y_bundle:"{0} محافظ في أول كتلة ({1})",y_drop:"انخفاض {0} خلال ساعة",y_curve:"لا تزال على منحنى الربط",
+ g_lp:"LP مقفلة {0}",g_ratio:"السيولة {0} من القيمة السوقية",g_clean:"لا مخاطر في RugCheck",g_nobundle:"لا حزمة عند الإطلاق",
+ n_bundle:"لم يتم فحص الحزمة بعد",early:"أقل من 15 دقيقة: لا علامة بعد، تنبيهات فقط",
+ foot1:"البيانات: DexScreener وGeckoTerminal وRugCheck، تُقرأ مباشرة من متصفحك. علامة الرادار فلتر سريع وقد تخطئ.",foot2:"من صنع مجتمع $Trader",toScan:"Trader Scan"},
+zh:{netT:"关联钱包",top10T:"前 10 持有人",noTrap:"无税、无转账钩子",keyTitle:"防跑路清单",rewards:"Pump.fun 持有人奖励（比例和接收方）：完整扫描",noLinks:"无网站或社交链接",links:"链接：{0}",bots:"机器人和刷量：完整扫描",priceL:"价格：1 小时 {0} · 6 小时 {1}",priceT:"首轮拉升后的价格",seeFull:"打开完整扫描",devSell:"开发者卖出",helius:"集群、狙击手、开发者资助钱包：完整扫描（Helius 密钥）",bondOk:"联合曲线用时 {0}",netL:"关联钱包（RugCheck）：{0}",devHold:"开发者持有 {0}",biggest:"最大持有人：{0}",top10L:"前 10：{0}",holdersN:"{0} 个持有人",liqL:"流动性 {0} · 占市值 {1}",unlock:"LP 将于 {0} 解锁",lpL:"LP 锁定 {0}",lpWait:"LP 锁定：在联合曲线上时无法判断（迁移后）",hpOk:"可以卖出（24 小时 {0} 次卖出）",metaMut:"元数据可修改",metaLock:"元数据已锁定",hookOn:"转账钩子开启",hookOff:"无转账钩子",tax:"税 {0}",tax0:"无税",frzOn:"冻结权开启：开发者可冻结你的钱包",frzOff:"冻结权已撤销",mintOn:"铸币权开启：开发者可增发",mintOff:"铸币权已撤销",rcNa:"RugCheck 数据不可用",rcCheck:"RugCheck：{0}/{1}…",notYet:"代币满 {0} 前无法判断 — 还需 {1}",d8:"8. Pump.fun 持有人奖励",d7:"7. 社交",d6:"6. 交易",d5:"5. 开发者",d4:"4. 关联钱包",d3:"3. 持有人",d2:"2. 流动性",d1:"1. 合约",dTitle:"完整扫描详情",p_bundleNa:"发射捆绑：交易太多无法在此检查，请看完整扫描",y_holders:"仅 {0} 个持有人",y_net:"关联钱包持有 {0}",f_net:"关联钱包持有 {0}",f_dev:"开发者持有 {0}",g_top10:"前 10 持有 {0}",y_top10:"前 10 持有 {0}",f_top10:"前 10 持有 {0}",y_lp:"LP 锁定 {0}",p_devNow:"开发者卖出和资助钱包：现在打开完整扫描（Helius 密钥）",p_dev:"开发者卖出和其资助的钱包：等 {0} 后打开完整扫描",p_holdNa:"持有人分布：RugCheck 无响应，请打开完整扫描",p_hold:"持有人分布（前 10、开发者、关联钱包）：再等 {0} 核实",p_lp:"LP 锁定和流动性：联合曲线迁移后再核实",p_bundle:"发射捆绑：检查中",holdCheck:"检查持有人：{0}/{1}…",minOnly:"只显示达到最低标准的币",sub:"只显示最好的 Solana 新币：跑路和骗局关键项无红旗。需要更多时间的检查会显示还需等待多久。买入前请打开完整扫描。",age:"发射时间少于",sort:"排序",sScore:"最高评分",sNew:"最新",sVol:"1 小时成交量",sMc:"市值",hide:"隐藏骗局警报",refresh:"刷新",
+ loading:"正在扫描战壕…",checking:"检查发射捆绑：{0}/{1}…",done:"{0} 个币 · 更新于 {1} UTC",none:"目前没有币达到此时段的最低标准。换个筛选或几分钟后刷新。",fail:"数据源没有响应。一分钟后再点刷新。",
+ tooEarly:"太早",radar:"雷达",min:"分",h:"小时",ageV:"{0}前",liq:"流动性",vol:"1 小时量",
+ scamTag:"骗局警报 · {0} 个红旗",full:"完整扫描",copy:"复制 CA",copied:"已复制",
+ f_rc:"RugCheck：{0}",f_lp:"LP 仅锁定 {0}",f_ratio:"流动性仅占市值 {0}",f_honey:"貔貅盘？{0} 次买入，0 次卖出",f_crash:"1 小时内暴跌 {0}",f_bundle:"发射捆绑：{0} 个钱包拿走 {1}",f_bond:"{0} 秒完成联合曲线",
+ y_ratio:"流动性占市值 {0}",y_bundle:"第一个区块有 {0} 个钱包（{1}）",y_drop:"1 小时下跌 {0}",y_curve:"仍在联合曲线上",
+ g_lp:"LP 锁定 {0}",g_ratio:"流动性占市值 {0}",g_clean:"RugCheck 无风险",g_nobundle:"无发射捆绑",
+ n_bundle:"捆绑尚未检查",early:"不到 15 分钟：暂无评分，仅显示警报",
+ foot1:"数据：DexScreener、GeckoTerminal、RugCheck，从你的浏览器实时读取。雷达评分只是快速筛选，可能遗漏。",foot2:"由 $Trader 社区打造",toScan:"Trader Scan"},
+hi:{netT:"जुड़े वॉलेट",top10T:"टॉप 10 होल्डर्स",noTrap:"कोई टैक्स नहीं, कोई ट्रांसफ़र हुक नहीं",keyTitle:"एंटी-रग चेकलिस्ट",rewards:"Pump.fun होल्डर रिवॉर्ड्स (दर और प्राप्तकर्ता): पूरा स्कैन",noLinks:"कोई वेबसाइट या सोशल लिंक नहीं",links:"लिंक: {0}",bots:"बॉट और वॉश ट्रेडिंग: पूरा स्कैन",priceL:"कीमत: 1 घं में {0} · 6 घं में {1}",priceT:"पहले पंप के बाद कीमत",seeFull:"पूरा स्कैन खोलें",devSell:"डेव की बिक्री",helius:"क्लस्टर, स्नाइपर, डेव-फ़ंडेड वॉलेट: पूरा स्कैन (Helius key)",bondOk:"बॉन्डिंग कर्व में {0} लगे",netL:"जुड़े वॉलेट (RugCheck): {0}",devHold:"डेव के पास {0}",biggest:"सबसे बड़ा होल्डर: {0}",top10L:"टॉप 10: {0}",holdersN:"{0} होल्डर्स",liqL:"लिक्विडिटी {0} · MC का {1}",unlock:"LP {0} को अनलॉक",lpL:"LP {0} लॉक",lpWait:"LP लॉक: बॉन्डिंग कर्व पर रहते संभव नहीं (माइग्रेशन के बाद)",hpOk:"बेचना संभव (24 घं में {0} बिक्री)",metaMut:"मेटाडेटा बदला जा सकता है",metaLock:"मेटाडेटा लॉक",hookOn:"ट्रांसफ़र हुक चालू",hookOff:"कोई ट्रांसफ़र हुक नहीं",tax:"टैक्स {0}",tax0:"कोई टैक्स नहीं",frzOn:"फ़्रीज़ चालू: डेव आपका वॉलेट रोक सकता है",frzOff:"फ़्रीज़ रद्द",mintOn:"मिंट चालू: डेव नए टोकन बना सकता है",mintOff:"मिंट रद्द",rcNa:"RugCheck डेटा उपलब्ध नहीं",rcCheck:"RugCheck: {0}/{1}…",notYet:"टोकन की उम्र {0} होने से पहले संभव नहीं — {1} बाकी",d8:"8. Pump.fun होल्डर रिवॉर्ड्स",d7:"7. सोशल",d6:"6. ट्रेडिंग",d5:"5. डेव",d4:"4. जुड़े वॉलेट",d3:"3. होल्डर्स",d2:"2. लिक्विडिटी",d1:"1. कॉन्ट्रैक्ट",dTitle:"पूरे स्कैन का विवरण",p_bundleNa:"लॉन्च बंडल: यहाँ जाँचने के लिए बहुत ट्रेड, पूरा स्कैन देखें",y_holders:"सिर्फ़ {0} होल्डर्स",y_net:"जुड़े वॉलेट के पास {0}",f_net:"जुड़े वॉलेट के पास {0}",f_dev:"डेव के पास {0}",g_top10:"टॉप 10 के पास {0}",y_top10:"टॉप 10 के पास {0}",f_top10:"टॉप 10 के पास {0}",y_lp:"LP {0} लॉक",p_devNow:"डेव की बिक्री और फ़ंडेड वॉलेट: अभी पूरा स्कैन खोलें (Helius key)",p_dev:"डेव की बिक्री और डेव-फ़ंडेड वॉलेट: {0} रुकें, फिर पूरा स्कैन खोलें",p_holdNa:"होल्डर वितरण: RugCheck ने जवाब नहीं दिया, पूरा स्कैन खोलें",p_hold:"होल्डर वितरण (टॉप 10, डेव, जुड़े वॉलेट): जाँच के लिए {0} रुकें",p_lp:"LP लॉक और लिक्विडिटी: बॉन्डिंग कर्व माइग्रेशन के बाद जाँचें",p_bundle:"लॉन्च बंडल: जाँच जारी",holdCheck:"होल्डर्स जाँच: {0}/{1}…",minOnly:"सिर्फ़ न्यूनतम शर्तें पूरी करने वाले कॉइन",sub:"सिर्फ़ सबसे अच्छे नए Solana कॉइन: रग या स्कैम के अहम बिंदुओं पर कोई रेड फ़्लैग नहीं। जिन जाँचों में समय लगता है, वहाँ इंतज़ार का समय दिखता है। कुछ भी खरीदने से पहले पूरा स्कैन खोलें।",age:"लॉन्च हुए इससे कम",sort:"क्रम",sScore:"सबसे अच्छा नोट",sNew:"सबसे नए",sVol:"1 घंटे का वॉल्यूम",sMc:"मार्केट कैप",hide:"स्कैम अलर्ट छुपाएँ",refresh:"रीफ़्रेश",
+ loading:"ट्रेंचेज़ स्कैन हो रहे हैं…",checking:"लॉन्च बंडल जाँच: {0}/{1}…",done:"{0} कॉइन · अपडेट {1} UTC",none:"अभी इस उम्र के लिए कोई कॉइन न्यूनतम शर्त पूरी नहीं करता। दूसरा फ़िल्टर आज़माएँ या कुछ मिनट बाद रीफ़्रेश करें।",fail:"डेटा स्रोतों ने जवाब नहीं दिया। एक मिनट बाद रीफ़्रेश करें।",
+ tooEarly:"बहुत जल्दी",radar:"रडार",min:"मि",h:"घं",ageV:"{0} पहले",liq:"लिक्विडिटी",vol:"1 घं वॉल्यूम",
+ scamTag:"स्कैम अलर्ट · {0} रेड फ़्लैग",full:"पूरा स्कैन",copy:"CA कॉपी करें",copied:"कॉपी हुआ",
+ f_rc:"RugCheck: {0}",f_lp:"LP सिर्फ़ {0} लॉक",f_ratio:"लिक्विडिटी MC का सिर्फ़ {0}",f_honey:"हनीपॉट? {0} खरीद, 0 बिक्री",f_crash:"1 घंटे में {0} गिरावट",f_bundle:"लॉन्च बंडल: {0} वॉलेट ने {1} लिया",f_bond:"{0} सेकंड में बॉन्डिंग कर्व पूरा",
+ y_ratio:"लिक्विडिटी MC का {0}",y_bundle:"पहले ब्लॉक में {0} वॉलेट ({1})",y_drop:"1 घंटे में {0} नीचे",y_curve:"अभी बॉन्डिंग कर्व पर",
+ g_lp:"LP {0} लॉक",g_ratio:"लिक्विडिटी MC का {0}",g_clean:"RugCheck में कोई जोखिम नहीं",g_nobundle:"लॉन्च पर कोई बंडल नहीं",
+ n_bundle:"बंडल अभी जाँचा नहीं गया",early:"15 मिनट से कम: अभी नोट नहीं, सिर्फ़ अलर्ट",
+ foot1:"डेटा: DexScreener, GeckoTerminal, RugCheck, आपके ब्राउज़र से लाइव। रडार नोट एक तेज़ फ़िल्टर है, यह चूक सकता है।",foot2:"$Trader समुदाय द्वारा बनाया गया",toScan:"Trader Scan"}};
+for(const [l,v] of Object.entries({"en": {"g_wash": "Volume 1 h = {0}× the market cap: normal", "f_wash": "Volume 1 h = {0}× the market cap: wash trading (bots trading with themselves)", "y_wash": "Volume 1 h = {0}× the market cap: possible wash trading", "prov": "to confirm", "f_same": "{0} wallets with almost the same amount ({1} of supply)", "g_same": "No group of wallets with the same amount", "f_pump": "Pushed by bots: {0} buys of ~{1} on average ({2})", "g_pump": "No sign of an artificial push", "w_m5": "last 5 min", "w_h1": "last hour", "removedT": "Removed from the Radar", "r_score": "note fell to {0}/10", "r_act": "activity too low", "rechecked": "{0} coins re-checked at {1} UTC · next check in 3 min", "rechecking": "Re-checking the coins on screen…", "compact": "Compact view", "detailed": "Detailed view"}, "fr": {"g_wash": "Volume 1 h = {0}× le market cap : normal", "f_wash": "Volume 1 h = {0}× le market cap : wash trading (des bots qui s'achètent entre eux)", "y_wash": "Volume 1 h = {0}× le market cap : possible wash trading", "prov": "à confirmer", "f_same": "{0} wallets avec presque le même montant ({1} de la supply)", "g_same": "Aucun groupe de wallets au même montant", "f_pump": "Poussé par des bots : {0} achats de ~{1} en moyenne ({2})", "g_pump": "Aucun signe de coin poussé artificiellement", "w_m5": "5 dernières minutes", "w_h1": "dernière heure", "removedT": "Retirés du Radar", "r_score": "note tombée à {0}/10", "r_act": "activité trop faible", "rechecked": "{0} coins re-vérifiés à {1} UTC · prochaine vérification dans 3 min", "rechecking": "Re-vérification des coins affichés…", "compact": "Vue compacte", "detailed": "Vue détaillée"}, "es": {"g_wash": "Volumen 1 h = {0}× el market cap: normal", "f_wash": "Volumen 1 h = {0}× el market cap: wash trading (bots que operan entre sí)", "y_wash": "Volumen 1 h = {0}× el market cap: posible wash trading", "prov": "por confirmar", "f_same": "{0} wallets con casi la misma cantidad ({1} del supply)", "g_same": "Ningún grupo de wallets con la misma cantidad", "f_pump": "Inflada por bots: {0} compras de ~{1} de media ({2})", "g_pump": "Sin señal de inflado artificial", "w_m5": "últimos 5 min", "w_h1": "última hora", "removedT": "Retiradas del Radar", "r_score": "nota bajó a {0}/10", "r_act": "actividad demasiado baja", "rechecked": "{0} monedas revisadas a las {1} UTC · próxima revisión en 3 min", "rechecking": "Revisando de nuevo las monedas en pantalla…", "compact": "Vista compacta", "detailed": "Vista detallada"}, "ar": {"g_wash": "حجم التداول في ساعة = {0}× القيمة السوقية: طبيعي", "f_wash": "حجم التداول في ساعة = {0}× القيمة السوقية: تداول وهمي (بوتات تتداول مع نفسها)", "y_wash": "حجم التداول في ساعة = {0}× القيمة السوقية: احتمال تداول وهمي", "prov": "قيد التأكيد", "f_same": "{0} محافظ بكمية متطابقة تقريبًا ({1} من المعروض)", "g_same": "لا توجد مجموعة محافظ بالكمية نفسها", "f_pump": "مدفوعة بالروبوتات: {0} عملية شراء بمتوسط ~{1} ({2})", "g_pump": "لا مؤشر على دفع مصطنع", "w_m5": "آخر 5 دقائق", "w_h1": "آخر ساعة", "removedT": "أُزيلت من الرادار", "r_score": "انخفضت العلامة إلى {0}/10", "r_act": "نشاط ضعيف جدًا", "rechecked": "تمت إعادة فحص {0} عملة في {1} UTC · الفحص التالي بعد 3 دقائق", "rechecking": "إعادة فحص العملات المعروضة…", "compact": "عرض مختصر", "detailed": "عرض مفصّل"}, "zh": {"g_wash": "1 小时成交量 = 市值的 {0} 倍：正常", "f_wash": "1 小时成交量 = 市值的 {0} 倍：刷量交易（机器人自买自卖）", "y_wash": "1 小时成交量 = 市值的 {0} 倍：可能存在刷量交易", "prov": "待确认", "f_same": "{0} 个钱包持有几乎相同数量（占供应量 {1}）", "g_same": "没有数量相同的钱包组", "f_pump": "机器人拉盘：{0} 笔买入，平均约 {1}（{2}）", "g_pump": "无人为拉盘迹象", "w_m5": "最近 5 分钟", "w_h1": "最近 1 小时", "removedT": "已移出雷达", "r_score": "评分降至 {0}/10", "r_act": "活跃度太低", "rechecked": "{1} UTC 已复查 {0} 个币 · 3 分钟后再次检查", "rechecking": "正在复查屏幕上的币…", "compact": "紧凑视图", "detailed": "详细视图"}, "hi": {"g_wash": "1 घंटे का वॉल्यूम = मार्केट कैप का {0}×: सामान्य", "f_wash": "1 घंटे का वॉल्यूम = मार्केट कैप का {0}×: वॉश ट्रेडिंग (बॉट आपस में ट्रेड कर रहे हैं)", "y_wash": "1 घंटे का वॉल्यूम = मार्केट कैप का {0}×: संभावित वॉश ट्रेडिंग", "prov": "पुष्टि बाकी", "f_same": "{0} वॉलेट में लगभग बराबर मात्रा (सप्लाई का {1})", "g_same": "बराबर मात्रा वाले वॉलेट का कोई समूह नहीं", "f_pump": "बॉट्स से पंप: {0} खरीद, औसतन ~{1} ({2})", "g_pump": "कृत्रिम पंप का कोई संकेत नहीं", "w_m5": "पिछले 5 मिनट", "w_h1": "पिछला घंटा", "removedT": "रडार से हटाए गए", "r_score": "नोट {0}/10 पर गिरा", "r_act": "गतिविधि बहुत कम", "rechecked": "{1} UTC पर {0} कॉइन दोबारा जाँचे · अगली जाँच 3 मिनट में", "rechecking": "स्क्रीन के कॉइन दोबारा जाँच रहे हैं…", "compact": "कॉम्पैक्ट व्यू", "detailed": "विस्तृत व्यू"}}))Object.assign(D[l],v);
+const LANGS=['en','es','fr','ar','zh','hi'];let LANG='en';
+const t=(k,...a)=>String((D[LANG]&&D[LANG][k])??D.en[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]??'');
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>n==null||isNaN(n)?'n/a':'$'+(n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':(+n).toFixed(0));
+const pc=n=>(+n).toFixed(0)+'%';
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const safeImg=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:null;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function get(url,tries=3){for(let i=0;i<tries;i++){try{const r=await fetch(url,{headers:{accept:'application/json'}});if(r.status===429){await sleep(2500*(i+1));continue}if(!r.ok)throw new Error(r.status);return await r.json()}catch(e){if(i===tries-1)throw e;await sleep(800)}}throw new Error('fail')}
+const ageTxt=m=>m<60?Math.max(1,Math.round(m))+' '+t('min'):(m/60).toFixed(1).replace('.0','')+' '+t('h');
+const GT='https://api.geckoterminal.com/api/v2/networks/solana/';
+const BIG=new Set(['So11111111111111111111111111111111111111112','EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v','Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB']);
+
+let COINS=[],MAX=+(store.get('radar-max')||60),busy=false,stamp='';
+
+/* 1) Collect candidate coins from several free feeds */
+async function collect(){
+  const ids=new Set(),gtAge={},gtImg={};
+  const pools=u=>get(u).then(j=>{(j.included||[]).forEach(x=>{const a=(x.id||'').replace(/^solana_/,'');if(a&&safeImg(x.attributes?.image_url))gtImg[a]=x.attributes.image_url});(j.data||[]).forEach(p=>{const id=p.relationships?.base_token?.data?.id||'';const a=id.replace(/^solana_/,'');if(a&&!BIG.has(a)){ids.add(a);const c=Date.parse(p.attributes?.pool_created_at);if(c&&(!gtAge[a]||c<gtAge[a]))gtAge[a]=c;}})}).catch(()=>null);
+  const ds=u=>get(u).then(j=>(Array.isArray(j)?j:[]).forEach(x=>{if(x.chainId==='solana'&&x.tokenAddress&&!BIG.has(x.tokenAddress))ids.add(x.tokenAddress)})).catch(()=>null);
+  await Promise.all([ds('https://api.dexscreener.com/token-profiles/latest/v1'),ds('https://api.dexscreener.com/token-boosts/latest/v1'),ds('https://api.dexscreener.com/token-boosts/top/v1')]);
+  for(const u of [GT+'new_pools?page=1',GT+'new_pools?page=2',GT+'trending_pools?duration=1h&page=1',GT+'trending_pools?duration=1h&page=2',GT+'trending_pools?duration=6h&page=1',GT+'trending_pools?duration=6h&page=2',GT+'trending_pools?duration=6h&page=3']){await pools(u+'&include=base_token');await sleep(300);}
+  /* Gecko new pools: keep only those with some activity, the rest are dust */
+  const list=[...ids],out=[];
+  for(let i=0;i<list.length;i+=30){
+    const j=await get('https://api.dexscreener.com/tokens/v1/solana/'+list.slice(i,i+30).join(',')).catch(()=>null);
+    const by={};(Array.isArray(j)?j:[]).forEach(p=>{if(p.chainId==='solana'&&p.baseToken?.address)(by[p.baseToken.address]=by[p.baseToken.address]||[]).push(p)});
+    for(const [a,ps] of Object.entries(by)){
+      const born=Math.min(...ps.map(p=>p.pairCreatedAt||Infinity),gtAge[a]||Infinity);if(!isFinite(born))continue;
+      const main=[...ps].sort((x,y)=>(y.liquidity?.usd||0)-(x.liquidity?.usd||0))[0];
+      const ordered=ps.filter(p=>p.pairCreatedAt).sort((x,y)=>x.pairCreatedAt-y.pairCreatedAt);
+      const vol=main.volume?.h1||0,tx=(main.txns?.h1?.buys||0)+(main.txns?.h1?.sells||0);
+      if((main.marketCap||main.fdv||0)<3000&&vol<1000)continue;
+      out.push({ca:a,img:safeImg(ps.find(p=>safeImg(p.info?.imageUrl))?.info?.imageUrl)||safeImg(gtImg[a]),name:main.baseToken.name,sym:main.baseToken.symbol,born,main,launch:ordered[0]||main,second:ordered[1]||null,
+        mc:main.marketCap??main.fdv,liq:main.liquidity?.usd??null,vol,tx,ch1:main.priceChange?.h1??null,
+        onCurve:/pumpfun|meteoradbc|launchlab|bonk|moonshot/i.test(main.dexId||'')&&!main.liquidity?.usd,
+        supply:main.priceUsd&&(main.fdv||main.marketCap)?(main.fdv||main.marketCap)/+main.priceUsd:null,rc:undefined,bundle:undefined});
+    }
+    await sleep(200);
+  }
+  return out.filter(c=>Date.now()-c.born<=240*60000);
+}
+
+/* 2) Quick checks: RugCheck summary for every coin, launch bundle for the best ones */
+async function rugcheck(c){
+  try{const f=await get('https://api.rugcheck.xyz/v1/tokens/'+c.ca+'/report',2);
+    const m=[...(f.markets||[])].sort((a,b)=>((b.lp?.quoteUSD||0)+(b.lp?.baseUSD||0))-((a.lp?.quoteUSD||0)+(a.lp?.baseUSD||0)))[0];
+    f.lpLockedPct=m?.lp?.lpLockedPct??null;c.rc=f;c.full=f;return}catch(e){}
+  try{c.rc=await get('https://api.rugcheck.xyz/v1/tokens/'+c.ca+'/report/summary',2)}catch(e){c.rc=null}}
+async function bundle(c){
+  const lp=c.launch;if(!lp?.pairAddress){c.bundle=null;return}
+  try{const j=await get(GT+'pools/'+lp.pairAddress+'/trades',2);
+    const tr=(j.data||[]).map(x=>x.attributes).filter(a=>a&&a.tx_from_address&&a.block_number!=null);
+    if(!tr.length||tr.length>=300){c.bundle=null;return}
+    const first=Math.min(...tr.map(a=>+a.block_number)),ts=Date.parse(tr.find(a=>+a.block_number===first).block_timestamp)/1000;
+    if(!(ts-lp.pairCreatedAt/1000<=20)){c.bundle=null;return}
+    const buys=tr.filter(a=>a.kind==='buy'&&+a.block_number===first),amt=buys.reduce((s,b)=>s+(+b.to_token_amount||0),0);
+    c.bundle={w:new Set(buys.map(a=>a.tx_from_address)).size,pct:c.supply?amt/c.supply*100:0};
+  }catch(e){c.bundle=null}
+}
+
+/* 3) Radar note: Trader Scan rules in light mode (each red flag -2, each warning -1, 2+ red = scam alert).
+   Each check only counts once it means something for the coin's age; the rest is listed as "to verify in …". */
+const HOLD_AT=60,DEV_AT=120;
+const pc1=n=>(+n).toFixed(1)+'%';
+/* Trader Scan V2.1: 5+ wallets within 0.5% of each other's exact amount (pools, lockers and creator excluded) */
+function sameAmt(f){
+  if(!f)return null;const pl=new Set((f.markets||[]).flatMap(m=>[m.pubkey,m.lp?.baseVault,m.lp?.quoteVault]).filter(Boolean)),ka=f.knownAccounts||{},bad=a=>['AMM','LOCKER'].includes(ka[a]?.type);
+  const hl=(f.topHolders||[]).filter(h=>h.owner&&!pl.has(h.owner)&&!pl.has(h.address)&&!bad(h.owner)&&!bad(h.address)&&h.owner!==f.creator)
+    .map(h=>({v:+h.amount>0?+h.amount:+h.pct||0,pct:+h.pct||0})).filter(h=>h.v>0).sort((a,b)=>b.v-a.v);
+  let g=[];for(let i=0;i<hl.length;i++){const x=hl.slice(i).filter(h=>hl[i].v/h.v<=1.005);if(x.length>g.length)g=x;}
+  return g.length>=5?{n:g.length,pct:g.reduce((a,h)=>a+h.pct,0)}:null;}
+/* Trader Scan V2.1: hundreds of tiny buys (average under $10) = artificially pushed */
+function pushed(m){
+  for(const w of ['m5','h1']){const b=+m?.txns?.[w]?.buys||0,n=b+(+m?.txns?.[w]?.sells||0),v=+m?.volume?.[w]||0;if(b>=200&&v>0&&v/n<10)return {b,avg:v/n,w};}
+  return null;}
+const SEP=()=>LANG==='fr'?' : ':': ';
+const dur=m=>{m=Math.max(1,Math.ceil(m));return m<60?m+' '+t('min'):Math.floor(m/60)+' '+t('h')+(m%60?' '+String(m%60).padStart(2,'0'):'')};
+function grade(c){
+  const red=[],warn=[],good=[],todo=[];const ageMin=(Date.now()-c.born)/60000;
+  if(c.full){const f=c.full,mint=f.mintAuthority??f.token?.mintAuthority,frz=f.freezeAuthority??f.token?.freezeAuthority,fee=+(f.transferFee?.pct||0),hook=!!(f.token_extensions?.transferHook);
+    if(mint)red.push(t('mintOn'));if(frz)red.push(t('frzOn'));if(hook)red.push(t('hookOn'));
+    if(fee>10)red.push(t('tax',fee+'%'));else if(fee>=3)warn.push(t('tax',fee+'%'));
+    if(f.tokenMeta?.mutable)warn.push(t('metaMut'));}
+  if(c.rc){(c.rc.risks||[]).filter(r=>r.level==='danger').forEach(r=>red.push(t('f_rc',esc(r.name))));
+    if(!(c.rc.risks||[]).length)good.push(t('g_clean'));
+    const lk=c.rc.lpLockedPct;if(!c.onCurve&&lk!=null){if(lk<50)red.push(t('f_lp',pc(lk)));else if(lk<90)warn.push(t('y_lp',pc(lk)));else good.push(t('g_lp',pc(lk)));}}
+  if(c.onCurve)todo.push(t('p_lp'));
+  else if(c.liq!=null&&c.mc>0){const r=c.liq/c.mc*100;if(r<5)red.push(t('f_ratio',pc(r)));else if(r<10)warn.push(t('y_ratio',pc(r)));else if(r>=30)good.push(t('g_ratio',pc(r)));}
+  const b24=c.main.txns?.h24?.buys||0,s24=c.main.txns?.h24?.sells||0;if(b24>=15&&s24===0)red.push(t('f_honey',b24));
+  if(c.ch1!=null){if(c.ch1<=-80)red.push(t('f_crash',pc(-c.ch1)));else if(c.ch1<=-50)warn.push(t('y_drop',pc(-c.ch1)));}
+  if(c.bundle){if(c.bundle.w>=3&&c.bundle.pct>=10)red.push(t('f_bundle',c.bundle.w,pc(c.bundle.pct)));else if(c.bundle.w>=3)warn.push(t('y_bundle',c.bundle.w,pc(c.bundle.pct)));else good.push(t('g_nobundle'));}
+  else if(c.bundle===undefined)todo.push(t('p_bundle'));
+  else todo.push(t('p_bundleNa'));
+  if(c.second&&/pump/i.test(c.launch.dexId||'')){const d=(c.second.pairCreatedAt-c.launch.pairCreatedAt)/1000;if(d>=0&&d<=120)red.push(t('f_bond',Math.round(d)));}
+  if(c.mc>0&&c.vol>0){const x=c.vol/c.mc,xs=x.toFixed(1);if(x>=8)red.push(t('f_wash',xs));else if(x>=3)warn.push(t('y_wash',xs));}
+  {const sa=sameAmt(c.full);if(sa)red.push(t('f_same',sa.n,pc1(sa.pct)));const pu=pushed(c.main);if(pu)red.push(t('f_pump',pu.b.toLocaleString('en'),'$'+pu.avg.toFixed(2),t('w_'+pu.w)));}
+  /* Holders: only meaningful after ~1 h */
+  if(ageMin<HOLD_AT)todo.push(t('p_hold',dur(HOLD_AT-ageMin)));
+  else if(c.full){const f=c.full,pools=new Set((f.markets||[]).map(m=>m.pubkey)),ka=f.knownAccounts||{};
+    const hs=(f.topHolders||[]).filter(h=>!pools.has(h.owner)&&!['AMM','LOCKER'].includes(ka[h.owner]?.type));
+    const top10=hs.slice(0,10).reduce((a,h)=>a+(h.pct||0),0),sup=+(f.token?.supply)||0,dev=sup?(+f.creatorBalance||0)/sup*100:0;
+    const net=sup?(f.insiderNetworks||[]).reduce((a,x)=>a+(+(x.currentHolding??x.tokenAmount)||0),0)/sup*100:0,n=f.totalHolders;
+    if(top10>=50)red.push(t('f_top10',pc(top10)));else if(top10>=30)warn.push(t('y_top10',pc(top10)));else good.push(t('g_top10',pc(top10)));
+    if(dev>5)red.push(t('f_dev',pc(dev)));
+    if(net>=10)red.push(t('f_net',pc(net)));else if(net>=5)warn.push(t('y_net',pc(net)));
+    if(n!=null&&n<100)warn.push(t('y_holders',n));}
+  else if(c.full===null)todo.push(t('p_holdNa'));
+  /* Dev sales and wallets funded by the dev: need time and the full scan */
+  todo.push(ageMin<DEV_AT?t('p_dev',dur(DEV_AT-ageMin)):t('p_devNow'));
+  const early=ageMin<15;
+  /* Every check still waiting costs 0.5: 10/10 only when everything has really been verified */
+  const score=early?null:Math.max(0,Math.round((10-2*red.length-warn.length-0.5*todo.length)*2)/2);
+  /* Minimum to be shown: no red flag, every check possible at this age done, and real activity */
+  const busyEnough=c.tx>=30||c.vol>=2000;
+  const pass=!red.length&&!!c.full&&c.bundle!==undefined&&busyEnough&&(early||score>=7);
+  return {red,warn,good,todo,score,alert:red.length>=2,early,ageMin,pass};
+}
+
+function keyChecks(c,g){
+  const f=c.full,A=g.ageMin,it=[],W=m=>t('notYet',dur(m),dur(m-A)),sup=+(f?.token?.supply)||0;
+  const mint=f?.mintAuthority??f?.token?.mintAuthority,frz=f?.freezeAuthority??f?.token?.freezeAuthority,fee=+(f?.transferFee?.pct||0),hook=!!(f?.token_extensions?.transferHook);
+  const s24=c.main.txns?.h24?.sells||0,b24=c.main.txns?.h24?.buys||0;
+  it.push(mint?'🔴 '+t('mintOn'):'🟢 '+t('mintOff'));
+  it.push(frz?'🔴 '+t('frzOn'):'🟢 '+t('frzOff'));
+  it.push(b24>=15&&s24===0?'🔴 '+t('f_honey',b24):'🟢 '+t('hpOk',s24));
+  it.push(hook||fee>10?'🔴 '+(hook?t('hookOn'):t('tax',fee+'%')):fee>=3?'🟡 '+t('tax',fee+'%'):'🟢 '+t('noTrap'));
+  if(c.onCurve)it.push('⏳ '+t('lpWait'));else{const lk=c.rc?.lpLockedPct;it.push(lk==null?'⚪ '+t('rcNa'):(lk>=90?'🟢 ':lk>=50?'🟡 ':'🔴 ')+t('lpL',pc(lk)));}
+  if(c.bundle)it.push(c.bundle.w>=3?((c.bundle.pct>=10?'🔴 ':'🟡 ')+t('y_bundle',c.bundle.w,pc(c.bundle.pct))):'🟢 '+t('g_nobundle'));
+  else it.push(c.bundle===undefined?'⏳ '+t('p_bundle'):'⚪ '+t('p_bundleNa'));
+  {const sa=sameAmt(f);it.push(!f?'⚪ '+t('rcNa'):sa?'🔴 '+t('f_same',sa.n,pc1(sa.pct)):'🟢 '+t('g_same'));
+   const pu=pushed(c.main);it.push(pu?'🔴 '+t('f_pump',pu.b.toLocaleString('en'),'$'+pu.avg.toFixed(2),t('w_'+pu.w)):'🟢 '+t('g_pump'));
+   if(c.mc>0&&c.vol>0){const x=c.vol/c.mc,xs=x.toFixed(1);it.push(x>=8?'🔴 '+t('f_wash',xs):x>=3?'🟡 '+t('y_wash',xs):'🟢 '+t('g_wash',xs));}}
+  {const dev=sup?(+f.creatorBalance||0)/sup*100:0;it.push((dev>5?'🔴 ':'🟢 ')+t('devHold',pc(dev)));}
+  if(A<HOLD_AT)it.push('⏳ '+t('top10T')+SEP()+W(HOLD_AT));
+  else{const pools=new Set((f.markets||[]).map(m=>m.pubkey)),ka=f.knownAccounts||{};const hs=(f.topHolders||[]).filter(h=>!pools.has(h.owner)&&!['AMM','LOCKER'].includes(ka[h.owner]?.type));
+    const top10=hs.slice(0,10).reduce((a,h)=>a+(h.pct||0),0);it.push((top10<30?'🟢 ':top10<50?'🟡 ':'🔴 ')+t('top10L',pc(top10)));}
+  {const net=sup?(f.insiderNetworks||[]).reduce((a,x)=>a+(+(x.currentHolding??x.tokenAmount)||0),0)/sup*100:0;
+    it.push(A<HOLD_AT&&net<5?'⏳ '+t('netT')+SEP()+W(HOLD_AT):(net<5?'🟢 ':net<10?'🟡 ':'🔴 ')+t('netL',pc(net)));}
+  it.push(A<DEV_AT?'⏳ '+t('devSell')+SEP()+W(DEV_AT):'🔎 '+t('devSell')+SEP()+t('seeFull'));
+  return '<p class="dh">'+t('keyTitle')+'</p><ul class="flags">'+it.map(i=>'<li>'+i+'</li>').join('')+'</ul>';
+}
+
+function details(c,g){
+  const f=c.full,A=g.ageMin,S=[],sec=(k,items)=>S.push('<p class="dh">'+t(k)+'</p><ul class="flags">'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul>');
+  const W=(min)=>t('notYet',dur(min),dur(min-A));
+  // 1 contract
+  if(f){const mint=f.mintAuthority??f.token?.mintAuthority,frz=f.freezeAuthority??f.token?.freezeAuthority,fee=+(f.transferFee?.pct||0),hook=!!(f.token_extensions?.transferHook);
+    const b24=c.main.txns?.h24?.buys||0,s24=c.main.txns?.h24?.sells||0;
+    sec('d1',[(mint?'🔴 '+t('mintOn'):'🟢 '+t('mintOff')),(frz?'🔴 '+t('frzOn'):'🟢 '+t('frzOff')),(fee?(fee>10?'🔴 ':fee>=3?'🟡 ':'🟢 ')+t('tax',fee+'%'):'🟢 '+t('tax0')),(hook?'🔴 '+t('hookOn'):'🟢 '+t('hookOff')),(f.tokenMeta?.mutable?'🟡 '+t('metaMut'):'🟢 '+t('metaLock')),(b24>=15&&s24===0?'🔴 '+t('f_honey',b24):'🟢 '+t('hpOk',s24))]);}
+  else sec('d1',['⚪ '+t('rcNa')]);
+  // 2 liquidity
+  {const it=[];
+    if(c.onCurve)it.push('⏳ '+t('lpWait'));
+    else{const lk=c.rc?.lpLockedPct;if(lk!=null)it.push((lk>=90?'🟢 ':lk>=50?'🟡 ':'🔴 ')+t('lpL',pc(lk)));else it.push('⚪ '+t('rcNa'));
+      const un=Object.values(f?.lockers||{}).map(l=>{const n=Number(l.unlockDate);return Number.isFinite(n)?(n>1e12?n/1000:n):Date.parse(l.unlockDate)/1000}).filter(d=>d>Date.now()/1000).sort((a,b)=>a-b)[0];
+      if(un)it.push('🔴 '+t('unlock',new Date(un*1000).toISOString().slice(0,10)));
+      if(c.liq!=null&&c.mc>0){const r=c.liq/c.mc*100;it.push((r>=30?'🟢 ':r>=10?'🟡 ':'🔴 ')+t('liqL',usd(c.liq),pc(r)));}}
+    sec('d2',it);}
+  // 3 holders
+  if(A<HOLD_AT)sec('d3',['⏳ '+t('top10T')+SEP()+W(HOLD_AT)]);
+  else if(f){const pools=new Set((f.markets||[]).map(m=>m.pubkey)),ka=f.knownAccounts||{};
+    const hs=(f.topHolders||[]).filter(h=>!pools.has(h.owner)&&!['AMM','LOCKER'].includes(ka[h.owner]?.type));
+    const top10=hs.slice(0,10).reduce((a,h)=>a+(h.pct||0),0),max=hs[0]?.pct||0,sup=+(f.token?.supply)||0,dev=sup?(+f.creatorBalance||0)/sup*100:0,n=f.totalHolders;
+    sec('d3',[(n==null?'⚪ ':n>=500?'🟢 ':'🟡 ')+t('holdersN',n??'?'),(top10<30?'🟢 ':top10<50?'🟡 ':'🔴 ')+t('top10L',pc(top10)),(max<5?'🟢 ':max<10?'🟡 ':'🔴 ')+t('biggest',pc(max)),(dev>5?'🔴 ':'🟢 ')+t('devHold',pc(dev))]);}
+  else sec('d3',['⚪ '+t('rcNa')]);
+  // 4 linked wallets
+  {const it=[];
+    if(f){const sup=+(f.token?.supply)||0,net=sup?(f.insiderNetworks||[]).reduce((a,x)=>a+(+(x.currentHolding??x.tokenAmount)||0),0)/sup*100:0;it.push((net<5?'🟢 ':net<10?'🟡 ':'🔴 ')+t('netL',pc(net)));}
+    if(c.bundle)it.push(c.bundle.w>=3?((c.bundle.pct>=10?'🔴 ':'🟡 ')+t('y_bundle',c.bundle.w,pc(c.bundle.pct))):'🟢 '+t('g_nobundle'));
+    else it.push(c.bundle===undefined?'⏳ '+t('p_bundle'):'⚪ '+t('p_bundleNa'));
+    if(c.second&&/pump/i.test(c.launch.dexId||'')){const d=(c.second.pairCreatedAt-c.launch.pairCreatedAt)/1000;it.push(d>=0&&d<=120?'🔴 '+t('f_bond',Math.round(d)):'🟢 '+t('bondOk',dur(d/60)));}
+    it.push('🔎 '+t('helius'));sec('d4',it);}
+  // 5 dev
+  {const it=[];if(f){const sup=+(f.token?.supply)||0,dev=sup?(+f.creatorBalance||0)/sup*100:0;it.push((dev>5?'🔴 ':'🟢 ')+t('devHold',pc(dev)));}
+    it.push(A<DEV_AT?'⏳ '+t('devSell')+SEP()+W(DEV_AT):'🔎 '+t('devSell')+SEP()+t('seeFull'));sec('d5',it);}
+  // 6 trading
+  {const it=[];if(A<HOLD_AT)it.push('⏳ '+t('priceT')+SEP()+W(HOLD_AT));
+    else{const h1=c.main.priceChange?.h1,h6=c.main.priceChange?.h6;it.push(((h6??h1)<=-80?'🔴 ':(h6??h1)<=-50?'🟡 ':'ℹ️ ')+t('priceL',h1!=null?(h1>0?'+':'')+pc(h1):'?',h6!=null?(h6>0?'+':'')+pc(h6):'?'));}
+    it.push('🔎 '+t('bots'));sec('d6',it);}
+  // 7 social
+  {const i=c.main.info||{},links=[...(i.websites||[]).map(w=>w.label||'Site'),...(i.socials||[]).map(x=>x.type)].filter(Boolean);
+    sec('d7',[links.length?'🟢 '+t('links',esc(links.join(', '))):'🟡 '+t('noLinks')]);}
+  // 8 holder rewards
+  if(/pump$/.test(c.ca))sec('d8',['🔎 '+t('rewards')]);
+  return '<details class="det"><summary>'+t('dTitle')+'</summary>'+S.join('')+'</details>';
+}
+
+let COMPACT=false,REMOVED=[];
+function shownList(){
+  let L=COINS.map(c=>({c,g:grade(c)})).filter(x=>x.g.ageMin<=MAX&&x.g.pass);
+  const s=$('#sort').value;
+  L.sort((a,b)=>s==='new'?b.c.born-a.c.born:s==='vol'?b.c.vol-a.c.vol:s==='mc'?(b.c.mc||0)-(a.c.mc||0):((b.g.score??-1)-(a.g.score??-1))||b.c.vol-a.c.vol);
+  return L.slice(0,10);
+}
+function goneHtml(){
+  if(!REMOVED.length)return '';
+  return '<div class="gone"><h2>'+t('removedT')+'</h2><ul class="flags">'+REMOVED.slice(0,10).map(r=>'<li>❌ <b dir="ltr">$'+esc(r.sym)+'</b> — '+esc(r.why())+' · '+t('ageV',dur((Date.now()-r.at)/60000))+'</li>').join('')+'</ul></div>';
+}
+function render(){
+  const out=$('#out');if(!COINS.length){out.innerHTML=busy?goneHtml():'<p class="empty">'+t('none')+'</p>'+goneHtml();return}
+  const L=shownList();
+  if(!L.length){out.innerHTML='<p class="empty">'+t('none')+'</p>'+goneHtml();return}
+  out.innerHTML=L.map(({c,g})=>{
+    const cls=g.alert?'b-r':g.score==null?'b-n':g.score>=7?'b-g':g.score>=4?'b-a':'b-r';
+    const badge=g.early?'<div class="badge b-n"><small>'+t('tooEarly')+'</small></div>':'<div class="badge '+cls+'">'+g.score+'<small>/10 '+(g.todo.length?t('prov'):t('radar'))+'</small></div>';
+    const items=[...g.red.map(x=>'🔴 '+x),...g.warn.map(x=>'🟡 '+x),...(g.early?[]:g.good.map(x=>'🟢 '+x))];
+    if(g.early)items.push('ℹ️ '+t('early'));
+    g.todo.forEach(x=>items.push('⏳ '+x));
+    const img=c.img?'<img class="coin" src="'+esc(c.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'';
+    if(COMPACT){const mcls=g.early?'b-n':cls;
+      return '<details class="cc"><summary>'+img+'<span class="nm">'+esc(c.name)+' <span class="sym" dir="ltr" style="color:var(--green)">$'+esc(c.sym)+'</span><small>'+t('ageV',dur(g.ageMin))+' · MC <span dir="ltr">'+usd(c.mc)+'</span></small></span>'+
+        '<span class="mini '+mcls+'">'+(g.early?'<small>'+t('tooEarly')+'</small>':g.score+'<small>/10</small>')+'</span></summary><div class="in">'+
+        '<div class="meta">'+t('liq')+' <b dir="ltr">'+usd(c.liq)+'</b> · '+t('vol')+' <b dir="ltr">'+usd(c.vol)+'</b>'+(c.ch1!=null?' · 1 h <b dir="ltr">'+(c.ch1>0?'+':'')+pc(c.ch1)+'</b>':'')+'</div>'+
+        keyChecks(c,g)+details(c,g)+'<div class="ca" dir="ltr">'+esc(c.ca)+'</div>'+
+        '<div class="acts" style="margin-top:8px"><a class="go" href="scan.html?ca='+encodeURIComponent(c.ca)+'&lang='+LANG+'">'+t('full')+'</a><a href="https://dexscreener.com/solana/'+encodeURIComponent(c.ca)+'" target="_blank" rel="noopener">DexScreener</a><button data-ca="'+esc(c.ca)+'">'+t('copy')+'</button></div></div></details>';}
+    return '<div class="card'+(g.alert?' alert':'')+'">'+badge+'<div>'+(g.alert?'<span class="scam">'+t('scamTag',g.red.length)+'</span>':'')+
+      '<div class="name">'+(c.img?'<img class="coin" src="'+esc(c.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span>'+esc(c.name)+' <span class="sym" dir="ltr">$'+esc(c.sym)+'</span></span></div>'+
+      '<div class="meta">'+t('ageV',dur(g.ageMin))+' · MC <b dir="ltr">'+usd(c.mc)+'</b> · '+t('liq')+' <b dir="ltr">'+usd(c.liq)+'</b> · '+t('vol')+' <b dir="ltr">'+usd(c.vol)+'</b>'+(c.ch1!=null?' · 1 h <b dir="ltr">'+(c.ch1>0?'+':'')+pc(c.ch1)+'</b>':'')+'</div>'+
+      keyChecks(c,g)+details(c,g)+'<div class="ca" dir="ltr">'+esc(c.ca)+'</div>'+
+      '<div class="acts" style="margin-top:8px"><a class="go" href="scan.html?ca='+encodeURIComponent(c.ca)+'&lang='+LANG+'">'+t('full')+'</a><a href="https://dexscreener.com/solana/'+encodeURIComponent(c.ca)+'" target="_blank" rel="noopener">DexScreener</a><button data-ca="'+esc(c.ca)+'">'+t('copy')+'</button></div></div></div>';
+  }).join('')+goneHtml();
+  out.querySelectorAll('button[data-ca]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.ca).then(()=>{b.textContent=t('copied');setTimeout(()=>b.textContent=t('copy'),1500)}).catch(()=>{}));
+}
+let statusFn=null;const say=fn=>{statusFn=fn;$('#st').textContent=fn?fn():''};
+
+async function run(auto){
+  if(busy)return;busy=true;$('#ref').disabled=true;const OLD=new Map(COINS.map(c=>[c.ca,c]));if(!auto){COINS=[];render();}say(()=>t('loading'));
+  try{
+    const list=await collect();
+    list.sort((a,b)=>b.vol-a.vol);for(let i=0;i<list.length;i+=4){say(()=>t('rcCheck',Math.min(i+4,list.length),list.length));await Promise.all(list.slice(i,i+4).map(rugcheck));}
+    list.forEach(c=>{const o=OLD.get(c.ca);if(o&&o.bundle!==undefined)c.bundle=o.bundle;});
+    COINS=list;stamp=new Date().toISOString().slice(11,16);render();
+    /* Launch bundle: one GeckoTerminal call per coin, so only for coins with no red flag yet, slowly */
+    const q=list.filter(c=>c.bundle===undefined&&c.rc!==null&&!grade(c).red.length).sort((a,b)=>b.born-a.born).slice(0,25);
+    for(let i=0;i<q.length;i++){say(()=>t('checking',i+1,q.length));await bundle(q[i]);render();await sleep(2100);}
+    list.filter(c=>c.bundle===undefined&&!q.includes(c)).forEach(c=>c.bundle=undefined);
+    /* Holders: full RugCheck report, only for clean coins older than 1 h */
+    const r=list.filter(c=>c.full===undefined&&(Date.now()-c.born)/60000>=HOLD_AT&&!grade(c).red.length);
+    for(let i=0;i<r.length;i++){say(()=>t('holdCheck',i+1,r.length));try{r[i].full=await get('https://api.rugcheck.xyz/v1/tokens/'+r[i].ca+'/report',2)}catch(e){r[i].full=null}render();await sleep(400);}
+    say(()=>t('done',COINS.length,stamp));
+  }catch(e){say(()=>t('fail'))}
+  busy=false;$('#ref').disabled=false;render();
+}
+
+/* Every 3 min: re-read market data and RugCheck for the coins on screen; a coin that no longer passes is removed with its reason */
+async function recheck(){
+  if(busy||!COINS.length)return;const before=shownList();if(!before.length)return;
+  busy=true;say(()=>t('rechecking'));
+  try{
+    const j=await get('https://api.dexscreener.com/tokens/v1/solana/'+before.map(x=>x.c.ca).join(',')).catch(()=>null);
+    const by={};(Array.isArray(j)?j:[]).forEach(p=>{if(p.chainId==='solana'&&p.baseToken?.address)(by[p.baseToken.address]=by[p.baseToken.address]||[]).push(p)});
+    for(const {c} of before){const ps=by[c.ca];
+      if(ps&&ps.length){const m=[...ps].sort((x,y)=>(y.liquidity?.usd||0)-(x.liquidity?.usd||0))[0];
+        c.main=m;c.mc=m.marketCap??m.fdv;c.liq=m.liquidity?.usd??null;c.vol=m.volume?.h1||0;c.tx=(m.txns?.h1?.buys||0)+(m.txns?.h1?.sells||0);c.ch1=m.priceChange?.h1??null;
+        c.onCurve=/pumpfun|meteoradbc|launchlab|bonk|moonshot/i.test(m.dexId||'')&&!m.liquidity?.usd;}
+      const keep=c.full;await rugcheck(c);if(!c.full)c.full=keep;await sleep(300);}
+    for(const {c} of before){const g=grade(c);if(g.pass||g.ageMin>MAX)continue;
+      const red=g.red[0],sc=g.score,act=!(c.tx>=30||c.vol>=2000);
+      REMOVED=REMOVED.filter(r=>r.ca!==c.ca);
+      REMOVED.unshift({ca:c.ca,sym:c.sym,at:Date.now(),why:()=>{const g2=grade(c);return g2.red[0]||(g2.score!=null&&g2.score<7?t('r_score',g2.score):t('r_act'))}});}
+    REMOVED=REMOVED.slice(0,10);
+    const st=new Date().toISOString().slice(11,16),n=before.length;say(()=>t('rechecked',n,st));
+  }catch(e){}
+  busy=false;render();
+}
+function setCompact(v){COMPACT=v;store.set('radar-compact',v?'1':'0');const b=$('#cmp');b.textContent=t(v?'detailed':'compact');b.setAttribute('aria-pressed',String(v));render();}
+function setLang(l){
+  if(!LANGS.includes(l))l='en';LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+  $('#lang').value=l;$('#toScanTab').href='scan.html?lang='+l;
+  store.set('trader-lang',l);$('#cmp').textContent=t(COMPACT?'detailed':'compact');if(statusFn)$('#st').textContent=statusFn();render();
+}
+function setMax(m){MAX=m;store.set('radar-max',String(m));document.querySelectorAll('#ages .chip').forEach(b=>b.classList.toggle('on',+b.dataset.max===m));render();}
+$('#lang').onchange=e=>setLang(e.target.value);
+document.querySelectorAll('#ages .chip').forEach(b=>b.onclick=()=>setMax(+b.dataset.max));
+$('#sort').onchange=render;$('#ref').onclick=()=>run();
+const P=new URLSearchParams(location.search);
+/* Language: link ?lang= first, then the visitor's saved choice, then the phone/computer language if it is one of the 6, otherwise English */
+const devLang=(navigator.languages||[navigator.language||'en']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS.includes(x))||'en';
+setLang(P.get('lang')||store.get('trader-lang')||devLang);
+setMax([10,60,120,180,240].includes(+P.get('age'))?+P.get('age'):[10,60,120,180,240].includes(MAX)?MAX:60);
+{const sv=store.get('radar-compact');setCompact(sv?sv==='1':matchMedia('(max-width:600px)').matches);}
+$('#cmp').onclick=()=>setCompact(!COMPACT);
+/* Side videos: loaded only on wide screens (no download on phones), muted, looping, paused if the visitor prefers less motion */
+{const mq=matchMedia('(min-width:1300px)'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const load=()=>{if(!mq.matches||still)return;document.querySelectorAll('.side[data-src]').forEach(a=>{if(a.querySelector('video'))return;const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=a.dataset.src;a.appendChild(v);v.play&&v.play().catch(()=>{});});};
+ load();mq.addEventListener&&mq.addEventListener('change',load);}
+run();
+setInterval(()=>{if(!document.hidden)recheck()},180000);
+setInterval(()=>{if(!document.hidden&&!busy)run(true)},900000);
+</script>
+</body>
+</html>
