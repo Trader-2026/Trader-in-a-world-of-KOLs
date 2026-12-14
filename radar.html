@@ -428,7 +428,7 @@ function render(){
   const L=shownList();
   if(!L.length){out.innerHTML='<p class="empty">'+t('none')+'</p>'+goneHtml();return}
   out.innerHTML=L.map(({c,g})=>{
-    const cls=g.alert?'b-r':g.score==null?'b-n':g.score>=7?'b-g':g.score>=4?'b-a':'b-r';
+    const cls=g.alert?'b-r':g.score==null?'b-n':g.score>=7?'b-g':g.score>=5?'b-a':'b-r';
     const badge=g.early?'<div class="badge b-n"><small>'+t('tooEarly')+'</small></div>':'<div class="badge '+cls+'">'+g.score+'<small>/10 '+(g.todo.length?t('prov'):t('radar'))+'</small></div>';
     const items=[...g.red.map(x=>'🔴 '+x),...g.warn.map(x=>'🟡 '+x),...(g.early?[]:g.good.map(x=>'🟢 '+x))];
     if(g.early)items.push('ℹ️ '+t('early'));
