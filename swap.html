@@ -62,6 +62,17 @@ html[dir=rtl] .br select{background-position:left 14px center;padding:0 14px 0 3
 .st.ok{color:#5FD38D}.st.err{color:#ff8a7a}
 .wl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:var(--mute)}
 .wl button{background:none;border:0;color:var(--gold);font:700 13px Inter,sans-serif;cursor:pointer;min-height:32px}
+.wm{position:fixed;inset:0;z-index:100;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}
+.wm[hidden]{display:none}
+.wmc{width:100%;max-width:400px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:20px;max-height:90vh;overflow:auto}
+.wmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:800;font-size:18px}
+.wmh button{background:none;border:0;color:var(--mute);font-size:24px;cursor:pointer;min-width:44px;min-height:44px}
+.wl2{display:grid;gap:8px}
+.wl2 button,.wl2 a{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;text-align:start}
+.wl2 button:hover,.wl2 a:hover{border-color:var(--gold)}
+.wl2 img{width:32px;height:32px;border-radius:8px;flex:none}
+.wl2 .ph{width:32px;height:32px;border-radius:8px;background:#ffffff14;flex:none;display:flex;align-items:center;justify-content:center}
+.wmp{color:var(--mute);font-size:14px;margin:4px 0 12px}
 .pw{text-align:center;font-size:12px;color:#6d6453;margin-top:10px}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--mute);font-size:13px;text-align:center}
 </style>
@@ -98,9 +109,14 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--m
 <div class="br"><select id="tout" aria-label="Token you receive"></select><output id="out">0</output></div></div>
 <button type="button" class="go" id="go" data-i="connect">Connect wallet</button>
 <div class="st" id="st" role="status" aria-live="polite"></div>
-<div class="pw" data-i="powered">Powered by Jupiter · works with Phantom, Solflare and Backpack</div>
+<div class="pw" data-i="powered">Powered by Jupiter · works with Phantom, Solflare, Backpack, MetaMask and more</div>
 </div>
 </div></section>
+<div class="wm" id="wm" hidden role="dialog" aria-modal="true" aria-labelledby="wmt"><div class="wmc">
+<div class="wmh"><span id="wmt" data-i="choose">Choose a wallet</span><button type="button" id="wmx" aria-label="Close">×</button></div>
+<div class="wl2" id="wlist"></div>
+<div id="wdeep" hidden><p class="wmp" data-i="openin">No wallet found in this browser. Open this page in your wallet app:</p><div class="wl2" id="dlist"></div></div>
+</div></div>
 
 <footer data-i="disc">$Trader is a community memecoin. Nothing here is financial advice and nobody here will ever tell you to buy. Crypto is risky: only use money you can afford to lose. 18+. DYOR · NFA</footer>
 
@@ -113,7 +129,7 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--m
    Optional: paste a free API key from Jupiter's developer portal in API_KEY for higher limits. */
 const REFERRAL_ACCOUNT = "";
 const FEE_BPS = 100;
-const API_KEY = "jup_pub_006eea287e9be77980a51fe6b460fc783b4c85d5d5f7d1e26be1a6c0d2a336a6";
+const API_KEY = "";
 const API = "https://api.jup.ag/swap/v2";
 const TRADER = "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump";
 const TOKENS = [
@@ -123,12 +139,12 @@ const TOKENS = [
  {s:"USDT", m:"Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", d:6}
 ];
 const T={
-en:{back:"← Home",follow:"Follow on X",kick:"Trader Swap",sell:"You sell",buy:"You receive",connect:"Connect wallet",swap:"Swap",nowallet:"Wallet not connected",disconnect:"Disconnect",nophantom:"No Solana wallet found. Install Phantom, Solflare or Backpack, or open this page in your wallet's browser.",quoting:"Finding the best price…",noroute:"No route for this amount. Try another amount.",sign:"Confirm the swap in your wallet…",sending:"Sending the transaction…",done:"Swap done ✓ View on Solscan",sfail:"The swap failed: ",cancel:"Cancelled in the wallet.",same:"Pick two different tokens.",enter:"Enter an amount",powered:"Powered by Jupiter · works with Phantom, Solflare and Backpack",limit:"Too many requests, wait a few seconds and try again.",h1a:"Swap $Trader",h1b:"in every direction",lead:"Connect your wallet and swap between $Trader, SOL, USDC and USDT, in any direction, without leaving the site.",p1:"Powered by Jupiter: best price across 50+ Solana DEXes.",p2:"Your funds never touch this site: you sign every transaction in your own wallet.",p3:"Always check the CA before you buy. The real $Trader is below.",copy:"Copy",copied:"Copied ✓",loading:"Loading Jupiter…",fail:"The swap could not load. Refresh the page, or use jup.ag directly.",disc:"$Trader is a community memecoin. Nothing here is financial advice and nobody here will ever tell you to buy. Crypto is risky: only use money you can afford to lose. 18+. DYOR · NFA"},
-fr:{back:"← Accueil",follow:"Suivre sur X",kick:"Trader Swap",sell:"Tu vends",buy:"Tu reçois",connect:"Connecter le wallet",swap:"Swap",nowallet:"Wallet non connecté",disconnect:"Déconnecter",nophantom:"Aucun wallet Solana trouvé. Installe Phantom, Solflare ou Backpack, ou ouvre cette page dans le navigateur de ton wallet.",quoting:"Recherche du meilleur prix…",noroute:"Pas de route pour ce montant. Essaie un autre montant.",sign:"Confirme le swap dans ton wallet…",sending:"Envoi de la transaction…",done:"Swap effectué ✓ Voir sur Solscan",sfail:"Le swap a échoué : ",cancel:"Annulé dans le wallet.",same:"Choisis deux tokens différents.",enter:"Entre un montant",powered:"Propulsé par Jupiter · marche avec Phantom, Solflare et Backpack",limit:"Trop de demandes, attends quelques secondes et réessaie.",h1a:"Swappe $Trader",h1b:"dans tous les sens",lead:"Connecte ton wallet et échange entre $Trader, SOL, USDC et USDT, dans tous les sens, sans quitter le site.",p1:"Propulsé par Jupiter : le meilleur prix sur plus de 50 DEX Solana.",p2:"Tes fonds ne passent jamais par ce site : tu signes chaque transaction dans ton propre wallet.",p3:"Vérifie toujours le CA avant d'acheter. Le vrai $Trader est juste en dessous.",copy:"Copier",copied:"Copié ✓",loading:"Chargement de Jupiter…",fail:"Le swap n'a pas pu se charger. Recharge la page, ou utilise directement jup.ag.",disc:"$Trader est un memecoin communautaire. Rien ici n'est un conseil financier et personne ici ne vous dira jamais d'acheter. La crypto est risquée : n'utilisez que de l'argent que vous pouvez vous permettre de perdre. 18+. DYOR · NFA"},
-es:{back:"← Inicio",follow:"Seguir en X",kick:"Trader Swap",sell:"Vendes",buy:"Recibes",connect:"Conectar wallet",swap:"Swap",nowallet:"Wallet no conectada",disconnect:"Desconectar",nophantom:"No se encontró ninguna wallet de Solana. Instala Phantom, Solflare o Backpack, o abre esta página en el navegador de tu wallet.",quoting:"Buscando el mejor precio…",noroute:"No hay ruta para esta cantidad. Prueba otra cantidad.",sign:"Confirma el swap en tu wallet…",sending:"Enviando la transacción…",done:"Swap hecho ✓ Ver en Solscan",sfail:"El swap falló: ",cancel:"Cancelado en la wallet.",same:"Elige dos tokens distintos.",enter:"Introduce una cantidad",powered:"Con Jupiter · funciona con Phantom, Solflare y Backpack",limit:"Demasiadas solicitudes, espera unos segundos y vuelve a intentarlo.",h1a:"Cambia $Trader",h1b:"en todas direcciones",lead:"Conecta tu wallet e intercambia entre $Trader, SOL, USDC y USDT, en cualquier dirección, sin salir de la web.",p1:"Con Jupiter: el mejor precio en más de 50 DEX de Solana.",p2:"Tus fondos nunca pasan por esta web: firmas cada transacción en tu propia wallet.",p3:"Revisa siempre el CA antes de comprar. El $Trader real está abajo.",copy:"Copiar",copied:"Copiado ✓",loading:"Cargando Jupiter…",fail:"El swap no se pudo cargar. Recarga la página o usa jup.ag directamente.",disc:"$Trader es un memecoin comunitario. Nada aquí es asesoramiento financiero y nadie aquí te dirá nunca que compres. Las cripto son arriesgadas: usa solo dinero que puedas permitirte perder. +18. DYOR · NFA"},
-ar:{back:"→ الرئيسية",follow:"تابع على X",kick:"Trader Swap",sell:"تبيع",buy:"تستلم",connect:"ربط المحفظة",swap:"تبديل",nowallet:"المحفظة غير مربوطة",disconnect:"قطع الاتصال",nophantom:"لم يتم العثور على محفظة سولانا. ثبّت Phantom أو Solflare أو Backpack، أو افتح هذه الصفحة من متصفح محفظتك.",quoting:"جارٍ البحث عن أفضل سعر…",noroute:"لا يوجد مسار لهذا المبلغ. جرّب مبلغًا آخر.",sign:"أكّد التبديل في محفظتك…",sending:"جارٍ إرسال المعاملة…",done:"تم التبديل ✓ عرض على Solscan",sfail:"فشل التبديل: ",cancel:"أُلغي في المحفظة.",same:"اختر توكنين مختلفين.",enter:"أدخل مبلغًا",powered:"بدعم من Jupiter · يعمل مع Phantom وSolflare وBackpack",limit:"طلبات كثيرة، انتظر بضع ثوانٍ وحاول مجددًا.",h1a:"بدّل ‎$Trader‎",h1b:"في كل الاتجاهات",lead:"اربط محفظتك وبدّل بين ‎$Trader‎ وSOL وUSDC وUSDT، في أي اتجاه، دون مغادرة الموقع.",p1:"بدعم من Jupiter: أفضل سعر عبر أكثر من 50 منصة تداول لامركزية على سولانا.",p2:"أموالك لا تمر أبدًا عبر هذا الموقع: أنت توقّع كل معاملة في محفظتك.",p3:"تحقّق دائمًا من عنوان العقد CA قبل الشراء. عنوان ‎$Trader‎ الحقيقي في الأسفل.",copy:"نسخ",copied:"تم النسخ ✓",loading:"جارٍ تحميل Jupiter…",fail:"تعذّر تحميل أداة التبديل. أعد تحميل الصفحة، أو استخدم jup.ag مباشرة.",disc:"‎$Trader‎ عملة ميم مجتمعية. لا شيء هنا نصيحة مالية ولن يطلب منك أحد هنا الشراء أبدًا. العملات الرقمية محفوفة بالمخاطر: استخدم فقط مالًا يمكنك تحمّل خسارته. +18. DYOR · NFA"},
-zh:{back:"← 首页",follow:"在 X 上关注",kick:"Trader Swap",sell:"你卖出",buy:"你收到",connect:"连接钱包",swap:"兑换",nowallet:"钱包未连接",disconnect:"断开连接",nophantom:"未找到 Solana 钱包。请安装 Phantom、Solflare 或 Backpack，或在钱包内置浏览器中打开本页。",quoting:"正在寻找最优价格…",noroute:"该数量没有可用路由，请换一个数量。",sign:"请在钱包中确认兑换…",sending:"正在发送交易…",done:"兑换完成 ✓ 在 Solscan 查看",sfail:"兑换失败：",cancel:"已在钱包中取消。",same:"请选择两个不同的代币。",enter:"输入数量",powered:"由 Jupiter 驱动 · 支持 Phantom、Solflare 和 Backpack",limit:"请求过多，请稍等几秒再试。",h1a:"兑换 $Trader",h1b:"任意方向",lead:"连接钱包，无需离开本站即可在 $Trader、SOL、USDC 和 USDT 之间任意方向兑换。",p1:"由 Jupiter 驱动：在 50 多个 Solana DEX 中找到最优价格。",p2:"你的资金从不经过本站：每笔交易都在你自己的钱包中签名。",p3:"购买前务必核对合约地址（CA）。真正的 $Trader 在下方。",copy:"复制",copied:"已复制 ✓",loading:"正在加载 Jupiter…",fail:"兑换组件加载失败。请刷新页面，或直接使用 jup.ag。",disc:"$Trader 是社区 meme 币。这里的任何内容都不构成财务建议，这里也不会有人叫你买入。加密货币有风险：只用你能承受损失的钱。18+。DYOR · NFA"},
-hi:{back:"← होम",follow:"X पर फ़ॉलो करें",kick:"Trader Swap",sell:"आप बेचते हैं",buy:"आपको मिलेगा",connect:"वॉलेट कनेक्ट करें",swap:"स्वैप",nowallet:"वॉलेट कनेक्ट नहीं है",disconnect:"डिस्कनेक्ट",nophantom:"कोई Solana वॉलेट नहीं मिला। Phantom, Solflare या Backpack इंस्टॉल करें, या यह पेज अपने वॉलेट के ब्राउज़र में खोलें।",quoting:"सबसे अच्छी कीमत खोजी जा रही है…",noroute:"इस राशि के लिए कोई रूट नहीं है। दूसरी राशि आज़माएँ।",sign:"अपने वॉलेट में स्वैप की पुष्टि करें…",sending:"ट्रांज़ैक्शन भेजा जा रहा है…",done:"स्वैप हो गया ✓ Solscan पर देखें",sfail:"स्वैप विफल रहा: ",cancel:"वॉलेट में रद्द किया गया।",same:"दो अलग टोकन चुनें।",enter:"राशि दर्ज करें",powered:"Jupiter द्वारा संचालित · Phantom, Solflare और Backpack के साथ काम करता है",limit:"बहुत सारे अनुरोध, कुछ सेकंड रुककर फिर कोशिश करें।",h1a:"$Trader स्वैप करें",h1b:"हर दिशा में",lead:"अपना वॉलेट कनेक्ट करें और साइट छोड़े बिना $Trader, SOL, USDC और USDT के बीच किसी भी दिशा में स्वैप करें।",p1:"Jupiter द्वारा संचालित: 50+ Solana DEX में सबसे अच्छी कीमत।",p2:"आपके फ़ंड कभी इस साइट से नहीं गुज़रते: हर ट्रांज़ैक्शन आप अपने वॉलेट में साइन करते हैं।",p3:"खरीदने से पहले हमेशा CA जांचें। असली $Trader नीचे है।",copy:"कॉपी",copied:"कॉपी हो गया ✓",loading:"Jupiter लोड हो रहा है…",fail:"स्वैप लोड नहीं हो सका। पेज रीफ़्रेश करें, या सीधे jup.ag इस्तेमाल करें।",disc:"$Trader एक कम्युनिटी मीमकॉइन है। यहाँ कुछ भी वित्तीय सलाह नहीं है और यहाँ कोई भी आपको खरीदने के लिए नहीं कहेगा। क्रिप्टो जोखिम भरा है: केवल उतना पैसा लगाएँ जिसे खोने का जोखिम आप उठा सकें। 18+। DYOR · NFA"}
+en:{back:"← Home",follow:"Follow on X",kick:"Trader Swap",openin2:"Open in {0}",openin:"No wallet found in this browser. Open this page in your wallet app:",choose:"Choose a wallet",sell:"You sell",buy:"You receive",connect:"Connect wallet",swap:"Swap",nowallet:"Wallet not connected",disconnect:"Disconnect",nophantom:"No Solana wallet found. Install Phantom, Solflare, Backpack or MetaMask, or open this page in your wallet app.",quoting:"Finding the best price…",noroute:"No route for this amount. Try another amount.",sign:"Confirm the swap in your wallet…",sending:"Sending the transaction…",done:"Swap done ✓ View on Solscan",sfail:"The swap failed: ",cancel:"Cancelled in the wallet.",same:"Pick two different tokens.",enter:"Enter an amount",powered:"Powered by Jupiter · works with Phantom, Solflare, Backpack, MetaMask and more",limit:"Too many requests, wait a few seconds and try again.",h1a:"Swap $Trader",h1b:"in every direction",lead:"Connect your wallet and swap between $Trader, SOL, USDC and USDT, in any direction, without leaving the site.",p1:"Powered by Jupiter: best price across 50+ Solana DEXes.",p2:"Your funds never touch this site: you sign every transaction in your own wallet.",p3:"Always check the CA before you buy. The real $Trader is below.",copy:"Copy",copied:"Copied ✓",loading:"Loading Jupiter…",fail:"The swap could not load. Refresh the page, or use jup.ag directly.",disc:"$Trader is a community memecoin. Nothing here is financial advice and nobody here will ever tell you to buy. Crypto is risky: only use money you can afford to lose. 18+. DYOR · NFA"},
+fr:{back:"← Accueil",follow:"Suivre sur X",kick:"Trader Swap",openin2:"Ouvrir dans {0}",openin:"Aucun wallet trouvé dans ce navigateur. Ouvre cette page dans l'app de ton wallet :",choose:"Choisis un wallet",sell:"Tu vends",buy:"Tu reçois",connect:"Connecter le wallet",swap:"Swap",nowallet:"Wallet non connecté",disconnect:"Déconnecter",nophantom:"Aucun wallet Solana trouvé. Installe Phantom, Solflare, Backpack ou MetaMask, ou ouvre cette page dans l'app de ton wallet.",quoting:"Recherche du meilleur prix…",noroute:"Pas de route pour ce montant. Essaie un autre montant.",sign:"Confirme le swap dans ton wallet…",sending:"Envoi de la transaction…",done:"Swap effectué ✓ Voir sur Solscan",sfail:"Le swap a échoué : ",cancel:"Annulé dans le wallet.",same:"Choisis deux tokens différents.",enter:"Entre un montant",powered:"Propulsé par Jupiter · marche avec Phantom, Solflare, Backpack, MetaMask et plus",limit:"Trop de demandes, attends quelques secondes et réessaie.",h1a:"Swappe $Trader",h1b:"dans tous les sens",lead:"Connecte ton wallet et échange entre $Trader, SOL, USDC et USDT, dans tous les sens, sans quitter le site.",p1:"Propulsé par Jupiter : le meilleur prix sur plus de 50 DEX Solana.",p2:"Tes fonds ne passent jamais par ce site : tu signes chaque transaction dans ton propre wallet.",p3:"Vérifie toujours le CA avant d'acheter. Le vrai $Trader est juste en dessous.",copy:"Copier",copied:"Copié ✓",loading:"Chargement de Jupiter…",fail:"Le swap n'a pas pu se charger. Recharge la page, ou utilise directement jup.ag.",disc:"$Trader est un memecoin communautaire. Rien ici n'est un conseil financier et personne ici ne vous dira jamais d'acheter. La crypto est risquée : n'utilisez que de l'argent que vous pouvez vous permettre de perdre. 18+. DYOR · NFA"},
+es:{back:"← Inicio",follow:"Seguir en X",kick:"Trader Swap",openin2:"Abrir en {0}",openin:"No se encontró ninguna wallet en este navegador. Abre esta página en la app de tu wallet:",choose:"Elige una wallet",sell:"Vendes",buy:"Recibes",connect:"Conectar wallet",swap:"Swap",nowallet:"Wallet no conectada",disconnect:"Desconectar",nophantom:"No se encontró ninguna wallet de Solana. Instala Phantom, Solflare, Backpack o MetaMask, o abre esta página en la app de tu wallet.",quoting:"Buscando el mejor precio…",noroute:"No hay ruta para esta cantidad. Prueba otra cantidad.",sign:"Confirma el swap en tu wallet…",sending:"Enviando la transacción…",done:"Swap hecho ✓ Ver en Solscan",sfail:"El swap falló: ",cancel:"Cancelado en la wallet.",same:"Elige dos tokens distintos.",enter:"Introduce una cantidad",powered:"Con Jupiter · funciona con Phantom, Solflare, Backpack, MetaMask y más",limit:"Demasiadas solicitudes, espera unos segundos y vuelve a intentarlo.",h1a:"Cambia $Trader",h1b:"en todas direcciones",lead:"Conecta tu wallet e intercambia entre $Trader, SOL, USDC y USDT, en cualquier dirección, sin salir de la web.",p1:"Con Jupiter: el mejor precio en más de 50 DEX de Solana.",p2:"Tus fondos nunca pasan por esta web: firmas cada transacción en tu propia wallet.",p3:"Revisa siempre el CA antes de comprar. El $Trader real está abajo.",copy:"Copiar",copied:"Copiado ✓",loading:"Cargando Jupiter…",fail:"El swap no se pudo cargar. Recarga la página o usa jup.ag directamente.",disc:"$Trader es un memecoin comunitario. Nada aquí es asesoramiento financiero y nadie aquí te dirá nunca que compres. Las cripto son arriesgadas: usa solo dinero que puedas permitirte perder. +18. DYOR · NFA"},
+ar:{back:"→ الرئيسية",follow:"تابع على X",kick:"Trader Swap",openin2:"افتح في {0}",openin:"لم يتم العثور على محفظة في هذا المتصفح. افتح هذه الصفحة في تطبيق محفظتك:",choose:"اختر محفظة",sell:"تبيع",buy:"تستلم",connect:"ربط المحفظة",swap:"تبديل",nowallet:"المحفظة غير مربوطة",disconnect:"قطع الاتصال",nophantom:"لم يتم العثور على محفظة سولانا. ثبّت Phantom أو Solflare أو Backpack أو MetaMask، أو افتح هذه الصفحة في تطبيق محفظتك.",quoting:"جارٍ البحث عن أفضل سعر…",noroute:"لا يوجد مسار لهذا المبلغ. جرّب مبلغًا آخر.",sign:"أكّد التبديل في محفظتك…",sending:"جارٍ إرسال المعاملة…",done:"تم التبديل ✓ عرض على Solscan",sfail:"فشل التبديل: ",cancel:"أُلغي في المحفظة.",same:"اختر توكنين مختلفين.",enter:"أدخل مبلغًا",powered:"بدعم من Jupiter · يعمل مع Phantom وSolflare وBackpack وMetaMask وغيرها",limit:"طلبات كثيرة، انتظر بضع ثوانٍ وحاول مجددًا.",h1a:"بدّل ‎$Trader‎",h1b:"في كل الاتجاهات",lead:"اربط محفظتك وبدّل بين ‎$Trader‎ وSOL وUSDC وUSDT، في أي اتجاه، دون مغادرة الموقع.",p1:"بدعم من Jupiter: أفضل سعر عبر أكثر من 50 منصة تداول لامركزية على سولانا.",p2:"أموالك لا تمر أبدًا عبر هذا الموقع: أنت توقّع كل معاملة في محفظتك.",p3:"تحقّق دائمًا من عنوان العقد CA قبل الشراء. عنوان ‎$Trader‎ الحقيقي في الأسفل.",copy:"نسخ",copied:"تم النسخ ✓",loading:"جارٍ تحميل Jupiter…",fail:"تعذّر تحميل أداة التبديل. أعد تحميل الصفحة، أو استخدم jup.ag مباشرة.",disc:"‎$Trader‎ عملة ميم مجتمعية. لا شيء هنا نصيحة مالية ولن يطلب منك أحد هنا الشراء أبدًا. العملات الرقمية محفوفة بالمخاطر: استخدم فقط مالًا يمكنك تحمّل خسارته. +18. DYOR · NFA"},
+zh:{back:"← 首页",follow:"在 X 上关注",kick:"Trader Swap",openin2:"在 {0} 中打开",openin:"此浏览器中未找到钱包。请在钱包 App 中打开本页：",choose:"选择钱包",sell:"你卖出",buy:"你收到",connect:"连接钱包",swap:"兑换",nowallet:"钱包未连接",disconnect:"断开连接",nophantom:"未找到 Solana 钱包。请安装 Phantom、Solflare、Backpack 或 MetaMask，或在钱包 App 中打开本页。",quoting:"正在寻找最优价格…",noroute:"该数量没有可用路由，请换一个数量。",sign:"请在钱包中确认兑换…",sending:"正在发送交易…",done:"兑换完成 ✓ 在 Solscan 查看",sfail:"兑换失败：",cancel:"已在钱包中取消。",same:"请选择两个不同的代币。",enter:"输入数量",powered:"由 Jupiter 驱动 · 支持 Phantom、Solflare、Backpack、MetaMask 等",limit:"请求过多，请稍等几秒再试。",h1a:"兑换 $Trader",h1b:"任意方向",lead:"连接钱包，无需离开本站即可在 $Trader、SOL、USDC 和 USDT 之间任意方向兑换。",p1:"由 Jupiter 驱动：在 50 多个 Solana DEX 中找到最优价格。",p2:"你的资金从不经过本站：每笔交易都在你自己的钱包中签名。",p3:"购买前务必核对合约地址（CA）。真正的 $Trader 在下方。",copy:"复制",copied:"已复制 ✓",loading:"正在加载 Jupiter…",fail:"兑换组件加载失败。请刷新页面，或直接使用 jup.ag。",disc:"$Trader 是社区 meme 币。这里的任何内容都不构成财务建议，这里也不会有人叫你买入。加密货币有风险：只用你能承受损失的钱。18+。DYOR · NFA"},
+hi:{back:"← होम",follow:"X पर फ़ॉलो करें",kick:"Trader Swap",openin2:"{0} में खोलें",openin:"इस ब्राउज़र में कोई वॉलेट नहीं मिला। यह पेज अपने वॉलेट ऐप में खोलें:",choose:"वॉलेट चुनें",sell:"आप बेचते हैं",buy:"आपको मिलेगा",connect:"वॉलेट कनेक्ट करें",swap:"स्वैप",nowallet:"वॉलेट कनेक्ट नहीं है",disconnect:"डिस्कनेक्ट",nophantom:"कोई Solana वॉलेट नहीं मिला। Phantom, Solflare, Backpack या MetaMask इंस्टॉल करें, या यह पेज अपने वॉलेट ऐप में खोलें।",quoting:"सबसे अच्छी कीमत खोजी जा रही है…",noroute:"इस राशि के लिए कोई रूट नहीं है। दूसरी राशि आज़माएँ।",sign:"अपने वॉलेट में स्वैप की पुष्टि करें…",sending:"ट्रांज़ैक्शन भेजा जा रहा है…",done:"स्वैप हो गया ✓ Solscan पर देखें",sfail:"स्वैप विफल रहा: ",cancel:"वॉलेट में रद्द किया गया।",same:"दो अलग टोकन चुनें।",enter:"राशि दर्ज करें",powered:"Jupiter द्वारा संचालित · Phantom, Solflare, Backpack, MetaMask और अन्य के साथ काम करता है",limit:"बहुत सारे अनुरोध, कुछ सेकंड रुककर फिर कोशिश करें।",h1a:"$Trader स्वैप करें",h1b:"हर दिशा में",lead:"अपना वॉलेट कनेक्ट करें और साइट छोड़े बिना $Trader, SOL, USDC और USDT के बीच किसी भी दिशा में स्वैप करें।",p1:"Jupiter द्वारा संचालित: 50+ Solana DEX में सबसे अच्छी कीमत।",p2:"आपके फ़ंड कभी इस साइट से नहीं गुज़रते: हर ट्रांज़ैक्शन आप अपने वॉलेट में साइन करते हैं।",p3:"खरीदने से पहले हमेशा CA जांचें। असली $Trader नीचे है।",copy:"कॉपी",copied:"कॉपी हो गया ✓",loading:"Jupiter लोड हो रहा है…",fail:"स्वैप लोड नहीं हो सका। पेज रीफ़्रेश करें, या सीधे jup.ag इस्तेमाल करें।",disc:"$Trader एक कम्युनिटी मीमकॉइन है। यहाँ कुछ भी वित्तीय सलाह नहीं है और यहाँ कोई भी आपको खरीदने के लिए नहीं कहेगा। क्रिप्टो जोखिम भरा है: केवल उतना पैसा लगाएँ जिसे खोने का जोखिम आप उठा सकें। 18+। DYOR · NFA"}
 };
 
 let L="en";
@@ -154,7 +170,7 @@ const tin=$('tin'),tout=$('tout'),amt=$('amt'),out=$('out'),go=$('go'),st=$('st'
 TOKENS.forEach(t=>{tin.add(new Option(t.s,t.m));tout.add(new Option(t.s,t.m))});
 tin.value=TOKENS[1].m; tout.value=TRADER; /* SOL -> $TRADER first */
 const tok=m=>TOKENS.find(t=>t.m===m);
-let wallet=null, pubkey=null, order=null, seq=0, timer=null, busy=false;
+let wallet=null, pubkey=null, wallets=[], order=null, seq=0, timer=null, busy=false;
 
 function msg(t,cls){st.className='st'+(cls?' '+cls:'');st.textContent=t||''}
 function toRaw(v,d){v=String(v).replace(',','.').trim();if(!/^\d*\.?\d*$/.test(v)||v===''||v==='.')return null;
@@ -164,12 +180,62 @@ function fromRaw(r,d){r=String(r||'0').padStart(d+1,'0');const i=r.slice(0,-d),f
 function label(){go.textContent=!pubkey?T[L].connect:T[L].swap}
 function setWalletText(){if(pubkey){const k=pubkey.toString();$('wa').textContent=k.slice(0,4)+'…'+k.slice(-4);$('dc').hidden=false}else{$('wa').textContent=T[L].nowallet;$('dc').hidden=true}}
 
-function findWallet(){const w=window;return (w.phantom&&w.phantom.solana)||w.solflare||w.backpack||(w.solana&&w.solana.signTransaction?w.solana:null)}
-async function connect(){
- const p=findWallet();
- if(!p){msg(T[L].nophantom,'err');return}
- try{const r=await p.connect();wallet=p;pubkey=(r&&r.publicKey)||p.publicKey;setWalletText();label();msg('');quote()}
- catch(e){msg(T[L].cancel,'err')}
+/* ---- Wallets: Wallet Standard (Phantom, Solflare, Backpack, MetaMask, Jupiter, OKX...) + older injected wallets ---- */
+const stdWallets=[];
+(function(){
+ const register=(...ws)=>{ws.forEach(w=>{if(!stdWallets.includes(w))stdWallets.push(w)});return()=>{}};
+ const api=Object.freeze({register});
+ try{window.addEventListener('wallet-standard:register-wallet',e=>{try{e.detail(api)}catch(err){}})}catch(e){}
+ try{window.dispatchEvent(new CustomEvent('wallet-standard:app-ready',{detail:api}))}catch(e){}
+})();
+const b64=u=>{let s='';u.forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+function listWallets(){
+ const out=[],names=new Set();
+ stdWallets.forEach(w=>{const f=w.features||{};
+  if(!f['standard:connect']||!f['solana:signTransaction'])return;
+  if(!(w.chains||[]).some(c=>String(c).startsWith('solana:')))return;
+  if(names.has(w.name))return;names.add(w.name);
+  out.push({name:w.name,icon:w.icon,
+   connect:async()=>{const r=await f['standard:connect'].connect();const acc=(r&&r.accounts&&r.accounts[0])||w.accounts[0];if(!acc)throw new Error('no account');this_acc=acc;return acc.address},
+   sign:async(u8)=>{const r=await f['solana:signTransaction'].signTransaction({account:this_acc,transaction:u8,chain:'solana:mainnet'});return (Array.isArray(r)?r[0]:r).signedTransaction},
+   disconnect:async()=>{if(f['standard:disconnect'])await f['standard:disconnect'].disconnect()}});
+ });
+ const w=window,legacy=[['Phantom',w.phantom&&w.phantom.solana],['Solflare',w.solflare],['Backpack',w.backpack],['Solana wallet',w.solana]];
+ legacy.forEach(([n,p])=>{if(!p||!p.signTransaction||names.has(n))return;if(n==='Solana wallet'&&out.length)return;names.add(n);
+  out.push({name:n,icon:null,
+   connect:async()=>{const r=await p.connect();return ((r&&r.publicKey)||p.publicKey).toString()},
+   sign:async(u8)=>{const tx=solanaWeb3.VersionedTransaction.deserialize(u8);const sd=await p.signTransaction(tx);return sd.serialize()},
+   disconnect:async()=>{try{await p.disconnect()}catch(e){}}});
+ });
+ return out;
+}
+let this_acc=null;
+const wm=$('wm');
+function closeModal(){wm.hidden=true;go.focus()}
+$('wmx').addEventListener('click',closeModal);
+wm.addEventListener('click',e=>{if(e.target===wm)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!wm.hidden)closeModal()});
+function deepLinks(){
+ const url=location.href,ref=location.origin,e=encodeURIComponent;
+ return [['Phantom','https://phantom.app/ul/browse/'+e(url)+'?ref='+e(ref)],
+  ['Solflare','https://solflare.com/ul/v1/browse/'+e(url)+'?ref='+e(ref)],
+  ['MetaMask','https://metamask.app.link/dapp/'+url.replace(/^https?:\/\//,'')]];
+}
+function connect(){
+ wallets=listWallets();
+ const wl=$('wlist');wl.innerHTML='';
+ wallets.forEach(wt=>{const b=document.createElement('button');b.type='button';
+  if(wt.icon){const i=document.createElement('img');i.src=wt.icon;i.alt='';b.appendChild(i)}else{const i=document.createElement('span');i.className='ph';i.textContent='◎';b.appendChild(i)}
+  b.appendChild(document.createTextNode(wt.name));
+  b.addEventListener('click',async()=>{wm.hidden=true;
+   try{pubkey=await wt.connect();wallet=wt;setWalletText();label();msg('');quote()}catch(e){msg(T[L].cancel,'err')}});
+  wl.appendChild(b)});
+ const dl=$('dlist');dl.innerHTML='';
+ deepLinks().forEach(([n,h])=>{const a=document.createElement('a');a.href=h;a.rel='noopener';a.textContent=T[L].openin2.replace('{0}',n);dl.appendChild(a)});
+ $('wdeep').hidden=wallets.length>0;
+ wm.hidden=false;
+ const first=wm.querySelector('.wl2 button,.wl2 a');if(first)first.focus();
 }
 $('dc').addEventListener('click',async()=>{try{await wallet.disconnect()}catch(e){}wallet=null;pubkey=null;order=null;setWalletText();label();quote()});
 
@@ -210,11 +276,10 @@ go.addEventListener('click',async()=>{
  busy=true;go.disabled=true;
  try{
   msg(T[L].sign);
-  const tx=solanaWeb3.VersionedTransaction.deserialize(Uint8Array.from(atob(order.transaction),c=>c.charCodeAt(0)));
   let signed;
-  try{signed=await wallet.signTransaction(tx)}catch(e){msg(T[L].cancel,'err');return}
+  try{signed=await wallet.sign(unb64(order.transaction))}catch(e){msg(T[L].cancel,'err');return}
   msg(T[L].sending);
-  const bytes=signed.serialize();let bin='';bytes.forEach(x=>bin+=String.fromCharCode(x));
+  const bin=atob(b64(new Uint8Array(signed)));
   const r=await fetch(API+'/execute',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},API_KEY?{'x-api-key':API_KEY}:{}),
    body:JSON.stringify({signedTransaction:btoa(bin),requestId:order.requestId})});
   const j=await r.json();
