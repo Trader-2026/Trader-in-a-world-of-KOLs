@@ -10,82 +10,96 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0C0A07;--bg2:#15120D;--bg3:#1E1A13;--ink:#F3E9D2;--mute:#B9AE97;--gold:#F2B544;--or:#E8873A;--line:#2C261C}
+:root{color-scheme:light;--bg:#FFFFFF;--bg2:#FFFFFF;--bg3:#FAF6EE;--ink:#1A1205;--mute:#6E6452;--gold:#F2B544;--gold2:#B97B0A;--line:#EDE5D6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:.01em}
-a{color:var(--gold)}
+a{color:var(--gold2)}
 .wrap{max-width:1240px;margin:0 auto}
-.nav{position:sticky;top:0;z-index:50;background:rgba(12,10,7,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:14px;padding:12px max(4vw,14px)}
 .logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
 .logo img{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);flex:none}
 .logo span{font-family:Anton;font-size:22px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav .sp{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:800 14px Inter,sans-serif;text-decoration:none;color:var(--ink);border:1px solid #ffffff33;background:#00000055;cursor:pointer}
-.pill:hover{background:#ffffff14}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:800 14px Inter,sans-serif;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fff;cursor:pointer}
+.pill:hover{background:var(--bg3)}
 .pill.gold{background:var(--gold);color:#1A1205;border:0}
-@media(max-width:640px){.logo span{display:none}.pill{padding:0 14px}}
-.lg select{appearance:none;min-height:44px;padding:0 30px 0 14px;border-radius:999px;border:1px solid #ffffff33;background:#00000066;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}.lg{position:relative}.lg::after{content:"▾";position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:12px;color:var(--mute)}.lg option{background:#15120D}
+@media(max-width:640px){.logo span{display:none}.pill{padding:0 14px}.pill.fx{display:none}}
+@media(max-width:400px){#home{display:none}}
+#navc{font-family:Inter,sans-serif}
+.lg select{appearance:none;min-height:44px;padding:0 30px 0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}.lg{position:relative}.lg::after{content:"▾";position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:12px;color:var(--mute)}.lg option{background:#fff}
 @media(max-width:640px){.lg select{max-width:108px;font-size:13px}}
 html:is([lang=ar],[lang=zh],[lang=hi]) :is(h1,h2,.kick){font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:0}
 
-.swap{padding:clamp(48px,7vw,96px) max(5vw,18px) 72px;background:radial-gradient(ellipse at 30% 0,#f2b5441f,transparent 60%)}
-.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,4vw,56px);align-items:start}
-@media(max-width:900px){.sw{grid-template-columns:minmax(0,1fr)}}
-.kick{color:var(--gold);font-weight:800;font-size:14px;margin-bottom:14px;display:block;letter-spacing:.08em;text-transform:uppercase}
-.swap h1{font-size:clamp(46px,7.5vw,96px)}
-.swap h1 em{color:var(--gold);font-style:normal;display:block}
-.lead{color:var(--mute);font-size:clamp(16px,1.4vw,19px);max-width:56ch;margin:18px 0 24px}
-.pts{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+/* ---- Hero, centered like a swap app ---- */
+.swap{position:relative;overflow:hidden;padding:clamp(48px,8vw,104px) max(5vw,18px) 72px;text-align:center;background:radial-gradient(ellipse 60% 45% at 50% 38%,#f2b54422,transparent 70%),#fff}
+.sw{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.kick{color:var(--gold2);font-weight:800;font-size:14px;margin-bottom:14px;display:block;letter-spacing:.08em;text-transform:uppercase}
+.swap h1{font-size:clamp(46px,8vw,104px)}
+.swap h1 em{color:var(--gold);font-style:normal}
+.swap h1.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em;font-size:clamp(64px,12vw,150px)}
+.lead{color:var(--mute);font-size:clamp(16px,1.4vw,19px);max-width:56ch;margin:22px auto 0}
+.info{max-width:640px;margin:34px auto 0;text-align:start}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .pts li{padding-inline-start:30px;position:relative}
-.pts li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--gold);font-weight:800}
-.ca{display:flex;gap:8px;align-items:center;margin-top:26px;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;background:var(--bg2);max-width:560px}
+.pts li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--gold2);font-weight:800}
+.ca{display:flex;gap:8px;align-items:center;margin:24px auto 0;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;background:#fff;max-width:560px;text-align:start}
 .ca code{font-size:12px;flex:1;overflow-wrap:anywhere;direction:ltr}
-.ca button{background:var(--ink);color:#1a1208;border:0;border-radius:999px;font:800 14px Inter,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer;flex:none}
-.box{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:10px;box-shadow:0 20px 60px #0008}
-.box{padding:16px}
+.ca button{background:var(--ink);color:#fff;border:0;border-radius:999px;font:800 14px Inter,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer;flex:none}
+
+/* ---- Floating token bubbles ---- */
+.bubs{position:absolute;inset:0;z-index:1;pointer-events:none}
+.bub{position:absolute;width:var(--s);height:var(--s);border-radius:50%;opacity:1;animation:float var(--d,9s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.bub img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;box-shadow:0 10px 30px #0000001f}
+@keyframes float{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+@media(max-width:760px){.swap{padding-top:104px}.bub.hm{display:none}
+.bub{--s:46px!important;top:26px!important;left:auto!important;right:auto!important}
+.bub:nth-child(1){left:8%!important}.bub:nth-child(2){left:30%!important}.bub:nth-child(3){right:30%!important}.bub:nth-child(4){right:8%!important}}
+
+/* ---- Swap card ---- */
+.box{width:100%;max-width:480px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:26px;padding:16px;box-shadow:0 24px 70px #3b2a0a1f;text-align:start}
 .bx{background:var(--bg3);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.bx:first-of-type{background:#fff}
 .bl{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;font-weight:700;margin-bottom:8px}
 .br{display:flex;align-items:center;gap:10px}
-.br select{appearance:none;min-height:48px;padding:0 34px 0 14px;border-radius:999px;border:1px solid #ffffff33;background:#00000066 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B9AE97' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);font:800 16px Inter,sans-serif;cursor:pointer;flex:none}
-html[dir=rtl] .br select{background-position:left 14px center;padding:0 14px 0 34px}
-.br select option{background:#15120D}
-.br input,.br output{flex:1;width:100%;background:none;border:0;color:var(--ink);font:800 clamp(22px,3vw,28px) Inter,sans-serif;text-align:end;outline:none;padding:6px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
-.br input::placeholder{color:#5c5446}
+.br input,.br output{flex:1;width:100%;background:none;border:0;color:var(--ink);font:800 clamp(24px,3vw,32px) Inter,sans-serif;text-align:end;outline:none;padding:6px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+.br input::placeholder{color:#C9BFAE}
 .br input:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
 .flip{display:flex;justify-content:center;margin:-10px 0}
-.flip button{position:relative;z-index:1;width:44px;height:44px;border-radius:12px;border:4px solid var(--bg2);background:var(--gold);color:#1A1205;font:800 18px Inter,sans-serif;cursor:pointer}
-.go{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:16px;background:var(--gold);color:#1A1205;font:800 17px Inter,sans-serif;cursor:pointer}
+.flip button{position:relative;z-index:1;width:44px;height:44px;border-radius:12px;border:4px solid #fff;background:var(--gold);color:#1A1205;font:800 18px Inter,sans-serif;cursor:pointer}
+.go{width:100%;min-height:56px;margin-top:14px;border:0;border-radius:16px;background:var(--gold);color:#1A1205;font:800 17px Inter,sans-serif;cursor:pointer}
+.go:hover{filter:brightness(1.04)}
 .go:disabled{opacity:.5;cursor:not-allowed}
 .st{min-height:22px;margin-top:12px;font-size:14px;color:var(--mute);text-align:center;overflow-wrap:anywhere}
-.st.ok{color:#5FD38D}.st.err{color:#ff8a7a}
+.st.ok{color:#1E9E57}.st.err{color:#C8412D}
 .wl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:var(--mute)}
-.wl button{background:none;border:0;color:var(--gold);font:700 13px Inter,sans-serif;cursor:pointer;min-height:32px}
-.wm{position:fixed;inset:0;z-index:100;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}
+.wl button{background:none;border:0;color:var(--gold2);font:700 13px Inter,sans-serif;cursor:pointer;min-height:32px}
+.wm{position:fixed;inset:0;z-index:100;background:#1a120566;display:flex;align-items:center;justify-content:center;padding:18px}
 .wm[hidden]{display:none}
-.wmc{width:100%;max-width:400px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:20px;max-height:90vh;overflow:auto}
+.wmc{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;max-height:90vh;overflow:auto;text-align:start}
 .wmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:800;font-size:18px}
 .wmh button{background:none;border:0;color:var(--mute);font-size:24px;cursor:pointer;min-width:44px;min-height:44px}
 .wl2{display:grid;gap:8px}
 .wl2 button,.wl2 a{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;text-align:start}
 .wl2 button:hover,.wl2 a:hover{border-color:var(--gold)}
 .wl2 img{width:32px;height:32px;border-radius:8px;flex:none}
-.wl2 .ph{width:32px;height:32px;border-radius:8px;background:#ffffff14;flex:none;display:flex;align-items:center;justify-content:center}
+.wl2 .ph{width:32px;height:32px;border-radius:8px;background:#0000000d;flex:none;display:flex;align-items:center;justify-content:center}
 .wmp{color:var(--mute);font-size:14px;margin:4px 0 12px}
 .tk{position:relative;flex:none}
 .tk select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.tkb{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px 0 8px;border-radius:14px;border:1px solid #ffffff22;background:#00000066;color:var(--ink);font:800 18px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tkb{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 6px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:800 18px Inter,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px #0000000d}
 .tkb:hover,.tkb[aria-expanded=true]{border-color:var(--gold)}
 .tkb:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .tkb img,.tkm img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:#000}
 .tkb svg.chev{width:12px;height:8px;margin-inline-start:2px}
-.tkm{position:absolute;z-index:20;top:calc(100% + 6px);inset-inline-start:0;min-width:210px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 16px 40px #000a;display:grid;gap:2px}
+.tkm{position:absolute;z-index:20;top:calc(100% + 6px);inset-inline-start:0;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 16px 40px #3b2a0a26;display:grid;gap:2px}
 .tkm[hidden]{display:none}
 .tkm button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:700 16px Inter,sans-serif;cursor:pointer;text-align:start}
-.tkm button:hover,.tkm button:focus-visible,.tkm button[aria-selected=true]{background:#ffffff12;outline:none}
+.tkm button:hover,.tkm button:focus-visible,.tkm button[aria-selected=true]{background:var(--bg3);outline:none}
 .tkm small{display:block;color:var(--mute);font-weight:500;font-size:12px}
-.pw{text-align:center;font-size:12px;color:#6d6453;margin-top:10px}
+.pw{text-align:center;font-size:12px;color:#9A8F7C;margin-top:10px}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--mute);font-size:13px;text-align:center}
 </style>
 </head>
@@ -96,22 +110,25 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--m
 <div class="sp">
 <a class="pill" href="index.html" id="home" data-i="back">← Home</a>
 <label class="lg"><select id="lgSel" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option></select></label>
-<a class="pill gold" href="https://x.com/traderinaworld" target="_blank" rel="noopener" data-i="follow">Follow on X</a>
+<a class="pill fx" href="https://x.com/traderinaworld" target="_blank" rel="noopener" data-i="follow">Follow on X</a>
+<button type="button" class="pill gold" id="navc" data-i="connect">Connect wallet</button>
 </div>
 </div></nav>
 
-<section class="swap"><div class="wrap sw">
-<div>
-<span class="kick" data-i="kick">Trader Swap</span>
-<h1><span data-i="h1a">Swap $Trader</span><em data-i="h1b">in every direction</em></h1>
-<p class="lead" data-i="lead">Connect your wallet and swap between $Trader, SOL, USDC and USDT, in any direction, without leaving the site.</p>
-<ul class="pts">
-<li data-i="p1">Powered by Jupiter: best price across 50+ Solana DEXes.</li>
-<li data-i="p2">Your funds never touch this site: you sign every transaction in your own wallet.</li>
-<li data-i="p3">Always check the CA before you buy. The real $Trader is below.</li>
-</ul>
-<div class="ca"><code>CA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump</code><button id="cp" type="button" data-i="copy">Copy</button></div>
+<section class="swap">
+<div class="bubs" aria-hidden="true">
+<div class="bub" data-t="0" style="--s:118px;--b:3px;top:9%;left:8%;--d:8s"></div>
+<div class="bub" data-t="1" style="--s:84px;--b:7px;top:16%;right:9%;--d:10s;--dl:-2s"></div>
+<div class="bub" data-t="2" style="--s:66px;--b:9px;top:52%;left:4%;--d:11s;--dl:-4s"></div>
+<div class="bub" data-t="3" style="--s:76px;--b:5px;top:58%;right:6%;--d:9s;--dl:-1s"></div>
+<div class="bub hm" data-t="1" style="--s:52px;--b:12px;top:80%;left:14%;--d:12s"></div>
+<div class="bub hm" data-t="0" style="--s:60px;--b:10px;top:84%;right:16%;--d:10s;--dl:-3s"></div>
+<div class="bub hm" data-t="2" style="--s:44px;--b:14px;top:6%;left:42%;--d:13s"></div>
+<div class="bub hm" data-t="3" style="--s:40px;--b:14px;top:36%;right:24%;--d:12s;--dl:-5s"></div>
 </div>
+<div class="wrap sw">
+<h1 class="big" translate="no"><span>Trader</span> <em>Swap</em></h1>
+<p class="lead" data-i="lead">Connect your wallet and swap between $Trader, SOL, USDC and USDT, in any direction, without leaving the site.</p>
 <div class="box" id="swapbox">
 <div class="wl"><span id="wa" data-i="nowallet">Wallet not connected</span><button type="button" id="dc" hidden data-i="disconnect">Disconnect</button></div>
 <div class="bx"><div class="bl"><span data-i="sell">You sell</span></div>
@@ -123,6 +140,14 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--m
 <div class="st" id="st" role="status" aria-live="polite"></div>
 <div class="pw" data-i="powered">Powered by Jupiter · works with Phantom, Solflare, Backpack, MetaMask and more</div>
 </div>
+<div class="info">
+<ul class="pts">
+<li data-i="p1">Powered by Jupiter: best price across 50+ Solana DEXes.</li>
+<li data-i="p2">Your funds never touch this site: you sign every transaction in your own wallet.</li>
+<li data-i="p3">Always check the CA before you buy. The real $Trader is below.</li>
+</ul>
+</div>
+<div class="ca"><code>CA: 7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump</code><button id="cp" type="button" data-i="copy">Copy</button></div>
 </div></section>
 <div class="wm" id="wm" hidden role="dialog" aria-modal="true" aria-labelledby="wmt"><div class="wmc">
 <div class="wmh"><span id="wmt" data-i="choose">Choose a wallet</span><button type="button" id="wmx" aria-label="Close">×</button></div>
@@ -145,7 +170,7 @@ const API_KEY = "jup_pub_006eea287e9be77980a51fe6b460fc783b4c85d5d5f7d1e26be1a6c
 const API = "https://api.jup.ag/swap/v2";
 const TRADER = "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump";
 const SVG=b=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+b+'</svg>');
-const LOGO_SOL=SVG('<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><circle cx="32" cy="32" r="32" fill="#000"/><g fill="url(#g)"><path d="M19 40h27l-5 5H14z"/><path d="M19 29.5h27l-5-5H14z" transform="translate(0 0)"/><path d="M19 19h27l-5 5H14z" transform="matrix(1 0 0 -1 0 43)"/></g>');
+const LOGO_SOL=SVG('<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><circle cx="32" cy="32" r="32" fill="#000"/><g fill="url(#g)"><path d="M22 17h27l-6 7H16z"/><path d="M16 28.5h27l6 7H22z"/><path d="M22 40h27l-6 7H16z"/></g>');
 const LOGO_USDC=SVG('<circle cx="32" cy="32" r="32" fill="#2775CA"/><circle cx="32" cy="32" r="20" fill="none" stroke="#fff" stroke-width="3"/><text x="32" y="41" font-family="Arial" font-weight="700" font-size="26" fill="#fff" text-anchor="middle">$</text>');
 const LOGO_USDT=SVG('<circle cx="32" cy="32" r="32" fill="#26A17B"/><path fill="#fff" d="M18 17h28v7H36v5c7 .4 12 1.8 12 3.5S43 35.6 36 36v12h-8V36c-7-.4-12-1.8-12-3.5S21 29.4 28 29v-5H18z"/><ellipse cx="32" cy="32.5" rx="13" ry="2.2" fill="#26A17B"/>');
 const TOKENS = [
@@ -186,6 +211,7 @@ const tin=$('tin'),tout=$('tout'),amt=$('amt'),out=$('out'),go=$('go'),st=$('st'
 TOKENS.forEach(t=>{tin.add(new Option(t.s,t.m));tout.add(new Option(t.s,t.m))});
 tin.value=TOKENS[1].m; tout.value=TRADER; /* SOL -> $TRADER first */
 const tok=m=>TOKENS.find(t=>t.m===m);
+document.querySelectorAll('.bub').forEach(b=>{const i=new Image();i.src=TOKENS[+b.dataset.t].i;i.alt='';b.appendChild(i)});
 
 /* ---- Token pickers with coin logos ---- */
 const CHEV='<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#B9AE97" stroke-width="2" fill="none"/></svg>';
@@ -215,7 +241,8 @@ function toRaw(v,d){v=String(v).replace(',','.').trim();if(!/^\d*\.?\d*$/.test(v
 function fromRaw(r,d){r=String(r||'0').padStart(d+1,'0');const i=r.slice(0,-d),f=r.slice(-d).replace(/0+$/,'');
  const n=Number(i+(f?'.'+f:''));return n>=1?n.toLocaleString('en-US',{maximumFractionDigits:4}):n.toPrecision(4).replace(/\.?0+$/,'')}
 function label(){go.textContent=!pubkey?T[L].connect:T[L].swap}
-function setWalletText(){if(pubkey){const k=pubkey.toString();$('wa').textContent=k.slice(0,4)+'…'+k.slice(-4);$('dc').hidden=false}else{$('wa').textContent=T[L].nowallet;$('dc').hidden=true}}
+function setWalletText(){const nc=$('navc');if(pubkey){const k=pubkey.toString(),sh=k.slice(0,4)+'…'+k.slice(-4);$('wa').textContent=sh;$('dc').hidden=false;nc.textContent=sh}else{$('wa').textContent=T[L].nowallet;$('dc').hidden=true;nc.textContent=T[L].connect}}
+$('navc').addEventListener('click',()=>{if(!pubkey)connect();else $('swapbox').scrollIntoView({behavior:'smooth',block:'center'})});
 
 /* ---- Wallets: Wallet Standard (Phantom, Solflare, Backpack, MetaMask, Jupiter, OKX...) + older injected wallets ---- */
 const stdWallets=[];
