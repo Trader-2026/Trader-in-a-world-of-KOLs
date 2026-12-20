@@ -73,6 +73,18 @@ html[dir=rtl] .br select{background-position:left 14px center;padding:0 14px 0 3
 .wl2 img{width:32px;height:32px;border-radius:8px;flex:none}
 .wl2 .ph{width:32px;height:32px;border-radius:8px;background:#ffffff14;flex:none;display:flex;align-items:center;justify-content:center}
 .wmp{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.tk{position:relative;flex:none}
+.tk select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.tkb{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px 0 8px;border-radius:14px;border:1px solid #ffffff22;background:#00000066;color:var(--ink);font:800 18px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tkb:hover,.tkb[aria-expanded=true]{border-color:var(--gold)}
+.tkb:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tkb img,.tkm img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:#000}
+.tkb svg.chev{width:12px;height:8px;margin-inline-start:2px}
+.tkm{position:absolute;z-index:20;top:calc(100% + 6px);inset-inline-start:0;min-width:210px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 16px 40px #000a;display:grid;gap:2px}
+.tkm[hidden]{display:none}
+.tkm button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:700 16px Inter,sans-serif;cursor:pointer;text-align:start}
+.tkm button:hover,.tkm button:focus-visible,.tkm button[aria-selected=true]{background:#ffffff12;outline:none}
+.tkm small{display:block;color:var(--mute);font-weight:500;font-size:12px}
 .pw{text-align:center;font-size:12px;color:#6d6453;margin-top:10px}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--mute);font-size:13px;text-align:center}
 </style>
@@ -103,10 +115,10 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--m
 <div class="box" id="swapbox">
 <div class="wl"><span id="wa" data-i="nowallet">Wallet not connected</span><button type="button" id="dc" hidden data-i="disconnect">Disconnect</button></div>
 <div class="bx"><div class="bl"><span data-i="sell">You sell</span></div>
-<div class="br"><select id="tin" aria-label="Token you sell"></select><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Amount you sell"></div></div>
+<div class="br"><div class="tk" id="tkin"><select id="tin" aria-label="Token you sell" tabindex="-1"></select></div><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Amount you sell"></div></div>
 <div class="flip"><button type="button" id="flip" aria-label="Switch tokens">⇅</button></div>
 <div class="bx"><div class="bl"><span data-i="buy">You receive</span><span id="rate"></span></div>
-<div class="br"><select id="tout" aria-label="Token you receive"></select><output id="out">0</output></div></div>
+<div class="br"><div class="tk" id="tkout"><select id="tout" aria-label="Token you receive" tabindex="-1"></select></div><output id="out">0</output></div></div>
 <button type="button" class="go" id="go" data-i="connect">Connect wallet</button>
 <div class="st" id="st" role="status" aria-live="polite"></div>
 <div class="pw" data-i="powered">Powered by Jupiter · works with Phantom, Solflare, Backpack, MetaMask and more</div>
@@ -132,11 +144,15 @@ const FEE_BPS = 100;
 const API_KEY = "";
 const API = "https://api.jup.ag/swap/v2";
 const TRADER = "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump";
+const SVG=b=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+b+'</svg>');
+const LOGO_SOL=SVG('<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><circle cx="32" cy="32" r="32" fill="#000"/><g fill="url(#g)"><path d="M19 40h27l-5 5H14z"/><path d="M19 29.5h27l-5-5H14z" transform="translate(0 0)"/><path d="M19 19h27l-5 5H14z" transform="matrix(1 0 0 -1 0 43)"/></g>');
+const LOGO_USDC=SVG('<circle cx="32" cy="32" r="32" fill="#2775CA"/><circle cx="32" cy="32" r="20" fill="none" stroke="#fff" stroke-width="3"/><text x="32" y="41" font-family="Arial" font-weight="700" font-size="26" fill="#fff" text-anchor="middle">$</text>');
+const LOGO_USDT=SVG('<circle cx="32" cy="32" r="32" fill="#26A17B"/><path fill="#fff" d="M18 17h28v7H36v5c7 .4 12 1.8 12 3.5S43 35.6 36 36v12h-8V36c-7-.4-12-1.8-12-3.5S21 29.4 28 29v-5H18z"/><ellipse cx="32" cy="32.5" rx="13" ry="2.2" fill="#26A17B"/>');
 const TOKENS = [
- {s:"$TRADER", m:TRADER, d:6},
- {s:"SOL",  m:"So11111111111111111111111111111111111111112", d:9},
- {s:"USDC", m:"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", d:6},
- {s:"USDT", m:"Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", d:6}
+ {s:"$TRADER", m:TRADER, d:6, i:"img/logo.png", n:"Trader in a world of KOLs"},
+ {s:"SOL",  m:"So11111111111111111111111111111111111111112", d:9, i:LOGO_SOL, n:"Solana"},
+ {s:"USDC", m:"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", d:6, i:LOGO_USDC, n:"USD Coin"},
+ {s:"USDT", m:"Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", d:6, i:LOGO_USDT, n:"Tether USD"}
 ];
 const T={
 en:{back:"← Home",follow:"Follow on X",kick:"Trader Swap",openin2:"Open in {0}",openin:"No wallet found in this browser. Open this page in your wallet app:",choose:"Choose a wallet",sell:"You sell",buy:"You receive",connect:"Connect wallet",swap:"Swap",nowallet:"Wallet not connected",disconnect:"Disconnect",nophantom:"No Solana wallet found. Install Phantom, Solflare, Backpack or MetaMask, or open this page in your wallet app.",quoting:"Finding the best price…",noroute:"No route for this amount. Try another amount.",sign:"Confirm the swap in your wallet…",sending:"Sending the transaction…",done:"Swap done ✓ View on Solscan",sfail:"The swap failed: ",cancel:"Cancelled in the wallet.",same:"Pick two different tokens.",enter:"Enter an amount",powered:"Powered by Jupiter · works with Phantom, Solflare, Backpack, MetaMask and more",limit:"Too many requests, wait a few seconds and try again.",h1a:"Swap $Trader",h1b:"in every direction",lead:"Connect your wallet and swap between $Trader, SOL, USDC and USDT, in any direction, without leaving the site.",p1:"Powered by Jupiter: best price across 50+ Solana DEXes.",p2:"Your funds never touch this site: you sign every transaction in your own wallet.",p3:"Always check the CA before you buy. The real $Trader is below.",copy:"Copy",copied:"Copied ✓",loading:"Loading Jupiter…",fail:"The swap could not load. Refresh the page, or use jup.ag directly.",disc:"$Trader is a community memecoin. Nothing here is financial advice and nobody here will ever tell you to buy. Crypto is risky: only use money you can afford to lose. 18+. DYOR · NFA"},
@@ -170,6 +186,27 @@ const tin=$('tin'),tout=$('tout'),amt=$('amt'),out=$('out'),go=$('go'),st=$('st'
 TOKENS.forEach(t=>{tin.add(new Option(t.s,t.m));tout.add(new Option(t.s,t.m))});
 tin.value=TOKENS[1].m; tout.value=TRADER; /* SOL -> $TRADER first */
 const tok=m=>TOKENS.find(t=>t.m===m);
+
+/* ---- Token pickers with coin logos ---- */
+const CHEV='<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#B9AE97" stroke-width="2" fill="none"/></svg>';
+const pickers=[];
+function makePicker(wrap,sel,lab){
+ const btn=document.createElement('button');btn.type='button';btn.className='tkb';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label',lab);
+ const menu=document.createElement('div');menu.className='tkm';menu.hidden=true;menu.setAttribute('role','listbox');
+ wrap.append(btn,menu);
+ const close=()=>{menu.hidden=true;btn.setAttribute('aria-expanded','false')};
+ const render=()=>{const t=tok(sel.value);btn.innerHTML='';const im=new Image();im.src=t.i;im.alt='';btn.append(im,document.createTextNode(t.s));btn.insertAdjacentHTML('beforeend',CHEV);
+  menu.innerHTML='';TOKENS.forEach(x=>{const o=document.createElement('button');o.type='button';o.setAttribute('role','option');o.setAttribute('aria-selected',x.m===sel.value);
+   const im2=new Image();im2.src=x.i;im2.alt='';const tx=document.createElement('span');tx.textContent=x.s;const sm=document.createElement('small');sm.textContent=x.n;tx.appendChild(sm);o.append(im2,tx);
+   o.addEventListener('click',()=>{sel.value=x.m;close();sel.dispatchEvent(new Event('change'));btn.focus()});menu.appendChild(o)})};
+ btn.addEventListener('click',()=>{const open=menu.hidden;pickers.forEach(p=>p.close());if(open){menu.hidden=false;btn.setAttribute('aria-expanded','true');const s=menu.querySelector('[aria-selected=true]');if(s)s.focus()}});
+ menu.addEventListener('keydown',e=>{const items=[...menu.querySelectorAll('button')],i=items.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus()}else if(e.key==='Escape'){close();btn.focus()}});
+ const p={render,close};pickers.push(p);render();return p;
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.tk'))pickers.forEach(p=>p.close())});
+const pkIn=makePicker($('tkin'),tin,'Token you sell'),pkOut=makePicker($('tkout'),tout,'Token you receive');
+const renderPickers=()=>{pkIn.render();pkOut.render()};
 let wallet=null, pubkey=null, wallets=[], order=null, seq=0, timer=null, busy=false;
 
 function msg(t,cls){st.className='st'+(cls?' '+cls:'');st.textContent=t||''}
@@ -239,7 +276,7 @@ function connect(){
 }
 $('dc').addEventListener('click',async()=>{try{await wallet.disconnect()}catch(e){}wallet=null;pubkey=null;order=null;setWalletText();label();quote()});
 
-function schedule(){clearTimeout(timer);order=null;out.textContent='0';rate.textContent='';timer=setTimeout(quote,700)}
+function schedule(){renderPickers();clearTimeout(timer);order=null;out.textContent='0';rate.textContent='';timer=setTimeout(quote,700)}
 async function quote(){
  const my=++seq; order=null;
  const a=tok(tin.value),b=tok(tout.value);
