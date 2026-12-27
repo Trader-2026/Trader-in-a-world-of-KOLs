@@ -2,16 +2,16 @@
  "bank": "5V9axtVv34idU3kYgigZzDUpDGMUcWjpRyNvgX29Nx8B",
  "traderMint": "7TnXXR1ytJ9PZDxgSA8VwbyKmEWZmiA2YAn55YyVpump",
  "since": 1794787200,
- "lastSync": "2026-12-26T04:47:03.451Z",
+ "lastSync": "2026-12-27T04:34:50.767Z",
  "balance": {
   "trader": 144142.050018,
   "sol": 0.055432985,
-  "traderUsd": 0.77980849059738,
-  "solUsd": 3.35000501396336
+  "traderUsd": 0.756313336444446,
+  "solUsd": 3.3199049457253738
  },
  "prices": {
-  "traderUsd": 0.00000541,
-  "solUsd": 60.43342269883825
+  "traderUsd": 0.000005247,
+  "solUsd": 59.89042346764068
  },
  "totals": {
   "traderInFromMabs": 7160157.154303,
@@ -177,7 +177,7 @@
    "tokens": {
     "TRADER": 7160157.154303
    },
-   "usd": 38.74,
+   "usd": 37.57,
    "first": 1795809043,
    "last": 1796674210
   }
